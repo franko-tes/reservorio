@@ -60,6 +60,11 @@ Jerarquía: **área** (carpeta) → **tema** (primer número) → **contenido**
   después se pasa al siguiente. Las opciones van en una tabla corta (a favor /
   en contra) con la recomendada y su porqué; las modificaciones, en una lista
   numerada que se confirma punto por punto.
+- **Revisión de un contenido nuevo, ágil.** Solo se informa lo que hay que
+  revisar (texto o código), cada punto directo con su recomendación; lo que
+  está bien no se menciona. El volcado (marco, paginación, índice del área,
+  portada y verificación) se hace sin confirmar paso a paso, salvo que algo se
+  salga de lo habitual.
 - **`git add`, `git commit` y `git push` los hace siempre el autor.** El agente
   pasa los comandos, uno por bloque, y muestra el diff si se lo piden. Un
   "¿commiteamos?" es un pedido de comandos. Mensajes en español, con `feat:`
