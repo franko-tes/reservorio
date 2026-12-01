@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Non-repudiation</title>
+<meta name="description" content="Non-repudiation: proof of integrity con hashes y proof of origin con digital signatures. Cómo se firma y se verifica un mensaje, y en qué se diferencia de un hash y de encryption.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Non-repudiation">
+<meta property="og:description" content="Proof of integrity con hashes y proof of origin con digital signatures: cómo se firma y se verifica un mensaje.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Non-repudiation",
+  "description": "Non-repudiation: proof of integrity con hashes y proof of origin con digital signatures. Cómo se firma y se verifica un mensaje, y en qué se diferencia de un hash y de encryption.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 3
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Non-repudiation</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es non-repudiation</a></li>
+          <li><a href="#seccion-2">2. Proof of integrity</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. El hash como huella digital</a></li>
+              <li><a href="#seccion-2-2">2.2. Lo que el hash no prueba</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Proof of origin</a></li>
+          <li><a href="#seccion-4">4. Cómo se firma y se verifica</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. La firma, en el emisor</a></li>
+              <li><a href="#seccion-4-2">4.2. La verificación, en el receptor</a></li>
+              <li><a href="#seccion-4-3">4.3. Qué significa el resultado</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Hash, digital signature y encryption</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es non-repudiation</h2>
+      <p>El objetivo 1.2 pide <em>resumir conceptos fundamentales de seguridad</em> («Summarize fundamental security concepts»). Esta página cubre non-repudiation.</p>
+      <p>Pensá en un contrato en papel: lo firmás al pie con tu nombre y, si alguien lo revisa después, puede ver tu firma y afirmar con razón que lo firmaste vos. Non-repudiation es lo mismo en criptografía: <strong class="highlight">quien envió los datos no puede negar haberlos enviado</strong>.</p>
+      <p>Se construye con dos pruebas:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Proof of integrity</dt>
+          <dd>Los datos recibidos son exactamente los que se enviaron. Se logra con un hash.</dd>
+        </div>
+        <div>
+          <dt>Proof of origin</dt>
+          <dd>Los datos los envió quien dice haberlos enviado, con alta garantía de autenticidad. Se logra con una digital signature.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Proof of integrity</h2>
+      <p>Proof of integrity significa poder verificar que los datos recibidos son exactos y consistentes, y que nada de su contenido cambió desde que se enviaron (ver 01.2).</p>
+
+      <h3 id="seccion-2-1">2.1. El hash como huella digital</h3>
+      <p>Un hash es una cadena de texto corta que se calcula a partir del contenido de los datos. También se lo llama message digest o, por analogía, fingerprint (huella digital): si los datos cambian, la huella cambia.</p>
+      <p>Supongamos que Sistemas publica en <code>descargas.techcorp.local</code> un archivo de texto de varios megabytes junto con su hash. Si alguien cambia un solo carácter en cualquier parte del archivo, el tamaño queda igual y a simple vista nadie encontraría la diferencia. Pero el hash del archivo modificado es <strong class="highlight">completamente distinto del original</strong>.</p>
+      <p>Si el hash que calculás después de descargarlo no coincide con el publicado, el archivo cambió. Ahí podés volver a descargarlo, por si te llegó una copia corrupta o modificada, o comparar las dos versiones para ver dónde está la diferencia.</p>
+
+      <h3 id="seccion-2-2">2.2. Lo que el hash no prueba</h3>
+      <p>El hash verifica que los datos son los mismos que se enviaron, pero no los asocia a ninguna persona. La afirmación <span class="error-mark">«si el hash coincide, sé quién envió el archivo»</span> es falsa: cualquiera puede calcular un hash. Para saber quién lo envió hace falta proof of origin.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Proof of origin</h2>
+      <p>Proof of origin agrega otro nivel de integridad: verificar quién envió los datos. Cuando se habla de verificar el origen de un mensaje, a veces se lo llama authentication del origen.</p>
+      <p>Se logra con una digital signature, el equivalente de firmar un contrato con lapicera. La firma usa la clave privada del emisor, que solo él conoce: nadie más tiene una copia. Para comprobar que se usó esa clave privada se usa la clave pública asociada, que está disponible para cualquiera.</p>
+      <table class="matrix-table">
+        <caption>Las dos claves en una digital signature</caption>
+        <thead>
+          <tr>
+            <th scope="col">Clave</th>
+            <th scope="col">Quién la tiene</th>
+            <th scope="col">Para qué se usa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Clave privada</th>
+            <td data-label="Quién la tiene">Solo el emisor</td>
+            <td data-label="Para qué se usa">Firmar: cifrar el hash del mensaje</td>
+          </tr>
+          <tr>
+            <th scope="row">Clave pública</th>
+            <td data-label="Quién la tiene">Cualquiera</td>
+            <td data-label="Para qué se usa">Verificar la firma: descifrar el hash firmado</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Como la clave pública está al alcance de todos, no solo el receptor puede verificar la firma: <strong class="highlight">cualquier tercero puede comprobar que los datos vienen del emisor</strong>. Eso es lo que convierte la firma en non-repudiation y no solo en una verificación privada entre dos partes.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Cómo se firma y se verifica</h2>
+      <p>En la práctica, firmar un documento suele ser marcar una casilla que dice «agregar firma digital», o pasa automáticamente. Todo el proceso criptográfico ocurre detrás de escena. Ejemplo: Ana, de Recursos Humanos, le envía a Bruno el mensaje «Estás contratado, Bruno» con una digital signature.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 292" role="img" aria-labelledby="firma-titulo firma-desc">
+          <title id="firma-titulo">Firma y verificación de una digital signature</title>
+          <desc id="firma-desc">Diagrama de secuencia entre Ana y Bruno. Ana calcula el hash del mensaje y lo firma con su clave privada. Envía el mensaje más la firma. Bruno verifica la firma con la clave pública de Ana y obtiene el hash 1; calcula él mismo el hash del mensaje recibido, el hash 2; y compara: si el hash 1 es igual al hash 2, la firma es válida.</desc>
+          <text class="diagram__actor" x="48" y="20" text-anchor="middle">Ana</text>
+          <text class="diagram__actor" x="224" y="20" text-anchor="middle">Bruno</text>
+          <line class="diagram__lifeline" x1="48" y1="32" x2="48" y2="284"/>
+          <line class="diagram__lifeline" x1="224" y1="32" x2="224" y2="284"/>
+          <text class="diagram__label" x="56" y="60">calcula hash</text>
+          <text class="diagram__label" x="56" y="88">firma con privada</text>
+          <text class="diagram__label" x="136" y="128" text-anchor="middle">mensaje + firma</text>
+          <line class="diagram__msg" x1="48" y1="140" x2="222" y2="140"/>
+          <path class="diagram__head" d="M214 134 L222 140 L214 146"/>
+          <text class="diagram__label" x="216" y="184" text-anchor="end">pública → hash 1</text>
+          <text class="diagram__label" x="216" y="212" text-anchor="end">calcula → hash 2</text>
+          <text class="diagram__label" x="216" y="240" text-anchor="end">¿hash 1 = hash 2?</text>
+          <text class="diagram__label" x="216" y="268" text-anchor="end">sí → válida</text>
+        </svg>
+        <figcaption>Ana firma con su clave privada; Bruno verifica con la clave pública de Ana.</figcaption>
+      </figure>
+
+      <h3 id="seccion-4-1">4.1. La firma, en el emisor</h3>
+      <ul>
+        <li>Un algoritmo de hash calcula el hash del plaintext «Estás contratado, Bruno».</li>
+        <li>Como Ana es la única que tiene su clave privada, el hash se cifra con esa clave. El hash cifrado es la digital signature.</li>
+        <li>Ana envía el mensaje con la firma adjunta, por ejemplo por correo electrónico.</li>
+      </ul>
+      <p>El mensaje viaja legible. La firma no lo oculta: solo permite verificar su integridad y su origen.</p>
+
+      <h3 id="seccion-4-2">4.2. La verificación, en el receptor</h3>
+      <p>Bruno recibe exactamente lo que Ana envió: el mensaje y la firma. Para verificarla sigue dos caminos y compara los resultados:</p>
+      <ul>
+        <li>Descifra la firma con la clave pública de Ana y obtiene el hash que ella calculó (hash 1).</li>
+        <li>Pasa el mensaje recibido por el mismo algoritmo de hash que usó Ana y obtiene su propio hash (hash 2).</li>
+        <li>Compara el hash 1 con el hash 2.</li>
+      </ul>
+      <p>El receptor no confía en un hash que le «cuentan»: lo reconstruye por dos caminos independientes y comprueba que den lo mismo.</p>
+
+      <h3 id="seccion-4-3">4.3. Qué significa el resultado</h3>
+      <table class="matrix-table">
+        <caption>Resultado de la comparación de hashes</caption>
+        <thead>
+          <tr>
+            <th scope="col">Resultado</th>
+            <th scope="col">Qué indica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Coinciden</th>
+            <td data-label="Qué indica">El mensaje no cambió (integrity) y lo firmó quien tiene la clave privada de Ana (origin). Ana no puede negar haberlo enviado.</td>
+          </tr>
+          <tr>
+            <th scope="row">No coinciden</th>
+            <td data-label="Qué indica">El mensaje fue alterado, la firma no corresponde a ese emisor o la firma es inválida. No se puede confiar en el mensaje.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Si en el camino alguien cambia «Estás contratado, Bruno» por «No estás contratado, Bruno», el hash 2 ya no coincide con el hash 1 y la verificación falla.</p>
+      <aside class="callout">
+        <p>Relevante: es frecuente encontrar el proceso descripto como «cifrar el hash con la clave privada» y «descifrarlo con la clave pública», o directamente como «firmar» y «verificar». Las dos formas describen lo mismo.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Hash, digital signature y encryption</h2>
+      <p>Los tres mecanismos aparecen juntos en las preguntas, pero cada uno garantiza algo distinto. La clave es ver qué agrega cada uno.</p>
+      <table class="matrix-table">
+        <caption>Qué garantiza cada mecanismo por sí solo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mecanismo</th>
+            <th scope="col">Integrity</th>
+            <th scope="col">Origin</th>
+            <th scope="col">Non-repudiation</th>
+            <th scope="col">Confidentiality</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Hash</th>
+            <td data-label="Integrity">Sí</td>
+            <td data-label="Origin">No</td>
+            <td data-label="Non-repudiation">No</td>
+            <td data-label="Confidentiality">No</td>
+          </tr>
+          <tr>
+            <th scope="row">Digital signature</th>
+            <td data-label="Integrity">Sí</td>
+            <td data-label="Origin">Sí</td>
+            <td data-label="Non-repudiation">Sí</td>
+            <td data-label="Confidentiality">No</td>
+          </tr>
+          <tr>
+            <th scope="row">Encryption</th>
+            <td data-label="Integrity">No</td>
+            <td data-label="Origin">No</td>
+            <td data-label="Non-repudiation">No</td>
+            <td data-label="Confidentiality">Sí</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Si un escenario pide ocultar el contenido y además probar quién lo envió, no alcanza con un solo mecanismo: hace falta firmar y cifrar.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un proveedor niega haber enviado una orden de compra que llegó firmada digitalmente. ¿Qué propiedad permite demostrar que sí la envió?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Non-repudiation. La firma se generó con su clave privada, que solo él tiene, y cualquiera puede verificarla con su clave pública.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Descargás un archivo y su hash coincide con el publicado. ¿Qué sabés y qué no sabés todavía?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Sabés que el archivo no cambió (proof of integrity). No sabés quién lo publicó: el hash no asocia los datos a ninguna persona.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Con qué clave firma el emisor y con qué clave verifica el receptor?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El emisor firma con su propia clave privada. El receptor verifica con la clave pública del emisor.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Bruno verifica la firma de un mensaje de Ana y los dos hashes no coinciden. ¿Qué puede haber pasado?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que el mensaje se haya alterado en el camino, que la firma no sea de Ana o que la firma sea inválida. En cualquier caso, no hay que confiar en el mensaje.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Finanzas necesita enviar un informe que nadie más pueda leer y que el receptor pueda atribuir con certeza a Finanzas. ¿Alcanza con una digital signature?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. La firma aporta integrity, origin y non-repudiation, pero el contenido viaja legible. Para que nadie más lo lea, además hay que cifrarlo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué la firma usa la clave privada del emisor y no la del receptor?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque el objetivo es probar el origen: solo el emisor tiene su clave privada, así que solo él pudo generar esa firma.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Alguien cambia un solo carácter de un archivo grande y el tamaño no se modifica. ¿Qué pasa con su hash?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Cambia por completo. Por eso el hash funciona como huella digital: detecta cualquier modificación, aunque sea imperceptible a simple vista.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué hace que una digital signature sirva como non-repudiation ante un tercero y no solo ante el receptor?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que se verifica con la clave pública del emisor, que está disponible para cualquiera. Cualquier tercero puede repetir la verificación y llegar al mismo resultado.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Non-repudiation</li>
+      <li>Proof of integrity</li>
+      <li>Proof of origin</li>
+      <li>Hashing</li>
+      <li>Message digest</li>
+      <li>Digital signatures</li>
+      <li>Private key</li>
+      <li>Public key</li>
+      <li>Authentication</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.2-sp-cia.html">← 01.2 - La tríada CIA</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
