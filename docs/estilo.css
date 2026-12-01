@@ -811,3 +811,171 @@ figure.diagram figcaption {
     display: none;
   }
 }
+
+/* ---------- 20. Tabla de clasificación ----------
+   Matriz de dos ejes (tipo × categoría) con un ejemplo por celda.
+   Estructura: table.matrix-table > caption + thead + tbody;
+   cada fila abre con th[scope=row] y cada td lleva data-label con el
+   nombre de su columna. Hasta 40rem (640 px) cada fila se apila como
+   bloque y la etiqueta sale de data-label: sin scroll horizontal a 320 px. */
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.matrix-table caption {
+  padding-bottom: var(--space-2);
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.matrix-table thead th {
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.matrix-table tbody th {
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  /* Encabezados ocultos a la vista, disponibles para lectores de pantalla */
+  .matrix-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .matrix-table,
+  .matrix-table caption,
+  .matrix-table tbody,
+  .matrix-table tr,
+  .matrix-table th,
+  .matrix-table td {
+    display: block;
+  }
+
+  .matrix-table tbody {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .matrix-table tr {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: var(--space-1) 0;
+    border-bottom: none;
+  }
+
+  .matrix-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+}
+
+/* ---------- 21. Preguntas de repaso ----------
+   Pregunta numerada con la respuesta plegada. Sin JavaScript.
+   Estructura: ol.quiz > li.quiz__item > p.quiz__question
+   + details.quiz__answer > summary.quiz__summary + p. */
+.quiz {
+  list-style: none;
+  counter-reset: quiz;
+  border-top: 1px solid var(--color-border);
+}
+
+.quiz__item {
+  counter-increment: quiz;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ficha .quiz__question {
+  margin: 0 0 var(--space-2);
+}
+
+.quiz__question::before {
+  content: counter(quiz) ". ";
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--color-text-muted);
+}
+
+.quiz__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  list-style: none;
+  cursor: pointer;
+}
+
+.quiz__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Mismo chevron que el tema desplegable (sección 16) */
+.quiz__summary::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 0.25rem;
+  border-right: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  transform: rotate(-45deg);
+}
+
+.quiz__answer[open] > .quiz__summary::before {
+  transform: rotate(45deg);
+}
+
+.quiz__summary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.ficha .quiz__answer p {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  background: var(--color-bg-subtle);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* Al imprimir no hay clic: se muestran todas las respuestas */
+@media print {
+  .quiz__summary {
+    display: none;
+  }
+
+  .quiz__answer::details-content {
+    content-visibility: visible;
+  }
+}

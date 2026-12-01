@@ -188,7 +188,9 @@ BEM: `.ficha__header`, `.topic__summary`).
   se numeran correlativos dentro del tema (`01.4` no es necesariamente el
   objetivo 1.4). El objetivo que cubre cada contenido va en dos lugares: en el
   subtítulo, `<Tema> · Objetivo N.N` (o `Objetivos 1.3 y 1.4`), y al comienzo
-  de su descripción en el índice del área, `Objetivo N.N. …`.
+  de su descripción en el índice del área, `Objetivo N.N. …`. La sección 1
+  de cada contenido empieza con el enunciado del objetivo, traducido y con el
+  original en inglés entre comillas.
 
 ### Textos y vocabulario
 

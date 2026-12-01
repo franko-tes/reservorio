@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Security controls</title>
+<meta name="description" content="Objetivo 1.1 de CompTIA Security+ SY0-701: las cuatro categorías y los seis tipos de security controls, la matriz completa con un ejemplo por casillero y preguntas de repaso.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Security controls">
+<meta property="og:description" content="Categorías y tipos de security controls (objetivo 1.1 de SY0-701): matriz completa, errores comunes y preguntas de repaso.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Security controls",
+  "description": "Las cuatro categorías y los seis tipos de security controls del objetivo 1.1 de SY0-701, la matriz que los cruza y preguntas de repaso.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 1
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Security controls</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.1</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un security control</a></li>
+          <li><a href="#seccion-2">2. Las cuatro categorías</a></li>
+          <li><a href="#seccion-3">3. Los seis tipos</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Los tipos en la línea de tiempo</a></li>
+              <li><a href="#seccion-3-2">3.2. Definiciones</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. La matriz: tipo × categoría</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Un ejemplo por casillero</a></li>
+              <li><a href="#seccion-4-2">4.2. Más ejemplos por tipo</a></li>
+              <li><a href="#seccion-4-3">4.3. Un control, varios tipos</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Cómo resolver una pregunta</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un security control</h2>
+      <p>El objetivo 1.1 pide <em>comparar y contrastar distintos tipos de security controls</em> («Compare and contrast various types of security controls»).</p>
+      <p>Un security control es una salvaguarda o contramedida para evitar, detectar, contrarrestar o minimizar riesgos. No protege solo datos: también sistemas físicos, edificios y personas. Sostiene la confidencialidad, la integridad y la disponibilidad de la información.</p>
+      <p>Los controles sirven para tres cosas: evitar que un evento ocurra, minimizar el impacto de los que igual ocurren y limitar el daño si alguien logra entrar.</p>
+      <p>El objetivo 1.1 los ordena en dos ejes independientes:</p>
+      <div class="stats-row">
+        <div class="stats-row__item">
+          <span class="stats-row__number">4</span>
+          <span class="stats-row__label">categorías: con qué se implementa el control</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">6</span>
+          <span class="stats-row__label">tipos: qué busca lograr el control</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">12 %</span>
+          <span class="stats-row__label">peso del dominio 1.0 en el examen</span>
+        </div>
+      </div>
+      <p class="callout--key">Todo control tiene una categoría y un tipo: <strong class="highlight">la categoría dice con qué, el tipo dice para qué</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Las cuatro categorías</h2>
+      <p>La categoría responde una sola pregunta: ¿con qué se implementa el control?</p>
+      <dl class="term-list">
+        <div>
+          <dt>Technical</dt>
+          <dd>
+            <p>Se implementa con un sistema técnico: hardware, software o firmware. También se los llama <em>logical controls</em>.</p>
+            <p>Ejemplos: políticas configuradas en el sistema operativo que permiten o impiden funciones, firewall, antivirus, IDS/IPS, cifrado, VPN.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Managerial</dt>
+          <dd>
+            <p>Políticas, procedimientos y lineamientos que explican cómo manejar los equipos, los datos y los sistemas. También se los llama <em>administrative controls</em>.</p>
+            <p>Ejemplos: la documentación de la security policy, los standard operating procedures, la gestión de riesgos, los planes de respuesta a incidentes, de continuidad del negocio y de recuperación ante desastres.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Operational</dt>
+          <dd>
+            <p>Controles que dependen de personas en vez de tecnología: métodos y procedimientos del día a día.</p>
+            <p>Ejemplos: security guards, charlas periódicas de seguridad, afiches y programas de awareness, protección de medios físicos.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Physical</dt>
+          <dd>
+            <p>Limitan el acceso físico a un edificio, una sala o un dispositivo, y protegen las instalaciones de daños o interferencias.</p>
+            <p>Ejemplos: guard shack, cercos, cerraduras, lectores de credenciales, iluminación, carteles, cámaras.</p>
+          </dd>
+        </div>
+      </dl>
+      <aside class="callout">
+        <p>Relevante: en las preguntas pueden aparecer los sinónimos. <code>logical</code> = Technical y <code>administrative</code> = Managerial.</p>
+      </aside>
+      <p>Un límite que cuesta al principio: <strong>Managerial y Operational.</strong> Managerial define la regla, por ejemplo la política escrita. Operational son las personas aplicándola todos los días: el guardia, la capacitación.</p>
+      <aside class="callout">
+        <p>Relevante: con la caseta de guardia (guard shack) las fuentes no coinciden. En la tabla de Messer es Operational y Preventive. En otras fuentes, tanto el guard shack como el security guard figuran como Physical. En el examen, decidí por lo que describe el enunciado: si destaca a la persona, Operational; si destaca la barrera, Physical.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Los seis tipos</h2>
+      <p>El tipo responde otra pregunta: ¿qué busca lograr el control frente a un incidente?</p>
+
+      <h3 id="seccion-3-1">3.1. Los tipos en la línea de tiempo</h3>
+      <p>Una forma práctica de ubicarlos es pensar en qué momento del incidente actúa cada uno.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 296" role="img" aria-labelledby="diag-tiempo-title diag-tiempo-desc">
+          <title id="diag-tiempo-title">Tipos de control según el momento del incidente</title>
+          <desc id="diag-tiempo-desc">Línea de tiempo vertical. Antes del incidente actúan Directive, que indica qué hacer; Deterrent, que desalienta; y Preventive, que impide. Una línea punteada marca el incidente. Durante el incidente actúa Detective, que detecta. Después actúa Corrective, que corrige. Aparte, en un recuadro punteado, Compensating sustituye a un control que no se puede aplicar.</desc>
+          <line class="diagram__msg" x1="72" y1="8" x2="72" y2="232"/>
+          <polyline class="diagram__head" points="66,224 72,232 78,224"/>
+          <text class="diagram__boxlabel" x="64" y="73" text-anchor="end">Antes</text>
+          <rect class="diagram__box" x="80" y="8" width="192" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="88" y="29">Directive: indica</text>
+          <rect class="diagram__box" x="80" y="48" width="192" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="88" y="69">Deterrent: desalienta</text>
+          <rect class="diagram__box" x="80" y="88" width="192" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="88" y="109">Preventive: impide</text>
+          <line class="diagram__lifeline" x1="0" y1="140" x2="272" y2="140"/>
+          <text class="diagram__label" x="88" y="133">Incidente</text>
+          <text class="diagram__boxlabel" x="64" y="181" text-anchor="end">Durante</text>
+          <rect class="diagram__box" x="80" y="156" width="192" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="88" y="177">Detective: detecta</text>
+          <text class="diagram__boxlabel" x="64" y="221" text-anchor="end">Después</text>
+          <rect class="diagram__box" x="80" y="196" width="192" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="88" y="217">Corrective: corrige</text>
+          <text class="diagram__boxlabel" x="64" y="277" text-anchor="end">Plan B</text>
+          <rect class="diagram__box diagram__box--off" x="80" y="256" width="192" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="88" y="277">Compensating: sustituye</text>
+        </svg>
+        <figcaption>Compensating queda fuera de la línea: no depende del momento, sino de que el control ideal no se pueda aplicar.</figcaption>
+      </figure>
+
+      <h3 id="seccion-3-2">3.2. Definiciones</h3>
+      <dl class="term-list">
+        <div>
+          <dt>Preventive</dt>
+          <dd>Limita el acceso a un recurso: impide que el incidente ocurra aunque el atacante lo intente, sin dejar la decisión en manos de nadie.</dd>
+        </div>
+        <div>
+          <dt>Deterrent</dt>
+          <dd>No impide el acceso, pero desalienta: hace que el atacante lo piense dos veces antes de intentarlo. Un cartel de advertencia no detiene a quien decide entrar; una cerradura (Preventive), sí.</dd>
+        </div>
+        <div>
+          <dt>Detective</dt>
+          <dd>Identifica que algo pasó y, en algunos casos, avisa. No impide el acceso ni restaura nada: alerta y registra información sobre el ataque.</dd>
+        </div>
+        <div>
+          <dt>Corrective</dt>
+          <dd>Actúa después de que el evento se detectó. Puede revertir el impacto o permitir que el negocio siga operando con el mínimo downtime. Detectar no alcanza: Corrective es lo que vuelve las cosas a la normalidad.</dd>
+        </div>
+        <div>
+          <dt>Compensating</dt>
+          <dd>Usa otros medios cuando el control principal no se puede aplicar, no alcanza o no hay recursos para revertir el evento. Muchas veces es temporal, hasta que se resuelve el problema de fondo. A diferencia de Corrective, no revierte lo ocurrido: cubre el riesgo con otro medio.</dd>
+        </div>
+        <div>
+          <dt>Directive</dt>
+          <dd>Indica a las personas que hagan algo de forma más segura. Es un control relativamente débil: depende de que cada persona decida cumplirlo. Preventive, en cambio, bloquea sin esperar esa decisión.</dd>
+        </div>
+      </dl>
+      <p class="callout--key">El verbo del enunciado suele delatar el tipo: <strong class="highlight">impedir, desalentar, detectar, corregir, sustituir, indicar</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. La matriz: tipo × categoría</h2>
+      <p>Como los ejes son independientes, cada control se ubica cruzando los dos. Los seis tipos pueden darse en las cuatro categorías: son 24 combinaciones.</p>
+
+      <h3 id="seccion-4-1">4.1. Un ejemplo por casillero</h3>
+      <table class="matrix-table">
+        <caption>Un ejemplo de control para cada combinación de tipo y categoría</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tipo</th>
+            <th scope="col">Technical</th>
+            <th scope="col">Managerial</th>
+            <th scope="col">Operational</th>
+            <th scope="col">Physical</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Preventive</th>
+            <td data-label="Technical">Regla de firewall</td>
+            <td data-label="Managerial">Política de onboarding</td>
+            <td data-label="Operational">Guard shack (puesto de guardia)</td>
+            <td data-label="Physical">Cerradura de puerta</td>
+          </tr>
+          <tr>
+            <th scope="row">Deterrent</th>
+            <td data-label="Technical">Splash screen con aviso de seguridad al iniciar una aplicación</td>
+            <td data-label="Managerial">Amenaza de descenso</td>
+            <td data-label="Operational">Recepción que recibe a todos los que entran</td>
+            <td data-label="Physical">Carteles de advertencia sobre las consecuencias de entrar</td>
+          </tr>
+          <tr>
+            <th scope="row">Detective</th>
+            <td data-label="Technical">System logs</td>
+            <td data-label="Managerial">Revisión periódica de reportes de inicio de sesión</td>
+            <td data-label="Operational">Rondas de vigilancia por el predio</td>
+            <td data-label="Physical">Detectores de movimiento</td>
+          </tr>
+          <tr>
+            <th scope="row">Corrective</th>
+            <td data-label="Technical">Restauración desde backups</td>
+            <td data-label="Managerial">Política para reportar problemas de seguridad</td>
+            <td data-label="Operational">Contactar a las autoridades</td>
+            <td data-label="Physical">Matafuegos</td>
+          </tr>
+          <tr>
+            <th scope="row">Compensating</th>
+            <td data-label="Technical">Bloquear el tráfico con el firewall mientras no hay parche</td>
+            <td data-label="Managerial">Separation of duties</td>
+            <td data-label="Operational">Varios guardias trabajando a la vez</td>
+            <td data-label="Physical">Generador ante un corte de energía</td>
+          </tr>
+          <tr>
+            <th scope="row">Directive</th>
+            <td data-label="Technical">Políticas de almacenamiento de archivos (por ejemplo, guardar lo sensible en una carpeta protegida)</td>
+            <td data-label="Managerial">Política de compliance</td>
+            <td data-label="Operational">Capacitación sobre las security policies</td>
+            <td data-label="Physical">Cartel «Authorized personnel only»</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Fijate que ninguna categoría está atada a un tipo: Physical no es solo Preventive (el detector de movimiento es Detective; el matafuegos, Corrective). Cada casillero tiene un ejemplo posible, no el único. Según la organización y el escenario, un mismo control puede caer en otra categoría o en otro tipo.</p>
+      </aside>
+
+      <h3 id="seccion-4-2">4.2. Más ejemplos por tipo</h3>
+      <dl class="term-list">
+        <div>
+          <dt>Preventive</dt>
+          <dd>IPS, cifrado, control de acceso, lector de credenciales.</dd>
+        </div>
+        <div>
+          <dt>Deterrent</dt>
+          <dd>Perros guardianes, cámaras a la vista, alambre de púas, cercos, iluminación.</dd>
+        </div>
+        <div>
+          <dt>Detective</dt>
+          <dd>IDS, SIEM, videovigilancia (CCTV).</dd>
+        </div>
+        <div>
+          <dt>Corrective</dt>
+          <dd>UPS, procedimientos de respuesta a incidentes.</dd>
+        </div>
+        <div>
+          <dt>Compensating</dt>
+          <dd>Monitoreo adicional, una tecnología de seguridad alternativa, un proceso manual.</dd>
+        </div>
+        <div>
+          <dt>Directive</dt>
+          <dd>Políticas, procedimientos, awareness training.</dd>
+        </div>
+      </dl>
+
+      <h3 id="seccion-4-3">4.3. Un control, varios tipos</h3>
+      <p>Un mismo control puede cumplir más de un tipo. Lo que decide es para qué se usa en el escenario:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Cámara</dt>
+          <dd>Si graba y permite ver lo que pasó, es Detective. Si está a la vista para que el intruso desista, es Deterrent.</dd>
+        </div>
+        <div>
+          <dt>Security guard</dt>
+          <dd>Controlando identificaciones es Preventive; haciendo rondas, Detective; trabajando junto a otros para que ninguno tenga acceso a todo, Compensating. En los tres casos la categoría es Operational: lo hace una persona.</dd>
+        </div>
+        <div>
+          <dt>Cartel</dt>
+          <dd>Si advierte consecuencias para quien entre, es Deterrent. Si indica quién puede pasar, como «Authorized personnel only» en una puerta sin cerradura, es Directive. En los dos casos la categoría es Physical.</dd>
+        </div>
+        <div>
+          <dt>Regla de firewall</dt>
+          <dd>Como control habitual de acceso a la red es Preventive. Puesta para tapar una vulnerabilidad hasta que llegue el parche, es Compensating.</dd>
+        </div>
+        <div>
+          <dt>UPS y generador</dt>
+          <dd>Los dos mantienen la energía durante un corte, pero las fuentes los clasifican distinto: la UPS como Corrective (Course Notes) y el generador como Physical y Compensating (Messer). Si aparecen en el examen, guiate por el propósito que describe el enunciado: recuperar tras el incidente es Corrective; sustituir lo que falta, Compensating.</dd>
+        </div>
+      </dl>
+      <p class="callout--key">Si el control encaja en dos tipos, <strong class="highlight">elegí el que coincide con el propósito que describe el enunciado</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Cómo resolver una pregunta</h2>
+      <p>Frente a un escenario, hacé las dos preguntas por separado:</p>
+      <ul>
+        <li><strong>¿Con qué se implementa?</strong> Tecnología → Technical. Política o procedimiento → Managerial. Personas → Operational. Barrera o elemento del lugar → Physical.</li>
+        <li><strong>¿Qué busca lograr?</strong> Impedir → Preventive. Desalentar → Deterrent. Detectar o alertar → Detective. Revertir o recuperar → Corrective. Sustituir otro control → Compensating. Indicar qué hacer → Directive.</li>
+      </ul>
+      <p class="callout--key">Si la pregunta pide la categoría, no contestes con el tipo: <strong class="highlight">leé qué eje te están preguntando</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <p>Escenarios en techcorp.local. Pensá la respuesta antes de abrirla.</p>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">En el estacionamiento de Techcorp se colocan carteles que advierten que habrá consecuencias para quien ingrese sin autorización. ¿Categoría y tipo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Physical y Deterrent. El cartel no impide el paso: desalienta.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">La puerta de la sala de servidores no tiene cerradura, pero lleva un cartel que dice «Authorized personnel only». ¿Qué tipo de control es el cartel?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Directive (y Physical). Indica quién puede pasar, pero no amenaza con consecuencias ni impide la entrada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En la entrada del edificio, un guardia revisa la identificación de cada persona antes de dejarla pasar. ¿Categoría y tipo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Operational y Preventive. Lo ejecuta una persona y limita el acceso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Cada semana, el responsable de Sistemas revisa los reportes de quién inició sesión en los servidores. ¿Qué tipo de control es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Detective. No frena el acceso: identifica lo que pasó.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un equipo de Finanzas queda cifrado por ransomware. Sistemas lo borra y lo restaura desde un backup. ¿Categoría y tipo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Technical y Corrective. Revierte el impacto después del incidente.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El desarrollador de una aplicación crítica avisa que tiene una vulnerabilidad grave y que el parche llegará más adelante. Hoy mismo, Sistemas crea una regla de firewall que bloquea la explotación. ¿Qué tipo de control es esa regla?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Compensating (y Technical). Cubre el riesgo con otro medio mientras no se puede aplicar el control principal, que es el parche.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Se corta la luz en el edificio y se enciende un generador hasta que vuelve la energía. ¿Categoría y tipo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Physical y Compensating. Reemplaza a la energía principal mientras se restablece.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Todos los Empleados hacen un curso sobre las security policies de la empresa. ¿Categoría y tipo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Operational y Directive. Lo dictan y lo hacen personas, y les indica cómo actuar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Al abrir una aplicación interna aparece una pantalla que avisa que el acceso no autorizado está prohibido. ¿Categoría y tipo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Technical y Deterrent. Es una splash screen: no bloquea, desalienta.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál de estos NO es un control Physical: detector de movimiento, matafuegos, separation of duties o cerradura?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Separation of duties. Es una regla sobre cómo se reparten las tareas: Managerial (y Compensating).</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>security controls</li>
+      <li>categorías</li>
+      <li>tipos</li>
+      <li>matriz</li>
+      <li>SY0-701 1.1</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <span></span>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
