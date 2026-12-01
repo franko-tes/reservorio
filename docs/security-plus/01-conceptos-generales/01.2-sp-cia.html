@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: La tríada CIA</title>
+<meta name="description" content="Confidentiality, Integrity y Availability: qué protege cada pilar de la tríada CIA, con qué mecanismos se logra y cómo reconocerlo en una pregunta del examen Security+ SY0-701.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: La tríada CIA">
+<meta property="og:description" content="Confidentiality, Integrity y Availability: qué protege cada pilar, con qué mecanismos y cómo reconocerlo en una pregunta.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: La tríada CIA",
+  "description": "Confidentiality, Integrity y Availability: qué protege cada pilar de la tríada CIA, con qué mecanismos se logra y cómo reconocerlo en una pregunta del examen.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 2
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>La tríada CIA</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es la tríada CIA</a></li>
+          <li><a href="#seccion-2">2. Confidentiality</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Encryption</a></li>
+              <li><a href="#seccion-2-2">2.2. Access controls</a></li>
+              <li><a href="#seccion-2-3">2.3. Factores de autenticación</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Integrity</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Hashing</a></li>
+              <li><a href="#seccion-3-2">3.2. Digital signatures</a></li>
+              <li><a href="#seccion-3-3">3.3. Certificates y nonrepudiation</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Availability</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Fault tolerance y redundancia</a></li>
+              <li><a href="#seccion-4-2">4.2. Patching</a></li>
+              <li><a href="#seccion-4-3">4.3. Backups y recuperación</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Cómo identificar el pilar en una pregunta</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es la tríada CIA</h2>
+      <p>El objetivo 1.2 pide <em>resumir conceptos fundamentales de seguridad</em> («Summarize fundamental security concepts»). Esta página cubre el primero de la lista: Confidentiality, Integrity, and Availability (CIA).</p>
+      <p>La tríada CIA es la forma más simple de recordar los tres objetivos de la seguridad de la información. Cualquier control, ataque o incidente se puede describir según cuál de los tres protege o rompe.</p>
+      <dl class="term-list">
+        <div>
+          <dt>Confidentiality</dt>
+          <dd>Que la información solo la vea quien está autorizado.</dd>
+        </div>
+        <div>
+          <dt>Integrity</dt>
+          <dd>Que la información no se modifique sin autorización: el receptor recibe exactamente lo que se envió.</dd>
+        </div>
+        <div>
+          <dt>Availability</dt>
+          <dd>Que los sistemas y los datos estén accesibles para los usuarios autorizados cuando los necesitan.</dd>
+        </div>
+      </dl>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 232" role="img" aria-labelledby="cia-titulo cia-desc">
+          <title id="cia-titulo">La tríada CIA</title>
+          <desc id="cia-desc">Triángulo con un pilar en cada vértice: Confidentiality arriba, Integrity abajo a la izquierda y Availability abajo a la derecha. En el centro, la palabra CIA.</desc>
+          <polygon class="diagram__box" points="136,40 40,192 232,192"/>
+          <text class="diagram__actor" x="136" y="24" text-anchor="middle">Confidentiality</text>
+          <text class="diagram__actor" x="4" y="220">Integrity</text>
+          <text class="diagram__actor" x="268" y="220" text-anchor="end">Availability</text>
+          <text class="diagram__boxlabel" x="136" y="148" text-anchor="middle">CIA</text>
+        </svg>
+        <figcaption>Los tres pilares se suelen dibujar como un triángulo, uno en cada vértice.</figcaption>
+      </figure>
+      <aside class="callout">
+        <p>Relevante: a veces aparece como AIC Triad, para no confundirla con la agencia de inteligencia de Estados Unidos. No tiene ninguna relación con ella: son los mismos tres pilares en otro orden.</p>
+      </aside>
+      <p>Los tres pilares tienen que convivir: <strong class="highlight">la seguridad no sirve si deja los sistemas inutilizables</strong>. Un control que protege la confidencialidad pero vuelve inaccesible el servicio rompe la availability.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Confidentiality</h2>
+      <p>El desafío es que los datos estén disponibles, pero <strong class="highlight">solo para las personas correctas</strong>. Confidentiality es evitar que la información llegue a quien no corresponde. Se logra con tres mecanismos principales.</p>
+
+      <h3 id="seccion-2-1">2.1. Encryption</h3>
+      <p>El emisor cifra los datos y los envía; el receptor los descifra y recupera el texto original (plaintext). Si alguien intercepta los datos en el camino, solo ve contenido cifrado del que no puede sacar nada útil.</p>
+
+      <h3 id="seccion-2-2">2.2. Access controls</h3>
+      <p>Limitan a qué información puede acceder cada usuario. Por ejemplo, el grupo Sistemas puede ver y modificar la documentación técnica en <code>docs.techcorp.local</code>, pero no tiene ningún acceso a las planillas de Finanzas.</p>
+
+      <h3 id="seccion-2-3">2.3. Factores de autenticación</h3>
+      <p>Pedir factores adicionales al iniciar sesión (MFA) también protege la confidencialidad: sin las credenciales correctas nadie entra a la cuenta, y cada factor que se suma la refuerza.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes suman otros mecanismos de confidentiality, como protocolos seguros (TLS) para los datos en tránsito, data classification, políticas de manejo de la información y capacitación del personal.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Integrity</h2>
+      <p>Cuando recibís datos de un tercero, querés verificar que son exactamente los mismos que se enviaron y que nadie los modificó mientras viajaban por la red. Integrity es <strong class="highlight">detectar cualquier cambio no autorizado</strong>.</p>
+
+      <h3 id="seccion-3-1">3.1. Hashing</h3>
+      <p>El emisor calcula el hash de los datos y envía los datos junto con el hash. El receptor aplica la misma función de hash a lo que recibió: si su resultado coincide con el hash del emisor, los datos llegaron sin cambios. Los checksums cumplen la misma función: detectar si los datos cambiaron o se corrompieron.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 256" role="img" aria-labelledby="hash-titulo hash-desc">
+          <title id="hash-titulo">Verificación de integridad con un hash</title>
+          <desc id="hash-desc">Diagrama de secuencia entre Emisor y Receptor. El emisor calcula el hash y envía los datos más el hash. El receptor recalcula el hash de los datos recibidos y compara: si los dos hashes son iguales, los datos están íntegros.</desc>
+          <text class="diagram__actor" x="48" y="20" text-anchor="middle">Emisor</text>
+          <text class="diagram__actor" x="224" y="20" text-anchor="middle">Receptor</text>
+          <line class="diagram__lifeline" x1="48" y1="32" x2="48" y2="248"/>
+          <line class="diagram__lifeline" x1="224" y1="32" x2="224" y2="248"/>
+          <text class="diagram__label" x="56" y="64">calcula hash</text>
+          <text class="diagram__label" x="136" y="100" text-anchor="middle">datos + hash</text>
+          <line class="diagram__msg" x1="48" y1="112" x2="222" y2="112"/>
+          <path class="diagram__head" d="M214 106 L222 112 L214 118"/>
+          <text class="diagram__label" x="216" y="160" text-anchor="end">recalcula hash</text>
+          <text class="diagram__label" x="216" y="196" text-anchor="end">¿coinciden?</text>
+          <text class="diagram__label" x="216" y="232" text-anchor="end">sí → íntegro</text>
+        </svg>
+        <figcaption>Si los hashes no coinciden, los datos cambiaron en el camino.</figcaption>
+      </figure>
+      <p>Un caso típico: Sistemas publica un instalador en <code>descargas.techcorp.local</code> junto con su hash. Quien lo descarga calcula el hash del archivo y lo compara con el publicado antes de instalarlo.</p>
+      <p>Hashing no es encryption. La frase <span class="error-mark">«el hash protege la confidencialidad del archivo»</span> es falsa: el hash no oculta el contenido, solo permite detectar si cambió.</p>
+
+      <h3 id="seccion-3-2">3.2. Digital signatures</h3>
+      <p>Una digital signature refuerza la integridad. El emisor toma el hash de los datos y lo firma con su clave privada (criptografía asimétrica). El receptor verifica la firma con la clave pública del emisor y así confirma dos cosas:</p>
+      <ul>
+        <li>que los datos no cambiaron (integrity);</li>
+        <li>quién los envió, porque solo el dueño de la clave privada pudo generar esa firma.</li>
+      </ul>
+      <p>La firma no cifra el contenido para ocultarlo: los datos viajan legibles. Si además se necesita confidentiality, hay que cifrarlos aparte.</p>
+
+      <h3 id="seccion-3-3">3.3. Certificates y nonrepudiation</h3>
+      <p>Los certificates identifican dispositivos o personas y suman otro nivel de integridad, sobre todo cuando se transfieren datos entre dispositivos.</p>
+      <p>Nonrepudiation es tener prueba de integridad y de origen: se puede confirmar sin dudas que la información recibida la envió realmente quien dice haberla enviado, y esa persona no puede negarlo después.</p>
+      <aside class="callout">
+        <p>Relevante: algunas fuentes también ubican los access controls dentro de integrity, porque limitar quién puede escribir impide modificaciones no autorizadas.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Availability</h2>
+      <p>Availability asegura que las personas autorizadas puedan acceder a los datos y sistemas cuando los necesitan. No significa «nunca apagar nada», sino que <strong class="highlight">el servicio siga funcionando o se recupere rápido</strong>, incluso mientras se aplican controles de seguridad.</p>
+      <p>También sirven a la availability el mantenimiento planificado y el balanceo de carga (load balancing).</p>
+
+      <h3 id="seccion-4-1">4.1. Fault tolerance y redundancia</h3>
+      <p>Los sistemas se diseñan para estar siempre en funcionamiento. Con fault tolerance hay componentes múltiples: si uno falla, otro toma su lugar y el sistema sigue operando con normalidad. Por ejemplo, un servidor con dos fuentes de alimentación sigue encendido si una se quema.</p>
+
+      <h3 id="seccion-4-2">4.2. Patching</h3>
+      <p>Mantener los sistemas gestionados y actualizados los vuelve más estables y cierra agujeros de seguridad que alguien podría explotar para entrar o para tirar el servicio.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo clasifican distinto. Algunas no listan el patching entre los mecanismos de availability. Acá se sigue el criterio de ubicarlo en availability por su efecto en la estabilidad del sistema.</p>
+      </aside>
+
+      <h3 id="seccion-4-3">4.3. Backups y recuperación</h3>
+      <p>Los backups regulares y los planes de recuperación ante desastres (disaster recovery) permiten volver a operar después de una pérdida de datos, una falla grave o un ataque. Entre las amenazas típicas a la availability están las fallas de hardware, los cortes de energía y los ataques de denegación de servicio (DDoS).</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Cómo identificar el pilar en una pregunta</h2>
+      <p>Cada pilar responde a una pregunta. Si el escenario describe un problema, buscá qué se perdió; si describe un control, buscá qué protege.</p>
+      <ul>
+        <li>¿La vio alguien que no debía? → Confidentiality.</li>
+        <li>¿La cambiaron? → Integrity.</li>
+        <li>¿No se puede usar? → Availability.</li>
+      </ul>
+      <p>Lo opuesto a la tríada CIA es la tríada DAD (Disclosure, Alteration, Destruction): cada término describe cómo se rompe un pilar.</p>
+      <table class="matrix-table">
+        <caption>Cada pilar con lo que lo rompe y cómo se protege</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pilar</th>
+            <th scope="col">Lo rompe (DAD)</th>
+            <th scope="col">Mecanismos típicos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Confidentiality</th>
+            <td data-label="Lo rompe">Disclosure: acceso o exposición no autorizada</td>
+            <td data-label="Mecanismos">Encryption, access controls, MFA</td>
+          </tr>
+          <tr>
+            <th scope="row">Integrity</th>
+            <td data-label="Lo rompe">Alteration: cambios no autorizados</td>
+            <td data-label="Mecanismos">Hashing, checksums, digital signatures, certificates</td>
+          </tr>
+          <tr>
+            <th scope="row">Availability</th>
+            <td data-label="Lo rompe">Destruction: borrado, corrupción o daño físico</td>
+            <td data-label="Mecanismos">Fault tolerance, redundancia, patching, backups</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Ojo con los controles que cumplen más de un papel: una digital signature no da confidentiality, y un backup no evita que alguien lea los datos. Asociá cada mecanismo con lo que efectivamente garantiza.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante captura el tráfico entre una notebook de Empleados y el servidor de correo, pero solo obtiene contenido ilegible. ¿Qué pilar se preservó y con qué mecanismo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Confidentiality, gracias a encryption. Interceptar los datos cifrados no le permite al atacante saber qué contienen.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Descargás un instalador de <code>descargas.techcorp.local</code> y el hash que calculás no coincide con el publicado. ¿Qué indica y qué pilar está en juego?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Integrity: el archivo no es idéntico al original, ya sea porque se corrompió o porque alguien lo modificó. No hay que instalarlo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un DDoS deja fuera de servicio el portal de Empleados durante horas. No se filtraron ni se modificaron datos. ¿Qué pilar se vio afectado?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Availability: los usuarios autorizados no pueden acceder al servicio cuando lo necesitan.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El grupo Sistemas no puede abrir las planillas de Finanzas, aunque las dos áreas usan el mismo servidor de archivos. ¿Qué mecanismo lo impide y qué pilar protege?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Access controls, que protegen la confidentiality: cada grupo accede solo a la información que le corresponde.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un hash y una digital signature permiten detectar que los datos cambiaron. ¿Qué agrega la firma?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Confirma quién envió los datos: el hash está firmado con la clave privada del emisor y se verifica con su clave pública. Eso aporta además nonrepudiation.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Durante una transferencia, alguien cambia el monto de un pago sin que se note. ¿Qué término de la tríada DAD describe el ataque y qué pilar rompe?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Alteration, que rompe la integrity: los datos que llegan no son los que se enviaron.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Falla uno de los discos de un servidor y el servicio sigue funcionando sin interrupciones porque otro componente toma su lugar. ¿Cómo se llama esa característica y a qué pilar sirve?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Fault tolerance, que sirve a la availability.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un compañero dice que firmar digitalmente un contrato impide que terceros lean su contenido. ¿Tiene razón?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. La firma garantiza integrity y origen, pero no oculta el contenido. Para la confidentiality hay que cifrarlo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Se habilita MFA en todas las cuentas de techcorp.local. ¿Qué pilar se refuerza en primer lugar?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Confidentiality: sin los factores correctos nadie accede a la cuenta ni a la información que contiene.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un ransomware cifra los archivos del servidor de Finanzas y la empresa vuelve a operar restaurando el backup de la noche anterior. ¿Qué pilar se recuperó con el backup?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Availability: los datos vuelven a estar accesibles para quienes los necesitan.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>CIA Triad</li>
+      <li>Confidentiality</li>
+      <li>Integrity</li>
+      <li>Availability</li>
+      <li>Encryption</li>
+      <li>Access controls</li>
+      <li>Hashing</li>
+      <li>Digital signatures</li>
+      <li>Nonrepudiation</li>
+      <li>Fault tolerance</li>
+      <li>DAD</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.1-sp-controles.html">← 01.1 - Security controls</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
