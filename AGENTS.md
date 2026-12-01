@@ -184,6 +184,11 @@ BEM: `.ficha__header`, `.topic__summary`).
 - **Pie:** vuelve al **área** y sube al inicio de la página.
 - **Etiquetas** (`ul.tags`) al final de cada contenido; no se muestran en los
   índices.
+- **Área Security+:** los temas son los 5 dominios del examen y los contenidos
+  se numeran correlativos dentro del tema (`01.4` no es necesariamente el
+  objetivo 1.4). El objetivo que cubre cada contenido va en dos lugares: en el
+  subtítulo, `<Tema> · Objetivo N.N` (o `Objetivos 1.3 y 1.4`), y al comienzo
+  de su descripción en el índice del área, `Objetivo N.N. …`.
 
 ### Textos y vocabulario
 
