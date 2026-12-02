@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Authentication, Authorization y Accounting (AAA)</title>
+<meta name="description" content="El framework AAA: identification, authentication de personas y de sistemas, authorization models y accounting, con el ejemplo de un acceso por VPN contra un AAA server.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Authentication, Authorization y Accounting (AAA)">
+<meta property="og:description" content="Authentication de personas y de sistemas, authorization models y accounting, con el ejemplo de un acceso por VPN.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Authentication, Authorization y Accounting (AAA)",
+  "description": "El framework AAA: identification, authentication de personas y de sistemas, authorization models y accounting, con el ejemplo de un acceso por VPN contra un AAA server.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 4
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Authentication, Authorization y Accounting (AAA)</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es el framework AAA</a></li>
+          <li><a href="#seccion-2">2. Authentication</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Authenticating people</a></li>
+              <li><a href="#seccion-2-2">2.2. Ejemplo: acceso por VPN con un AAA server</a></li>
+              <li><a href="#seccion-2-3">2.3. Authenticating systems</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Authorization</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Sin modelo: permisos usuario por usuario</a></li>
+              <li><a href="#seccion-3-2">3.2. Authorization models</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Accounting</a></li>
+          <li><a href="#seccion-5">5. Cómo identificar cada paso en una pregunta</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es el framework AAA</h2>
+      <p>El objetivo 1.2 pide <em>resumir conceptos fundamentales de seguridad</em> («Summarize fundamental security concepts»). Esta página cubre Authentication, Authorization, and Accounting (AAA): authenticating people, authenticating systems y authorization models.</p>
+      <p>El login de todos los días ya es AAA: escribís tu usuario y tu contraseña, quizás algún factor adicional, y si todo es correcto accedés a los recursos del sistema. Detrás hay cuatro pasos:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Identification</dt>
+          <dd>Decís quién sos: afirmás ser un usuario determinado, por ejemplo con tu nombre de usuario.</dd>
+        </div>
+        <div>
+          <dt>Authentication</dt>
+          <dd>Probás que sos quien decís ser: el sistema verifica la contraseña y los demás factores de autenticación.</dd>
+        </div>
+        <div>
+          <dt>Authorization</dt>
+          <dd>Una vez probada tu identidad, se determina a qué tenés acceso.</dd>
+        </div>
+        <div>
+          <dt>Accounting</dt>
+          <dd>Queda registro de lo que pasó: cuándo entraste, cuántos datos enviaste o recibiste y cuándo saliste.</dd>
+        </div>
+      </dl>
+      <p>Las tres «A» son authentication, authorization y accounting; identification es el paso previo. La confusión más común es mezclar las dos primeras: <strong class="highlight">authentication prueba quién sos; authorization decide qué podés hacer</strong>. Por eso la frase <span class="error-mark">«si el usuario se autenticó, puede acceder a todo»</span> es falsa: estar autenticado no da permisos por sí solo.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Authentication</h2>
+
+      <h3 id="seccion-2-1">2.1. Authenticating people</h3>
+      <p>Una persona prueba su identidad con algo que solo ella debería poder presentar: la contraseña secreta o factores de autenticación adicionales. Si la información coincide con la del usuario que dice ser, el sistema da por probada su identidad.</p>
+
+      <h3 id="seccion-2-2">2.2. Ejemplo: acceso por VPN con un AAA server</h3>
+      <p>Un empleado está en Internet y necesita llegar a un file server interno de techcorp.local. En el medio hay un VPN concentrator (puede ser un firewall), que le pide un login.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 236" role="img" aria-labelledby="vpn-titulo vpn-desc">
+          <title id="vpn-titulo">Authentication por VPN contra un AAA server</title>
+          <desc id="vpn-desc">Diagrama de secuencia entre Cliente, VPN y AAA server. El cliente envía su login al VPN concentrator. El concentrador consulta al AAA server. El AAA server responde que las credenciales están aprobadas. El concentrador le da acceso al cliente. Las respuestas van con línea punteada.</desc>
+          <text class="diagram__actor" x="32" y="20" text-anchor="middle">Cliente</text>
+          <text class="diagram__actor" x="132" y="20" text-anchor="middle">VPN</text>
+          <text class="diagram__actor" x="232" y="20" text-anchor="middle">AAA server</text>
+          <line class="diagram__lifeline" x1="32" y1="32" x2="32" y2="228"/>
+          <line class="diagram__lifeline" x1="132" y1="32" x2="132" y2="228"/>
+          <line class="diagram__lifeline" x1="232" y1="32" x2="232" y2="228"/>
+          <text class="diagram__label" x="82" y="64" text-anchor="middle">login</text>
+          <line class="diagram__msg" x1="32" y1="76" x2="130" y2="76"/>
+          <path class="diagram__head" d="M122 70 L130 76 L122 82"/>
+          <text class="diagram__label" x="182" y="108" text-anchor="middle">consulta</text>
+          <line class="diagram__msg" x1="132" y1="120" x2="230" y2="120"/>
+          <path class="diagram__head" d="M222 114 L230 120 L222 126"/>
+          <text class="diagram__label" x="182" y="152" text-anchor="middle">aprobado</text>
+          <line class="diagram__msg diagram__msg--reply" x1="232" y1="164" x2="134" y2="164"/>
+          <path class="diagram__head" d="M142 158 L134 164 L142 170"/>
+          <text class="diagram__label" x="82" y="196" text-anchor="middle">acceso</text>
+          <line class="diagram__msg diagram__msg--reply" x1="132" y1="208" x2="34" y2="208"/>
+          <path class="diagram__head" d="M42 202 L34 208 L42 214"/>
+        </svg>
+        <figcaption>El concentrador no guarda credenciales: se las pregunta al AAA server.</figcaption>
+      </figure>
+      <ul>
+        <li>El cliente envía usuario y contraseña al VPN concentrator.</li>
+        <li>El concentrador no tiene información sobre usuarios, contraseñas ni factores de autenticación. En la mayoría de las organizaciones todo eso está en un servidor central: el AAA server.</li>
+        <li>El concentrador le pregunta al AAA server si lo que envió el cliente coincide con algún usuario de su base de datos.</li>
+        <li>Si coincide, el AAA server responde que las credenciales están aprobadas.</li>
+        <li>El concentrador ya sabe que el usuario es quien dice ser y le permite acceder al file server interno.</li>
+      </ul>
+
+      <h3 id="seccion-2-3">2.3. Authenticating systems</h3>
+      <p>Un equipo de seguridad gestiona cientos o miles de sistemas, muchos en lugares que nunca va a ver. ¿Cómo se verifica que una notebook que intenta conectarse a la red es un equipo autorizado? La notebook no puede escribir una contraseña, y tampoco conviene guardar contraseñas en equipos que están en la calle.</p>
+      <p>La solución habitual es instalar en el equipo un certificate firmado digitalmente y comprobarlo durante el login. Así, quien tenga que verificarlo puede confirmar que se trata de una notebook de la empresa. Puede hacerlo el VPN concentrator, para aceptar solo dispositivos corporativos, o el software de gestión, para validar equipos en la red local o en cualquier parte del mundo.</p>
+      <p>Para esto hace falta una Certificate Authority (CA): el dispositivo o software que gestiona todos los certificados del entorno.</p>
+      <ul>
+        <li>En la CA se crea un certificado exclusivo para esa notebook, y la CA lo firma digitalmente.</li>
+        <li>El certificado se instala en la notebook y se usa como factor de autenticación cada vez que se conecta.</li>
+        <li>Al verificarlo, se comprueba que realmente lo firmó la CA en la que confía la organización.</li>
+      </ul>
+      <p>La CA, a su vez, tiene su propio certificado, firmado por una root CA. Cada certificado se verifica contra el de quien lo firmó:</p>
+      <ul class="tree">
+        <li>Root CA
+          <ul>
+            <li>CA de techcorp.local <span class="muted-detail">(certificado firmado por la root CA)</span>
+              <ul>
+                <li>notebook-042 <span class="muted-detail">(device certificate firmado por la CA)</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes suman otras formas de authenticating systems, como permitir solo ciertas direcciones IP (IP allow list) o filtrar por dirección MAC.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Authorization</h2>
+      <p>Una vez autenticado el usuario o el dispositivo, hay que decidir a qué recursos accede. Si trabajás en Logística, deberías acceder a los sistemas de Logística y no a la información de Finanzas.</p>
+
+      <h3 id="seccion-3-1">3.1. Sin modelo: permisos usuario por usuario</h3>
+      <p>Sin un authorization model, a cada usuario se le asignan derechos y permisos directamente sobre cada recurso. Una persona de Logística necesita, por ejemplo, crear etiquetas de envío, hacer el seguimiento de los envíos, ver los reportes mensuales y consultar los datos de contacto de los clientes. Habría que darle cada uno de esos permisos a su cuenta, uno por uno.</p>
+      <p>Con una sola persona es manejable. Con decenas o cientos de usuarios y decenas o cientos de recursos, configurar cada combinación a mano no escala.</p>
+
+      <h3 id="seccion-3-2">3.2. Authorization models</h3>
+      <p>Un authorization model se ubica entre los usuarios o servicios y los datos o aplicaciones a los que acceden. Funciona como una abstracción: <strong class="highlight">separa a los usuarios de la información a la que acceden</strong>. Los modelos suelen definirse por roles, por organizaciones, por atributos o por otras características.</p>
+      <p>En el ejemplo, se crea un grupo Logística con todos los permisos que necesita el área. Después, en lugar de asignar permisos a cada persona, se agrega a cada usuario al grupo. Con ese único paso, cualquier cantidad de usuarios obtiene acceso a lo que necesita, sin importar cuántos usuarios ni cuántos recursos haya.</p>
+      <table class="matrix-table">
+        <caption>Permisos sin modelo y con authorization model</caption>
+        <thead>
+          <tr>
+            <th scope="col">Aspecto</th>
+            <th scope="col">Sin modelo</th>
+            <th scope="col">Con modelo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Dónde se asignan los permisos</th>
+            <td data-label="Sin modelo">En cada cuenta, uno por uno</td>
+            <td data-label="Con modelo">Una sola vez, en el grupo</td>
+          </tr>
+          <tr>
+            <th scope="row">Usuario nuevo</th>
+            <td data-label="Sin modelo">Hay que repetir toda la configuración</td>
+            <td data-label="Con modelo">Se lo agrega al grupo</td>
+          </tr>
+          <tr>
+            <th scope="row">Escala</th>
+            <td data-label="Sin modelo">El trabajo crece con cada usuario y cada recurso</td>
+            <td data-label="Con modelo">Soporta miles de usuarios y recursos</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Accounting</h2>
+      <p>Todo sistema de seguridad necesita un registro de lo que pasó exactamente. Accounting es llevar ese registro: a qué hora inició sesión cada usuario, cuántos datos envió o recibió y a qué hora la cerró, y también los intentos fallidos, los cambios de permisos y las acciones administrativas.</p>
+      <p>Sin accounting no hay forma de reconstruir qué hizo cada identidad: <strong class="highlight">los logs son la base del accounting</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: a veces el término aparece como auditing, y se lo vincula con accountability, el principio de que cada persona responda por sus acciones dentro del sistema.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Cómo identificar cada paso en una pregunta</h2>
+      <p>Cada paso responde a una pregunta distinta. Ubicá en el escenario cuál de ellas se está resolviendo.</p>
+      <table class="matrix-table">
+        <caption>Los pasos del login y la pregunta que responde cada uno</caption>
+        <thead>
+          <tr>
+            <th scope="col">Paso</th>
+            <th scope="col">Pregunta</th>
+            <th scope="col">Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Identification</th>
+            <td data-label="Pregunta">¿Quién decís que sos?</td>
+            <td data-label="Ejemplo">Escribir el nombre de usuario</td>
+          </tr>
+          <tr>
+            <th scope="row">Authentication</th>
+            <td data-label="Pregunta">¿Podés probarlo?</td>
+            <td data-label="Ejemplo">Contraseña, factor adicional, certificado del dispositivo</td>
+          </tr>
+          <tr>
+            <th scope="row">Authorization</th>
+            <td data-label="Pregunta">¿Qué podés hacer?</td>
+            <td data-label="Ejemplo">Pertenecer al grupo Logística y acceder a sus sistemas</td>
+          </tr>
+          <tr>
+            <th scope="row">Accounting</th>
+            <td data-label="Pregunta">¿Qué hiciste?</td>
+            <td data-label="Ejemplo">Log con hora de entrada, datos transferidos y hora de salida</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un usuario escribe su nombre de usuario en la pantalla de login, pero todavía no ingresó la contraseña. ¿En qué paso está?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Identification: afirmó quién es, pero todavía no lo probó. La prueba llega con la authentication.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado de Logística inicia sesión sin problemas, pero recibe «acceso denegado» al abrir una planilla de Finanzas. ¿Qué paso de AAA lo bloqueó?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Authorization. La authentication funcionó, pero sus permisos no incluyen los recursos de Finanzas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En un acceso por VPN, ¿por qué el VPN concentrator le consulta al AAA server en lugar de verificar las credenciales por su cuenta?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque el concentrador no guarda usuarios, contraseñas ni factores de autenticación: esa información está centralizada en el AAA server.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">La empresa quiere que solo las notebooks corporativas puedan conectarse por VPN, sin guardar contraseñas en los equipos. ¿Qué conviene usar?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un device certificate en cada notebook, firmado por la CA de la organización, que se verifica durante el login.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué componente se necesita en el entorno para crear y firmar los certificados de los dispositivos?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una Certificate Authority (CA), que gestiona todos los certificados del entorno. Su propio certificado está firmado por una root CA.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Entran 50 personas nuevas a Logística y cada una necesita acceso a 20 sistemas. ¿Qué resuelve un authorization model en este caso?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Evita configurar 1000 permisos a mano: los permisos ya están definidos en el grupo Logística y alcanza con agregar a las 50 personas al grupo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Después de un incidente, el SOC necesita saber a qué hora se conectó una cuenta y cuántos datos transfirió. ¿De qué parte de AAA sale esa información?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>De accounting: el registro de inicio y cierre de sesión y de los datos enviados y recibidos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un usuario ingresa una contraseña correcta y un segundo factor. ¿Qué paso de AAA cumplen esos datos?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Authentication: prueban que el usuario es quien dijo ser. Todavía no definen a qué puede acceder.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>AAA</li>
+      <li>Identification</li>
+      <li>Authentication</li>
+      <li>Authorization</li>
+      <li>Accounting</li>
+      <li>AAA server</li>
+      <li>VPN concentrator</li>
+      <li>Certificate Authority</li>
+      <li>Device certificate</li>
+      <li>Authorization models</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.3-sp-no-repudio.html">← 01.3 - Non-repudiation</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
