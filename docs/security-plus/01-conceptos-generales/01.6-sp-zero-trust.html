@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Zero Trust</title>
+<meta name="description" content="Zero Trust: data plane y control plane, adaptive identity, threat scope reduction, policy-driven access control, implicit trust zones y cómo trabajan juntos el Policy Enforcement Point, el Policy Engine y el Policy Administrator.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Zero Trust">
+<meta property="og:description" content="Data plane y control plane, adaptive identity, implicit trust zones y el recorrido de una solicitud por el PEP, el Policy Engine y el Policy Administrator.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Zero Trust",
+  "description": "Zero Trust: data plane y control plane, adaptive identity, threat scope reduction, policy-driven access control, implicit trust zones y cómo trabajan juntos el Policy Enforcement Point, el Policy Engine y el Policy Administrator.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 6
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Zero Trust</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es Zero Trust</a></li>
+          <li><a href="#seccion-2">2. Data plane y control plane</a></li>
+          <li><a href="#seccion-3">3. Control plane</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Adaptive identity</a></li>
+              <li><a href="#seccion-3-2">3.2. Threat scope reduction</a></li>
+              <li><a href="#seccion-3-3">3.3. Policy-driven access control</a></li>
+              <li><a href="#seccion-3-4">3.4. Policy Engine y Policy Administrator</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Data plane</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Subject/System</a></li>
+              <li><a href="#seccion-4-2">4.2. Security zones e implicit trust zones</a></li>
+              <li><a href="#seccion-4-3">4.3. Policy Enforcement Point</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. El modelo completo</a></li>
+          <li><a href="#seccion-6">6. Cómo ubicar cada componente</a></li>
+          <li><a href="#seccion-7">7. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es Zero Trust</h2>
+      <p>El objetivo 1.2 pide <em>resumir conceptos fundamentales de seguridad</em> («Summarize fundamental security concepts»). Esta página cubre Zero Trust, con sus componentes de control plane y de data plane.</p>
+      <p>En muchas redes, una vez que pasaste el firewall, el interior está bastante abierto: se puede ir de un sistema a otro sin controles. Eso les sirve a los usuarios autorizados, pero también a los no autorizados y al malware, que se mueven con la misma libertad.</p>
+      <p>Zero Trust cambia ese enfoque: <strong class="highlight">nada se confía por defecto y todo pasa por algún control de seguridad</strong>. Hay que autenticarse o probar la identidad cada vez que se quiere acceder a un recurso, y eso vale para cada dispositivo, cada proceso y cada usuario de la red. Por eso la idea de que <span class="error-mark">«Zero Trust solo desconfía de lo que viene de afuera de la red»</span> es falsa: estar adentro no da confianza automática. Se suele resumir como «never trust, always verify».</p>
+      <p>En la práctica, armar un entorno Zero Trust implica sumar controles, por ejemplo:</p>
+      <ul>
+        <li>MFA en el login;</li>
+        <li>cifrado de los datos almacenados y de los que viajan por la red;</li>
+        <li>permisos de sistema y firewalls adicionales;</li>
+        <li>políticas y controles de seguridad nuevos;</li>
+        <li>acceso mínimo necesario (least privilege);</li>
+        <li>monitoreo y registro continuos.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: Zero Trust no se reduce a pedir MFA. También evalúa el contexto, el dispositivo, los permisos y las políticas antes de dar acceso.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Data plane y control plane</h2>
+      <p>Una forma de analizar e implementar Zero Trust es dividir los dispositivos de seguridad en componentes más chicos, llamados planos funcionales de operación (functional planes of operation). Hay dos:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Data plane</dt>
+          <dd>La parte que ejecuta el proceso real: un switch, router o firewall que procesa tramas, paquetes y datos en tiempo real. Hace el forwarding, la traducción de direcciones (NAT), el ruteo y todo lo que mueve datos de una parte de la red a otra.</dd>
+        </div>
+        <div>
+          <dt>Control plane</dt>
+          <dd>La parte que gestiona lo que pasa en el data plane: las políticas y reglas que deciden qué datos pueden atravesar la red, las políticas de forwarding y la configuración del ruteo. Las tablas de ruteo, las reglas de firewall y la configuración de NAT son control plane.</dd>
+        </div>
+      </dl>
+      <p>En un switch físico, las interfaces que mueven el tráfico son el data plane, y la configuración del equipo (direcciones, trunking) es el control plane. La misma separación vale para un switch o firewall virtual y para los controles de seguridad en la nube.</p>
+      <p>Dicho corto: <strong class="highlight">el control plane decide; el data plane ejecuta</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Control plane</h2>
+      <p>Zero Trust no solo agrega controles: también obliga a evaluarlos de forma más inteligente. Eso ocurre en el control plane.</p>
+
+      <h3 id="seccion-3-1">3.1. Adaptive identity</h3>
+      <p>Adaptive identity evalúa la identidad de una persona y aplica controles según lo que el usuario declara y según <strong class="highlight">el contexto que se reúne durante la autenticación</strong>. Algunos datos que se tienen en cuenta:</p>
+      <ul>
+        <li>el origen de la solicitud frente a la ubicación del recurso: por ejemplo, alguien pide datos alojados en un país desde una dirección IP de otro país;</li>
+        <li>la relación de la persona con la organización: empleado o contratista, jornada completa o parcial;</li>
+        <li>la ubicación física, el tipo de conexión y la dirección IP.</li>
+      </ul>
+      <p>Con todas esas variables, el sistema puede pedir automáticamente una autenticación más fuerte cuando el caso lo requiere.</p>
+
+      <h3 id="seccion-3-2">3.2. Threat scope reduction</h3>
+      <p>Otra forma de controlar la confianza es limitar los puntos de entrada a la red. Por ejemplo, permitir el acceso solo desde dentro del edificio o a través de una VPN, sin ningún otro método. Menos puntos de entrada significan una superficie de ataque más chica.</p>
+
+      <h3 id="seccion-3-3">3.3. Policy-driven access control</h3>
+      <p>Policy-driven access control toma todos esos datos (identidad, contexto, puntos de entrada), los combina y decide qué proceso de autenticación usar para confirmar que la persona es realmente quien dice ser. El acceso surge de políticas, no de permisos fijos.</p>
+
+      <h3 id="seccion-3-4">3.4. Policy Engine y Policy Administrator</h3>
+      <p>Juntos forman el Policy Decision Point (PDP), el responsable de examinar la autenticación y decidir si el acceso se permite.</p>
+      <dl class="term-list">
+        <div>
+          <dt>Policy Engine</dt>
+          <dd>Revisa cada solicitud, la compara con un conjunto de políticas de seguridad predefinidas y decide si el acceso se otorga (granted), se niega (denied) o se revoca (revoked).</dd>
+        </div>
+        <div>
+          <dt>Policy Administrator</dt>
+          <dd>Toma esa decisión y se la comunica al Policy Enforcement Point. Si la decisión genera access tokens o credenciales, también los envía al PEP.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Data plane</h2>
+
+      <h3 id="seccion-4-1">4.1. Subject/System</h3>
+      <p>Son las entidades que piden acceso a un recurso: usuarios, procesos que corren en un sistema o aplicaciones. Todo lo que se comunica por la red como subject o system pasa por la evaluación del Policy Enforcement Point.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo describen distinto. A veces se separa el subject (quién pide: usuario, cuenta, aplicación o servicio) del system (el dispositivo desde donde sale la solicitud, como una notebook o un servidor).</p>
+      </aside>
+
+      <h3 id="seccion-4-2">4.2. Security zones e implicit trust zones</h3>
+      <p>Para calificar una identidad también importa desde dónde se conecta. Las security zones amplían la mirada: en lugar de ver solo «un usuario entra a un servidor», analizan el camino completo de la conversación, de qué zona viene y a qué zona va. Algunos ejemplos son la red untrusted y la trusted, o la red interna y la externa. Para más granularidad, se pueden crear conexiones VPN separadas o grupos por departamento.</p>
+      <p>Con las zonas definidas se fijan reglas sobre qué zona puede acceder a cuál. Por ejemplo, negar automáticamente cualquier comunicación que venga de una zona untrusted hacia un dispositivo de una zona trusted.</p>
+      <p>Las zonas también permiten crear implicit trust zones. Por ejemplo, un empleado de Finanzas en las oficinas corporativas está en una zona trusted y consulta un servidor de base de datos del data center, que está en la zona internal. Una política puede establecer que <strong class="highlight">el tramo de trusted a internal sea de confianza implícita</strong>, sin repetir los controles en cada salto.</p>
+
+      <h3 id="seccion-4-3">4.3. Policy Enforcement Point</h3>
+      <p>Para aplicar las políticas a lo largo de ese camino hace falta un punto que las haga cumplir: el Policy Enforcement Point (PEP). Funciona como un portero (gatekeeper): todo el tráfico que atraviesa la red pasa por él para que se pueda permitir o bloquear. Aunque se lo dibuje como un solo bloque, puede estar formado por varios dispositivos que trabajan juntos para identificar a los usuarios y el tráfico.</p>
+      <p>El PEP no decide si el tráfico se permite. Reúne la información sobre el tráfico y se la entrega al Policy Decision Point; después aplica lo que este decide.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. El modelo completo</h2>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 252" role="img" aria-labelledby="zt-titulo zt-desc">
+          <title id="zt-titulo">Arquitectura Zero Trust</title>
+          <desc id="zt-desc">Arriba, el control plane, con el Policy Administrator y el Policy Engine conectados entre sí. Abajo, el data plane, con tres bloques en fila: Subject/System en la zona untrusted, el Policy Enforcement Point en el medio y el Enterprise resource en la zona trusted. Las flechas van de Subject/System al PEP y del PEP al recurso. Una línea vertical conecta el PEP con el Policy Administrator.</desc>
+          <rect class="diagram__box diagram__box--off" x="1" y="24" width="270" height="76" rx="8"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="4" y="16">Control plane</text>
+          <rect class="diagram__box" x="84" y="36" width="104" height="52" rx="6"/>
+          <text class="diagram__boxlabel" x="136" y="58" text-anchor="middle">Policy</text>
+          <text class="diagram__boxlabel" x="136" y="76" text-anchor="middle">Administrator</text>
+          <rect class="diagram__box" x="204" y="36" width="60" height="52" rx="6"/>
+          <text class="diagram__boxlabel" x="234" y="58" text-anchor="middle">Policy</text>
+          <text class="diagram__boxlabel" x="234" y="76" text-anchor="middle">Engine</text>
+          <line class="diagram__msg" x1="188" y1="62" x2="204" y2="62"/>
+          <rect class="diagram__box diagram__box--off" x="1" y="124" width="270" height="96" rx="8"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="4" y="116">Data plane</text>
+          <line class="diagram__msg" x1="136" y1="152" x2="136" y2="90"/>
+          <path class="diagram__head" d="M130 98 L136 90 L142 98"/>
+          <path class="diagram__head" d="M130 144 L136 152 L142 144"/>
+          <rect class="diagram__box" x="6" y="152" width="72" height="56" rx="6"/>
+          <text class="diagram__boxlabel" x="42" y="176" text-anchor="middle">Subject /</text>
+          <text class="diagram__boxlabel" x="42" y="194" text-anchor="middle">System</text>
+          <rect class="diagram__box" x="106" y="152" width="60" height="56" rx="6"/>
+          <text class="diagram__boxlabel" x="136" y="185" text-anchor="middle">PEP</text>
+          <rect class="diagram__box" x="192" y="152" width="74" height="56" rx="6"/>
+          <text class="diagram__boxlabel" x="229" y="176" text-anchor="middle">Enterprise</text>
+          <text class="diagram__boxlabel" x="229" y="194" text-anchor="middle">resource</text>
+          <line class="diagram__msg" x1="78" y1="180" x2="104" y2="180"/>
+          <path class="diagram__head" d="M97 174 L104 180 L97 186"/>
+          <line class="diagram__msg" x1="166" y1="180" x2="190" y2="180"/>
+          <path class="diagram__head" d="M183 174 L190 180 L183 186"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="42" y="242" text-anchor="middle">untrusted</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="229" y="242" text-anchor="middle">trusted</text>
+        </svg>
+        <figcaption>El control plane decide; el PEP, en el data plane, hace cumplir la decisión.</figcaption>
+      </figure>
+      <p>Una solicitud recorre el modelo así:</p>
+      <ul>
+        <li>Los subjects y systems se comunican desde una zona untrusted por el data plane y pasan por el Policy Enforcement Point.</li>
+        <li>Si hay que aplicar una política, el PEP le pasa la solicitud al Policy Administrator, que consulta al Policy Engine.</li>
+        <li>El Policy Engine decide si el tráfico se permite y le devuelve el resultado al Policy Administrator.</li>
+        <li>El Policy Administrator le entrega la decisión al PEP, junto con los tokens o credenciales que correspondan.</li>
+        <li>Si el tráfico se permite, el PEP da acceso a la zona trusted y, finalmente, al enterprise resource pedido.</li>
+      </ul>
+      <p>«Untrusted» antes del PEP no significa malicioso: significa que todavía no se validó. La confianza recién aparece después de pasar la evaluación.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Cómo ubicar cada componente</h2>
+      <p>En el examen es común que pregunten en qué plano está un componente o qué hace. Una regla rápida: si piensa o decide, es control plane; si recibe, mueve o hace cumplir, es data plane.</p>
+      <table class="matrix-table">
+        <caption>Componentes de Zero Trust según el objetivo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Componente</th>
+            <th scope="col">Plano</th>
+            <th scope="col">Qué hace</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Adaptive identity</th>
+            <td data-label="Plano">Control</td>
+            <td data-label="Qué hace">Ajusta la verificación de identidad según el contexto</td>
+          </tr>
+          <tr>
+            <th scope="row">Threat scope reduction</th>
+            <td data-label="Plano">Control</td>
+            <td data-label="Qué hace">Limita los puntos de entrada y reduce la superficie de ataque</td>
+          </tr>
+          <tr>
+            <th scope="row">Policy-driven access control</th>
+            <td data-label="Plano">Control</td>
+            <td data-label="Qué hace">Combina los datos y decide qué autenticación aplicar</td>
+          </tr>
+          <tr>
+            <th scope="row">Policy Engine</th>
+            <td data-label="Plano">Control</td>
+            <td data-label="Qué hace">Compara la solicitud con las políticas y decide: grant, deny o revoke</td>
+          </tr>
+          <tr>
+            <th scope="row">Policy Administrator</th>
+            <td data-label="Plano">Control</td>
+            <td data-label="Qué hace">Comunica la decisión y las credenciales al PEP</td>
+          </tr>
+          <tr>
+            <th scope="row">Implicit trust zones</th>
+            <td data-label="Plano">Data</td>
+            <td data-label="Qué hace">Tramos donde la confianza se asume por política</td>
+          </tr>
+          <tr>
+            <th scope="row">Subject/System</th>
+            <td data-label="Plano">Data</td>
+            <td data-label="Qué hace">Usuarios, procesos o aplicaciones que piden acceso</td>
+          </tr>
+          <tr>
+            <th scope="row">Policy Enforcement Point</th>
+            <td data-label="Plano">Data</td>
+            <td data-label="Qué hace">Portero: recibe el tráfico, lo pasa a evaluar y aplica la decisión</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un malware entra a una notebook de la red interna y salta sin obstáculos de un servidor a otro. ¿Qué enfoque de seguridad habría exigido verificar cada uno de esos accesos?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Zero Trust: cada acceso a un recurso requiere autenticarse o probar la identidad, sin importar si el origen está dentro de la red.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un administrador modifica una regla de firewall y una entrada de la tabla de ruteo. ¿En qué plano está trabajando?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En el control plane, que gestiona lo que ocurre en el data plane mediante políticas, reglas y configuración.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un router reenvía paquetes y aplica NAT en tiempo real. ¿Qué plano realiza esa tarea?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El data plane: es la parte del equipo que ejecuta el proceso real de mover los datos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un contratista inicia sesión desde una dirección IP de otro país para acceder a datos alojados en el data center local, y el sistema le pide un factor adicional. ¿Qué componente provocó ese pedido?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Adaptive identity: evaluó el contexto (origen de la conexión, relación con la organización) y exigió una autenticación más fuerte.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">La empresa decide que solo se puede entrar a la red desde el edificio o por VPN, sin ningún otro acceso. ¿Qué concepto aplica?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Threat scope reduction: limitar los puntos de entrada reduce la superficie de ataque.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué componente compara cada solicitud con las políticas predefinidas y decide si el acceso se otorga, se niega o se revoca?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El Policy Engine, que forma parte del Policy Decision Point junto con el Policy Administrator.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Después de que se aprueba un acceso, ¿qué componente le hace llegar la decisión y los access tokens al Policy Enforcement Point?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El Policy Administrator.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un compañero dice que el Policy Enforcement Point decide si el tráfico se permite. ¿Es correcto?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. El PEP reúne la información y hace cumplir la decisión, pero quien decide es el Policy Decision Point (Policy Engine y Policy Administrator).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una política establece que la comunicación desde las oficinas corporativas (zona trusted) hacia el data center (zona internal) no requiere controles adicionales. ¿Cómo se llama ese tramo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una implicit trust zone: un tramo donde la confianza se asume por política.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una regla bloquea automáticamente toda comunicación de una zona untrusted hacia un dispositivo de una zona trusted. ¿Qué se está usando para definirla?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Security zones: se analiza de qué zona viene la comunicación y a cuál va, y se fijan reglas entre zonas.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Zero Trust</li>
+      <li>Control plane</li>
+      <li>Data plane</li>
+      <li>Adaptive identity</li>
+      <li>Threat scope reduction</li>
+      <li>Policy-driven access control</li>
+      <li>Policy Engine</li>
+      <li>Policy Administrator</li>
+      <li>Policy Decision Point</li>
+      <li>Policy Enforcement Point</li>
+      <li>Implicit trust zones</li>
+      <li>Subject/System</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.5-sp-gap-analysis.html">← 01.5 - Gap analysis</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
