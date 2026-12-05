@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Physical security</title>
+<meta name="description" content="Physical security: bollards, fencing, access control vestibules, security guards, access badges, video surveillance, lighting y sensores infrared, pressure, microwave y ultrasonic.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Physical security">
+<meta property="og:description" content="Bollards, fencing, access control vestibules, guards, badges, video surveillance, lighting y sensores de movimiento.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Physical security",
+  "description": "Physical security: bollards, fencing, access control vestibules, security guards, access badges, video surveillance, lighting y sensores infrared, pressure, microwave y ultrasonic.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 7
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Physical security</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué cubre physical security</a></li>
+          <li><a href="#seccion-2">2. El perímetro</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Bollards y barricadas</a></li>
+              <li><a href="#seccion-2-2">2.2. Fencing</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. El ingreso</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Access control vestibule</a></li>
+              <li><a href="#seccion-3-2">3.2. Security guard</a></li>
+              <li><a href="#seccion-3-3">3.3. Access badge</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Vigilancia y visibilidad</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Video surveillance</a></li>
+              <li><a href="#seccion-4-2">4.2. Lighting</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Sensors</a></li>
+          <li><a href="#seccion-6">6. Qué tipo de control es cada uno</a></li>
+          <li><a href="#seccion-7">7. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué cubre physical security</h2>
+      <p>El objetivo 1.2 pide <em>resumir conceptos fundamentales de seguridad</em> («Summarize fundamental security concepts»). Esta página cubre physical security: bollards, access control vestibule, fencing, video surveillance, security guard, access badge, lighting y sensors.</p>
+      <p>Un profesional de seguridad no solo tiene que dominar la seguridad digital: también necesita conocer la física. Physical security protege a las personas, los edificios y los equipos contra el acceso físico no autorizado, el robo y el daño. Si alguien llega físicamente a un servidor o a la PC de un administrador, después puede comprometer identidades, accesos y datos: <strong class="highlight">sin seguridad física, los controles digitales se pueden esquivar</strong>.</p>
+      <p>Los controles se suelen pensar en capas, desde el perímetro hasta el recurso más sensible:</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 252" role="img" aria-labelledby="capas-titulo capas-desc">
+          <title id="capas-titulo">Capas de physical security</title>
+          <desc id="capas-desc">Cuatro recuadros anidados. El exterior es el perímetro, con fencing, bollards y lighting. Adentro, el edificio, con security guard y access badge. Adentro, el access control vestibule. En el centro, el data center.</desc>
+          <rect class="diagram__box" x="1" y="1" width="270" height="250" rx="8"/>
+          <text class="diagram__boxlabel" x="136" y="22" text-anchor="middle">Perímetro</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="40" text-anchor="middle">fencing · bollards · lighting</text>
+          <rect class="diagram__box" x="17" y="52" width="238" height="183" rx="8"/>
+          <text class="diagram__boxlabel" x="136" y="74" text-anchor="middle">Edificio</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="92" text-anchor="middle">security guard · access badge</text>
+          <rect class="diagram__box" x="33" y="104" width="206" height="115" rx="8"/>
+          <text class="diagram__boxlabel" x="136" y="126" text-anchor="middle">Access control vestibule</text>
+          <rect class="diagram__box" x="57" y="144" width="158" height="59" rx="8"/>
+          <text class="diagram__boxlabel" x="136" y="179" text-anchor="middle">Data center</text>
+        </svg>
+        <figcaption>Cámaras, sensores y lighting pueden cubrir cualquiera de las capas.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. El perímetro</h2>
+
+      <h3 id="seccion-2-1">2.1. Bollards y barricadas</h3>
+      <p>Un bollard o una barricada impide el paso a ciertas zonas de un predio. Se usan para canalizar a las personas hacia un punto de acceso determinado y suelen dejar pasar a las personas, pero no a autos, camiones u otros vehículos.</p>
+      <ul>
+        <li>Si están pintados con colores llamativos, también funcionan como aviso: indican que se trata de una zona de alta seguridad.</li>
+        <li>Lo más común son barreras o bollards de hormigón, pero hay otras formas. Por ejemplo, rodear un edificio de agua para que la única entrada sea un puente.</li>
+      </ul>
+
+      <h3 id="seccion-2-2">2.2. Fencing</h3>
+      <p>Una cerca es un control común y bien visible. Como es tan evidente, quizás no sea el control exacto que se busca en todos los casos, pero <strong class="highlight">es muy eficaz para impedir el paso por una zona</strong>.</p>
+      <ul>
+        <li>Puede ser transparente, para ver qué hay del otro lado, u opaca, para que no se vea.</li>
+        <li>Tiene que ser robusta, para que nadie pueda doblarla ni tirar una parte.</li>
+        <li>En zonas muy seguras se dificulta pasar por encima: una cerca muy alta o con alambre de cuchillas (razor wire) arriba.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. El ingreso</h2>
+
+      <h3 id="seccion-3-1">3.1. Access control vestibule</h3>
+      <p>Un access control vestibule es una habitación por la que hay que pasar para llegar al resto del edificio. Sus puertas se coordinan para que <strong class="highlight">nunca queden abiertas al mismo tiempo</strong>. Hay varias configuraciones:</p>
+      <table class="matrix-table">
+        <caption>Configuraciones de un access control vestibule</caption>
+        <thead>
+          <tr>
+            <th scope="col">Configuración</th>
+            <th scope="col">Estado normal</th>
+            <th scope="col">Al abrir una puerta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Puertas abiertas</th>
+            <td data-label="Estado normal">Todas las puertas desbloqueadas</td>
+            <td data-label="Al abrir una puerta">Al abrir una, las demás se bloquean</td>
+          </tr>
+          <tr>
+            <th scope="row">Puertas bloqueadas</th>
+            <td data-label="Estado normal">Todas las puertas bloqueadas</td>
+            <td data-label="Al abrir una puerta">Al pasar la credencial por la primera, las demás siguen bloqueadas y no se pueden abrir mientras esa esté abierta</td>
+          </tr>
+          <tr>
+            <th scope="row">Mixta</th>
+            <td data-label="Estado normal">Una puerta siempre bloqueada y la otra desbloqueada</td>
+            <td data-label="Al abrir una puerta">Mientras una está abierta, la otra no se puede desbloquear</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Puede ser un espacio muy chico, donde pasa una persona por vez, o una sala donde se verifica la identificación de un grupo controlado antes de dejarlo pasar. Un caso típico: en la puerta exterior hay un lector de tarjetas o biométrico; adentro te presentás ante seguridad, te autenticás y te dan un pase o tarjeta para el resto de las instalaciones. Es común en data centers grandes y en cualquier zona que necesite seguridad adicional.</p>
+      <aside class="callout">
+        <p>Relevante: antes se lo llamaba mantrap. Su objetivo es impedir el tailgating, es decir, que una persona no autorizada entre pegada detrás de otra que sí lo está.</p>
+      </aside>
+
+      <h3 id="seccion-3-2">3.2. Security guard</h3>
+      <p>A veces hace falta más que una cámara o un sistema automático. Un security guard brinda protección física ante lo que pueda pasar en una zona. Por ejemplo, desde la recepción verifica que quien entra sea un empleado o un invitado autorizado por un empleado.</p>
+      <p>Es común que trabajen de a dos o más al mismo tiempo, con two-person integrity (o two-person control): ningún guardia puede saltearse la política de seguridad, porque siempre hay otro que lo controla.</p>
+
+      <h3 id="seccion-3-3">3.3. Access badge</h3>
+      <p>En casi todas las organizaciones hay que llevar una credencial de identificación, colgada o prendida a la ropa. Tiene foto, nombre y otros datos de la persona, y debe estar siempre visible para que cualquiera vea de un vistazo que esa persona puede estar en esa zona.</p>
+      <p>Las credenciales suelen estar integradas con las cerraduras electrónicas: cada vez que alguien la pasa para entrar a una sala, el ingreso queda registrado en una base de datos central.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Vigilancia y visibilidad</h2>
+
+      <h3 id="seccion-4-1">4.1. Video surveillance</h3>
+      <p>En lugar de tener a una persona mirando una zona a la espera de un evento, se puede usar una cámara. Cuando un conjunto de cámaras es para uso propio, se lo llama CCTV (closed-circuit television).</p>
+      <ul>
+        <li>Las cámaras son cada vez más inteligentes: tienen motion detection para alertar si alguien pasa por una zona, y algunas tienen object detection capaz de reconocer caras o leer patentes.</li>
+        <li>La mayoría de las organizaciones tiene varias cámaras en red que envían el video a un único punto de almacenamiento, donde queda grabado lo de todas a lo largo del tiempo.</li>
+      </ul>
+
+      <h3 id="seccion-4-2">4.2. Lighting</h3>
+      <p>Quien quiere entrar sin autorización prefiere hacerlo donde nadie lo vea. Por eso iluminar las zonas oscuras es una forma simple de prevenirlo: <strong class="highlight">más luz, en general, es más seguridad</strong>. Las cámaras infrarrojas ven mejor en la oscuridad, pero nada supera a una zona bien iluminada.</p>
+      <ul>
+        <li>La luz tiene que cubrir toda la zona.</li>
+        <li>Los ángulos importan, sobre todo si las cámaras se usan para reconocimiento facial.</li>
+        <li>Ejemplo: un estacionamiento con luces que iluminan todos los autos y cámaras que lo monitorean las 24 horas, todos los días.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Sensors</h2>
+      <p>Los sensores detectan que algo se mueve o pasa por una zona, aunque no haya video. La diferencia clave está en el área que cubre cada tecnología: <strong class="highlight">infrared, para zonas acotadas; microwave, para zonas grandes</strong>.</p>
+      <table class="matrix-table">
+        <caption>Los cuatro tipos de sensor del objetivo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Sensor</th>
+            <th scope="col">Cómo detecta</th>
+            <th scope="col">Cuándo conviene</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Infrared</th>
+            <td data-label="Cómo detecta">Radiación infrarroja, con luz o sin ella</td>
+            <td data-label="Cuándo conviene">Detectar movimiento en un área relativamente limitada; también en cámaras para ver en la oscuridad</td>
+          </tr>
+          <tr>
+            <th scope="row">Pressure</th>
+            <td data-label="Cómo detecta">Un cambio en la fuerza cuando alguien pasa por encima</td>
+            <td data-label="Cuándo conviene">Alertar de que algo atraviesa un lugar puntual</td>
+          </tr>
+          <tr>
+            <th scope="row">Microwave</th>
+            <td data-label="Cómo detecta">Movimiento sobre un área mucho más amplia</td>
+            <td data-label="Cuándo conviene">Zonas grandes, donde es más eficiente que infrared</td>
+          </tr>
+          <tr>
+            <th scope="row">Ultrasonic</th>
+            <td data-label="Cómo detecta">Emite señales ultrasónicas y analiza el reflejo de las ondas de sonido</td>
+            <td data-label="Cuándo conviene">Detectar movimiento y también colisiones, por ejemplo en un estacionamiento o una zona de carga</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Qué tipo de control es cada uno</h2>
+      <p>Todos estos controles son de categoría physical. Lo que cambia es el tipo de control, según lo que busca cada uno (ver 01.1). La clasificación más habitual:</p>
+      <table class="matrix-table">
+        <caption>Tipo de control más habitual de cada medida</caption>
+        <thead>
+          <tr>
+            <th scope="col">Control</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Por qué</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Bollards</th>
+            <td data-label="Tipo">Preventive</td>
+            <td data-label="Por qué">Impiden físicamente el paso de vehículos</td>
+          </tr>
+          <tr>
+            <th scope="row">Fencing</th>
+            <td data-label="Tipo">Deterrent / Preventive</td>
+            <td data-label="Por qué">Desalienta por ser visible e impide el paso</td>
+          </tr>
+          <tr>
+            <th scope="row">Access control vestibule</th>
+            <td data-label="Tipo">Preventive</td>
+            <td data-label="Por qué">Impide el ingreso no autorizado y el tailgating</td>
+          </tr>
+          <tr>
+            <th scope="row">Access badge</th>
+            <td data-label="Tipo">Preventive</td>
+            <td data-label="Por qué">Con la cerradura electrónica, solo abre a quien está autorizado</td>
+          </tr>
+          <tr>
+            <th scope="row">Security guard</th>
+            <td data-label="Tipo">Preventive / Detective</td>
+            <td data-label="Por qué">Controlando el ingreso frena el paso; haciendo rondas detecta (ver 01.1)</td>
+          </tr>
+          <tr>
+            <th scope="row">Video surveillance</th>
+            <td data-label="Tipo">Detective</td>
+            <td data-label="Por qué">Registra y alerta sobre lo que ocurre</td>
+          </tr>
+          <tr>
+            <th scope="row">Lighting</th>
+            <td data-label="Tipo">Deterrent</td>
+            <td data-label="Por qué">Quita la oscuridad que busca el intruso</td>
+          </tr>
+          <tr>
+            <th scope="row">Sensors</th>
+            <td data-label="Tipo">Detective</td>
+            <td data-label="Por qué">Detectan movimiento o presencia y alertan</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo clasifican distinto. Lighting aparece como deterrent o como preventive. Y el security guard, aunque se lista en physical security, suele clasificarse como control operational, porque lo ejecuta una persona (ver 01.1). En una pregunta, guiate por lo que el escenario dice que hace el control.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Frente a la entrada de un data center se instalan postes de hormigón que dejan pasar a los peatones pero no a los vehículos. ¿Qué control es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Bollards: barreras que impiden el paso de vehículos y canalizan a las personas hacia un punto de acceso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Para entrar al data center hay que pasar por una sala con dos puertas: la segunda no se puede abrir hasta que la primera se cierra. ¿Cómo se llama y qué ataque evita?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un access control vestibule (antes, mantrap). Evita el tailgating: que alguien no autorizado entre detrás de una persona autorizada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">La política exige que siempre haya al menos dos guardias juntos, para que ninguno pueda saltearse los controles sin que el otro lo note. ¿Cómo se llama esto?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Two-person integrity (o two-person control).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Después de un incidente, seguridad necesita saber quién entró a la sala de servidores y a qué hora. ¿Qué control da esa información?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El access badge integrado con la cerradura electrónica: cada ingreso queda registrado en una base de datos central.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Hay que detectar movimiento en un depósito muy grande con un solo tipo de sensor. ¿Infrared o microwave?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Microwave: detecta movimiento en áreas mucho más amplias y ahí es más eficiente. Infrared funciona mejor en áreas acotadas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En una zona de carga se quiere detectar movimiento y además evitar choques de vehículos. ¿Qué sensor encaja mejor?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Ultrasonic: analiza el reflejo de ondas de sonido y también sirve para detectar colisiones.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un sensor dispara una alarma cuando alguien pisa cierto sector del piso. ¿Qué tipo de sensor es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un pressure sensor: detecta el cambio en la fuerza cuando alguien pasa.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un intruso entra siempre por un costado oscuro del edificio. ¿Cuál es la medida más simple para disuadirlo y qué hay que cuidar al instalarla?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Lighting: iluminar la zona para que no pueda actuar sin ser visto. Hay que cubrir toda el área y cuidar los ángulos, sobre todo si hay cámaras de reconocimiento facial.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Las cámaras del estacionamiento envían el video a un único almacenamiento y avisan cuando detectan movimiento. ¿Qué tipo de control son?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Physical y detective: video surveillance (CCTV) que registra y alerta sobre lo que ocurre.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una empresa quiere que nadie vea desde afuera qué hay dentro del predio y que no se pueda trepar. ¿Qué características debería tener la cerca?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Opaca, robusta y alta, o con razor wire en la parte superior.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Physical security</li>
+      <li>Bollards</li>
+      <li>Fencing</li>
+      <li>Access control vestibule</li>
+      <li>Security guard</li>
+      <li>Two-person integrity</li>
+      <li>Access badge</li>
+      <li>Video surveillance</li>
+      <li>CCTV</li>
+      <li>Lighting</li>
+      <li>Infrared</li>
+      <li>Pressure</li>
+      <li>Microwave</li>
+      <li>Ultrasonic</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.6-sp-zero-trust.html">← 01.6 - Zero Trust</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
