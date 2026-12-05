@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Gap analysis</title>
+<meta name="description" content="Gap analysis: cómo se compara el estado actual de la seguridad con una baseline, qué se analiza en personas, procesos y sistemas, y qué incluye el informe final.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Gap analysis">
+<meta property="og:description" content="Comparar el estado actual con una baseline, analizar personas, procesos y sistemas, y armar el informe final.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Gap analysis",
+  "description": "Gap analysis: cómo se compara el estado actual de la seguridad con una baseline, qué se analiza en personas, procesos y sistemas, y qué incluye el informe final.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 5
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Gap analysis</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un gap analysis</a></li>
+          <li><a href="#seccion-2">2. La baseline: el estado objetivo</a></li>
+          <li><a href="#seccion-3">3. Qué se analiza</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Personas</a></li>
+              <li><a href="#seccion-3-2">3.2. Sistemas y procesos</a></li>
+              <li><a href="#seccion-3-3">3.3. De lo general a lo particular</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. El informe final</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Dónde estamos y cómo llegar</a></li>
+              <li><a href="#seccion-4-2">4.2. La tabla resumen por sede</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Cómo reconocerlo en una pregunta</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un gap analysis</h2>
+      <p>El objetivo 1.2 pide <em>resumir conceptos fundamentales de seguridad</em> («Summarize fundamental security concepts»). Esta página cubre gap analysis.</p>
+      <p>Un gap analysis estudia <strong class="highlight">dónde estamos contra dónde queremos estar</strong>. El gap (brecha) es la diferencia entre el estado actual de la seguridad y el estado objetivo. En seguridad se hacen constantemente, para entender qué medidas de seguridad van a hacer falta.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 220" role="img" aria-labelledby="gap-titulo gap-desc">
+          <title id="gap-titulo">El gap entre el estado actual y el objetivo</title>
+          <desc id="gap-desc">Dos recuadros, uno arriba del otro. Arriba, con borde punteado porque todavía no se alcanzó, el estado objetivo definido por la baseline. Abajo, con borde continuo, el estado actual. Una flecha sube del estado actual al objetivo, con la etiqueta gap.</desc>
+          <rect class="diagram__box diagram__box--off" x="36" y="8" width="200" height="56" rx="8"/>
+          <text class="diagram__boxlabel" x="136" y="32" text-anchor="middle">Estado objetivo</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="52" text-anchor="middle">(baseline)</text>
+          <line class="diagram__msg" x1="136" y1="148" x2="136" y2="70"/>
+          <path class="diagram__head" d="M130 78 L136 70 L142 78"/>
+          <text class="diagram__label" x="148" y="114">gap</text>
+          <rect class="diagram__box" x="36" y="156" width="200" height="56" rx="8"/>
+          <text class="diagram__boxlabel" x="136" y="180" text-anchor="middle">Estado actual</text>
+          <text class="diagram__boxlabel" x="136" y="200" text-anchor="middle">(lo implementado)</text>
+        </svg>
+        <figcaption>Borde punteado: lo que todavía no se alcanzó. Borde continuo: lo que ya existe.</figcaption>
+      </figure>
+      <p>Un ejemplo chico: la política de techcorp.local exige MFA en todos los accesos remotos, pero 30 de los 100 usuarios remotos no lo tienen habilitado. Esos 30 usuarios son el gap.</p>
+      <p>Es fácil de explicar, pero hacerlo bien es complejo. Entender cada aspecto de la seguridad y cómo se aplica a la organización puede llevar semanas, meses o incluso años. Suele involucrar a muchas personas y requiere un plan de proyecto, con correos, relevamiento de datos y todo lo necesario para reunir la información sobre la seguridad del entorno.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. La baseline: el estado objetivo</h2>
+      <p>Antes de empezar conviene tener una baseline: un conjunto de objetivos de seguridad que indica hacia dónde tiene que llegar la organización. <strong class="highlight">Sin baseline no hay contra qué comparar</strong>. Algunas baselines se crearon para tipos de organizaciones específicos. Por ejemplo:</p>
+      <dl class="term-list">
+        <div>
+          <dt>NIST SP 800-171</dt>
+          <dd>Publicación especial del National Institute of Standards and Technology (NIST) de Estados Unidos: <em>Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations</em>.</dd>
+        </div>
+        <div>
+          <dt>ISO/IEC 27001</dt>
+          <dd>Estándar de la International Organization for Standardization (ISO) y la International Electrotechnical Commission (IEC) para sistemas de gestión de seguridad de la información (information security management systems).</dd>
+        </div>
+        <div>
+          <dt>Baseline propia</dt>
+          <dd>La organización también puede definir su propia baseline según sus necesidades.</dd>
+        </div>
+      </dl>
+      <aside class="callout">
+        <p>Relevante: el estado objetivo puede salir de estándares de la industria, de requisitos regulatorios o de los objetivos internos de seguridad de la organización.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Qué se analiza</h2>
+      <p>Las baselines suelen evaluar tanto a las personas como a los procesos de seguridad de la organización.</p>
+
+      <h3 id="seccion-3-1">3.1. Personas</h3>
+      <ul>
+        <li>Su experiencia formal en seguridad informática.</li>
+        <li>La capacitación que recibieron.</li>
+        <li>Si conocen las políticas y los procedimientos de seguridad que aplican en la organización.</li>
+      </ul>
+
+      <h3 id="seccion-3-2">3.2. Sistemas y procesos</h3>
+      <p>Aun con las personas correctas, hay que asegurarse de seguir las políticas correctas. El análisis compara los sistemas que funcionan hoy en el entorno con las políticas formales de la documentación central de seguridad, para identificar sus debilidades. Después, esas debilidades se contrastan con los procesos más efectivos para compensarlas.</p>
+
+      <h3 id="seccion-3-3">3.3. De lo general a lo particular</h3>
+      <p>El análisis detallado empieza por categorías amplias de seguridad y las divide en segmentos cada vez más chicos, hasta llegar a tareas concretas que se pueden evaluar una por una. Por ejemplo, un requisito amplio de access control se puede desglosar en los controles de seguridad que lo cumplen:</p>
+      <ul class="tree">
+        <li>Access control <span class="muted-detail">(limitar el acceso a usuarios, procesos y dispositivos autorizados)</span>
+          <ul>
+            <li>Account management
+              <ul>
+                <li>Alta y baja de usuarios <span class="muted-detail">(user registration y deregistration)</span></li>
+                <li>Asignación de accesos <span class="muted-detail">(user access provisioning)</span></li>
+                <li>Gestión de accesos privilegiados <span class="muted-detail">(privileged access rights)</span></li>
+                <li>Revisión de los permisos de los usuarios <span class="muted-detail">(review of user access rights)</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <p>En cada hoja del árbol se evalúa qué tan bien se cumplen los procesos y los procedimientos de ese paso.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. El informe final</h2>
+      <p>Cuando ya se relevaron todos los procesos y dispositivos en todas las sedes, se arma un documento final que resume todo lo descubierto: el gap analysis report.</p>
+
+      <h3 id="seccion-4-1">4.1. Dónde estamos y cómo llegar</h3>
+      <p>El informe compara, objetivo por objetivo de la baseline, dónde está la organización hoy y dónde quiere estar. La parte más difícil es la otra pregunta: cómo llegar de un punto al otro. Ese camino suele requerir tiempo, dinero, a veces equipamiento nuevo y change control para implementar los cambios en el entorno.</p>
+      <p>Por eso el informe no se limita a describir el presente: <strong class="highlight">documenta el camino y las recomendaciones</strong> para alcanzar la baseline.</p>
+
+      <h3 id="seccion-4-2">4.2. La tabla resumen por sede</h3>
+      <p>Además del detalle por requisito, el informe puede incluir una vista general de cada sede frente a la baseline. En el informe se suele usar un código de colores: verde para lo que está cerca de cumplir, amarillo para lo intermedio y rojo para lo que necesita mucho trabajo. Ejemplo ficticio con tres sedes:</p>
+      <table class="matrix-table">
+        <caption>Distancia de cada sede a la baseline (ejemplo)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Requisito</th>
+            <th scope="col">Sede Central</th>
+            <th scope="col">Sede Norte</th>
+            <th scope="col">Sede Sur</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Alta y baja de usuarios</th>
+            <td data-label="Sede Central">Verde: cerca</td>
+            <td data-label="Sede Norte">Amarillo: intermedio</td>
+            <td data-label="Sede Sur">Rojo: lejos</td>
+          </tr>
+          <tr>
+            <th scope="row">Accesos privilegiados</th>
+            <td data-label="Sede Central">Amarillo: intermedio</td>
+            <td data-label="Sede Norte">Rojo: lejos</td>
+            <td data-label="Sede Sur">Rojo: lejos</td>
+          </tr>
+          <tr>
+            <th scope="row">Revisión de permisos</th>
+            <td data-label="Sede Central">Verde: cerca</td>
+            <td data-label="Sede Norte">Verde: cerca</td>
+            <td data-label="Sede Sur">Amarillo: intermedio</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Para lograr el mayor impacto en la seguridad, se empieza por lo marcado en rojo, se sigue con lo amarillo y se termina con lo verde. El informe explica en detalle por qué se asignó cada color y resume cómo implementar los controles para acercarse a la baseline.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Cómo reconocerlo en una pregunta</h2>
+      <p>Si el escenario compara lo que hay con lo que debería haber, es un gap analysis. Las comparaciones típicas son:</p>
+      <ul>
+        <li>política contra realidad;</li>
+        <li>control esperado contra control implementado;</li>
+        <li>riesgo deseado contra riesgo actual;</li>
+        <li>cumplimiento requerido por un estándar contra cumplimiento real.</li>
+      </ul>
+      <p>El análisis identifica la brecha y recomienda cómo cerrarla, pero no implementa los cambios: eso viene después, con su propio presupuesto, tiempos y change control.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Una empresa quiere saber qué le falta para cumplir con ISO/IEC 27001. ¿Qué tipo de análisis corresponde?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un gap analysis: compara el estado actual de la seguridad con la baseline que define el estándar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué conviene tener definido antes de empezar un gap analysis y por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una baseline. Es el estado objetivo: sin ella no hay contra qué comparar el estado actual.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Durante el análisis se revisa qué capacitación recibió el personal de Sistemas y si conoce las políticas de seguridad. ¿Qué se está evaluando?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>A las personas: su experiencia formal, su capacitación y su conocimiento de las políticas y procedimientos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El equipo divide «access control» en account management y luego en alta y baja de usuarios, accesos privilegiados y revisión de permisos. ¿Para qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Para pasar de una categoría amplia a tareas concretas que se puedan evaluar una por una y ver qué tan bien se cumple cada paso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Además de describir el estado actual, ¿qué documenta el gap analysis report?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El camino para llegar a la baseline y las recomendaciones para lograrlo, considerando tiempo, dinero, equipamiento y change control.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En la tabla resumen, la Sede Sur aparece en rojo en varios requisitos y la Sede Central casi todo en verde. ¿Por dónde conviene empezar?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Por lo marcado en rojo, porque es donde se logra el mayor impacto en la seguridad. Después lo amarillo y por último lo verde.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">La política exige que todas las cuentas de administrador generen logs, pero un relevamiento muestra que varias no lo hacen. ¿Cómo se llama esa diferencia?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Es un gap: la brecha entre lo que exige la política (estado objetivo) y lo que está implementado (estado actual).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un gerente espera que el gap analysis termine con los controles faltantes ya instalados. ¿Es correcto?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. El gap analysis identifica la brecha y recomienda cómo cerrarla; la implementación viene después y requiere tiempo, presupuesto y change control.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Gap analysis</li>
+      <li>Baseline</li>
+      <li>Estado actual</li>
+      <li>Estado objetivo</li>
+      <li>NIST SP 800-171</li>
+      <li>ISO/IEC 27001</li>
+      <li>Account management</li>
+      <li>Gap analysis report</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.4-sp-aaa.html">← 01.4 - Authentication, Authorization y Accounting (AAA)</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
