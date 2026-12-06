@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Change management y aspectos técnicos</title>
+<meta name="description" content="Change management desde el lado técnico: allow lists y deny lists, restricted activities, downtime, reinicios de servicios y aplicaciones, legacy applications, dependencies, actualización de la documentación y version control.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Change management y aspectos técnicos">
+<meta property="og:description" content="Allow y deny lists, restricted activities, downtime, reinicios, legacy applications, dependencies, documentación y version control.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Change management y aspectos técnicos",
+  "description": "Change management desde el lado técnico: allow lists y deny lists, restricted activities, downtime, reinicios de servicios y aplicaciones, legacy applications, dependencies, actualización de la documentación y version control.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 10
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Change management y aspectos técnicos</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Del proceso a la implementación</a></li>
+          <li><a href="#seccion-2">2. Allow lists y deny lists</a></li>
+          <li><a href="#seccion-3">3. Restricted activities</a></li>
+          <li><a href="#seccion-4">4. Downtime</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Cuándo hacer el cambio</a></li>
+              <li><a href="#seccion-4-2">4.2. Entornos 24/7: sistema primario y secundario</a></li>
+              <li><a href="#seccion-4-3">4.3. Avisar a los usuarios</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Service restart y application restart</a>
+            <ol>
+              <li><a href="#seccion-5-1">5.1. Reiniciar el sistema o un servicio</a></li>
+              <li><a href="#seccion-5-2">5.2. Reiniciar una aplicación</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-6">6. Legacy applications</a></li>
+          <li><a href="#seccion-7">7. Dependencies</a></li>
+          <li><a href="#seccion-8">8. Documentation</a>
+            <ol>
+              <li><a href="#seccion-8-1">8.1. Updating diagrams</a></li>
+              <li><a href="#seccion-8-2">8.2. Updating policies/procedures</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-9">9. Version control</a></li>
+          <li><a href="#seccion-10">10. Resumen de las implicaciones técnicas</a></li>
+          <li><a href="#seccion-11">11. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Del proceso a la implementación</h2>
+      <p>El objetivo 1.3 pide <em>explicar la importancia de los procesos de change management y su impacto en la seguridad</em> («Explain the importance of change management processes and the impact to security»). Esta página cubre la segunda parte: las implicaciones técnicas (technical implications), la documentación (documentation) y el version control. Los procesos de negocio están en la 01.9.</p>
+      <p>El proceso de change control define qué hay que cambiar, pero tarde o temprano alguien del equipo técnico tiene que implementarlo. En una casa, actualizar uno o dos equipos es sencillo. Con decenas, cientos o miles de dispositivos, una actualización que en un solo equipo sería muy simple puede volverse un proceso muy complejo.</p>
+      <p>No alcanza con que el cambio esté aprobado: hay que pensar qué pasa técnicamente en el entorno cuando se implementa.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Allow lists y deny lists</h2>
+      <p>A un técnico le pueden pedir que modifique una allow list o una deny list. Son listas que permiten o impiden que ciertas aplicaciones funcionen en el entorno, porque algunas se consideran peligrosas: tienen vulnerabilidades conocidas o son conocidas por transportar malware e infectar otros sistemas.</p>
+      <table class="matrix-table">
+        <caption>Allow list y deny list</caption>
+        <thead>
+          <tr>
+            <th scope="col">Lista</th>
+            <th scope="col">Qué se puede ejecutar</th>
+            <th scope="col">Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Allow list</th>
+            <td data-label="Qué se puede ejecutar">Solo las aplicaciones de la lista; todo lo demás queda bloqueado</td>
+            <td data-label="Ejemplo">Las estaciones de trabajo de Finanzas solo ejecutan las aplicaciones aprobadas</td>
+          </tr>
+          <tr>
+            <th scope="row">Deny list</th>
+            <td data-label="Qué se puede ejecutar">Cualquier aplicación, salvo las de la lista. Es más flexible</td>
+            <td data-label="Ejemplo">El antivirus o antimalware: deja correr todo menos el código que identifica como malicioso</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>La diferencia clave: <strong class="highlight">la allow list bloquea todo salvo lo nombrado; la deny list permite todo salvo lo nombrado</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes aplican la misma idea también a la configuración de red, como las reglas de firewall, las listas de control de acceso o los puertos habilitados. Un error al modificar estas listas puede abrir una vulnerabilidad o bloquear accesos legítimos.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Restricted activities</h2>
+      <p>Cuando un cambio llega al change control board, tiene un alcance (scope) documentado, y <strong class="highlight">el técnico se limita a hacer lo que figura en el documento</strong>. Por ejemplo, el board asigna una ventana de dos horas para actualizar los drivers de un conjunto de impresoras. Eso no habilita a cambiar otras aplicaciones en esas dos horas: la idea de <span class="error-mark">«aprovechar la ventana para hacer otros cambios pendientes»</span> está fuera del alcance aprobado.</p>
+      <p>Eso no significa que nunca se pueda salir de lo escrito. A veces hay que hacer ajustes adicionales para cumplir el objetivo principal del cambio. Por ejemplo, actualizar los drivers puede requerir modificar un archivo de configuración en todos los equipos. No estaba en el alcance, pero sin esa modificación el cambio no se puede completar. Si es algo simple, puede haber políticas que permitan al técnico decidir hacerla.</p>
+      <p>Por eso hace falta un proceso de change control bien documentado, que diga qué hacer cuando hay que ampliar el alcance.</p>
+      <aside class="callout">
+        <p>Relevante: las fuentes no coinciden en el enfoque. Algunas describen las restricted activities como las restricciones que un cambio impone a los usuarios (limitar el acceso a ciertos recursos o desactivar funciones), que mejoran la seguridad pero hay que comunicar para no afectar la productividad.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Downtime</h2>
+      <p>Cuando se habla de change control, casi todos piensan en downtime. Un cambio no implica necesariamente que el servicio se caiga, pero es muy común reservar un período y avisar que durante ese tiempo puede haber indisponibilidad.</p>
+
+      <h3 id="seccion-4-1">4.1. Cuándo hacer el cambio</h3>
+      <p>Por eso los cambios importantes se suelen hacer fuera del horario de producción: de noche o cuando nadie usa la aplicación.</p>
+
+      <h3 id="seccion-4-2">4.2. Entornos 24/7: sistema primario y secundario</h3>
+      <p>En una organización que funciona las 24 horas, los 7 días, es difícil encontrar una ventana donde se tolere el downtime. Ahí es más común tener un sistema secundario:</p>
+      <table class="matrix-table">
+        <caption>Actualizar sin downtime con un sistema primario y uno secundario</caption>
+        <thead>
+          <tr>
+            <th scope="col">Paso</th>
+            <th scope="col">Usuarios en</th>
+            <th scope="col">Qué pasa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. Pasar al secundario</th>
+            <td data-label="Usuarios en">Secundario</td>
+            <td data-label="Qué pasa">El primario queda libre para actualizarlo</td>
+          </tr>
+          <tr>
+            <th scope="row">2. Actualizar el primario</th>
+            <td data-label="Usuarios en">Secundario</td>
+            <td data-label="Qué pasa">Los usuarios siguen trabajando sin interrupción</td>
+          </tr>
+          <tr>
+            <th scope="row">3. Volver al primario</th>
+            <td data-label="Usuarios en">Primario</td>
+            <td data-label="Qué pasa">Se monitorea el cambio ya en uso</td>
+          </tr>
+          <tr>
+            <th scope="row">Si hay problemas</th>
+            <td data-label="Usuarios en">Secundario</td>
+            <td data-label="Qué pasa">Se vuelve al secundario, que no se tocó: es la configuración anterior</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>El paso de un sistema al otro suele estar automatizado para que sea lo más rápido posible. Así, <strong class="highlight">volver a la configuración anterior es tan simple como apuntar a los usuarios al otro sistema</strong>.</p>
+
+      <h3 id="seccion-4-3">4.3. Avisar a los usuarios</h3>
+      <p>Si puede haber downtime, todos tienen que saber qué cortes pueden ocurrir durante la ventana. Es común avisar por correo o tener un calendario central de change control donde cualquiera puede consultar qué está previsto en cada momento.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Service restart y application restart</h2>
+
+      <h3 id="seccion-5-1">5.1. Reiniciar el sistema o un servicio</h3>
+      <p>Justo antes de volver a poner todo en línea, muchas veces hay que reiniciar, porque una configuración nueva solo se aplica después del reinicio. Según el caso:</p>
+      <ul>
+        <li>reiniciar el sistema operativo o, si estás frente al equipo físico, apagarlo y volver a encenderlo;</li>
+        <li>o solo detener y reiniciar un servicio del sistema operativo. Suele ser rápido: en Windows, desde la consola Services o el Task Manager; en Linux, reiniciando el daemon que corre en segundo plano.</li>
+      </ul>
+      <p>Reiniciar el sistema como parte del cambio tiene una ventaja extra: <strong class="highlight">muestra si el sistema se recupera bien después de un apagado</strong>, como un corte de luz.</p>
+      <aside class="callout">
+        <p>Relevante: algunas fuentes advierten que un reinicio puede exponer vulnerabilidades por un momento, si el servicio vuelve a estar en línea antes de que se reactiven todos los controles de seguridad. Hay que asegurarse de que se restablezcan enseguida.</p>
+      </aside>
+
+      <h3 id="seccion-5-2">5.2. Reiniciar una aplicación</h3>
+      <p>Si se actualiza un ejecutable, puede hacer falta que los usuarios cierren sesión en la aplicación, la cierren por completo y la vuelvan a abrir ya actualizada. Al reiniciarla, hay que verificar que conserve su configuración de seguridad.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Legacy applications</h2>
+      <p>Uno de los aspectos más difíciles es un cambio que puede afectar a una legacy application:</p>
+      <ul>
+        <li>Suele llevar mucho tiempo funcionando y no hay planes de reemplazarla.</li>
+        <li>Es muy común que el desarrollador ya no le dé soporte, si es que sigue existiendo.</li>
+        <li>Puede no ser compatible con sistemas o protocolos de seguridad nuevos, y eso genera brechas.</li>
+      </ul>
+      <p>Son los sistemas con el cartel de «no tocar», porque nadie en la organización entiende la aplicación ni sabe darle soporte. Sin embargo, quizás no sea tan compleja como parece: <strong class="highlight">documentar la aplicación y cómo está instalada permite sumarla al ciclo normal de soporte</strong>. El soporte no se vuelve perfecto, porque una aplicación vieja sobre un sistema operativo viejo tiene sus particularidades. Pero quien la documenta se vuelve el experto, y toda la organización puede darle mejor soporte.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Dependencies</h2>
+      <p>Hay dependencias cuando primero hay que cambiar una aplicación o servicio para poder instalar o actualizar otro, o cuando un servicio no funciona hasta que se instala otro servicio secundario. Esto complica el proceso: <strong class="highlight">lo que parecía el cambio de una sola aplicación termina exigiendo actualizar varios servicios</strong>.</p>
+      <p>Las dependencias ni siquiera tienen que estar en el mismo sistema. Por ejemplo, la versión nueva del software de gestión de firewalls puede requerir que los firewalls corran una versión nueva de su código. El orden queda así:</p>
+      <ul class="tree">
+        <li>Objetivo: software de gestión de firewalls actualizado
+          <ul>
+            <li>Paso 1: actualizar el código de todos los firewalls</li>
+            <li>Paso 2: actualizar el software de gestión</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-8">8. Documentation</h2>
+      <p>En change control, lo único constante es el cambio. Puede haber cambios en el data center todas las semanas o incluso todos los días, y cada uno modifica algo respecto de cómo estaba. Sin un proceso continuo, la documentación del entorno queda desactualizada muy rápido.</p>
+      <p>Por eso es común que el propio proceso de change management exija documentar: así <strong class="highlight">cada cambio deja la documentación de la red al día</strong>.</p>
+
+      <h3 id="seccion-8-1">8.1. Updating diagrams</h3>
+      <p>Hay que actualizar los diagramas y esquemas de la configuración de red: direcciones IP, configuraciones y equipos. Por ejemplo, si un servidor pasa de <code>192.0.2.10</code> a <code>192.0.2.20</code>, el diagrama tiene que reflejarlo. Los diagramas al día son clave para evaluar el impacto de los próximos cambios.</p>
+
+      <h3 id="seccion-8-2">8.2. Updating policies/procedures</h3>
+      <p>Puede hacer falta escribir procesos o procedimientos nuevos para gestionar una aplicación que se actualizó en producción. Un cambio en el entorno también puede requerir actualizar las políticas de seguridad.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-9">9. Version control</h2>
+      <p>Con el change control aparecen distintas versiones de código, software y configuraciones aplicadas a los sistemas. Conviene poder rastrearlas todas, y eso además da una forma de <strong class="highlight">volver a una versión anterior si hay problemas</strong>.</p>
+      <p>Esa función la cumple el version control: permite llevar un registro detallado de cambios en la configuración de los routers, de los parches del sistema operativo, de los cambios en el registro de Windows al actualizar una aplicación y de cualquier cosa en la que haya que seguir qué pasó entre un punto A y un punto B.</p>
+      <ul>
+        <li>Algunas aplicaciones y sistemas operativos ya traen version control integrado, y cambiar de versión puede ser cuestión de un clic.</li>
+        <li>Si no lo traen, se puede instalar un sistema de gestión de versiones de terceros, para saber exactamente cuándo se hicieron los cambios y qué hacen.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-10">10. Resumen de las implicaciones técnicas</h2>
+      <table class="matrix-table">
+        <caption>Qué preguntarse ante cada implicación técnica</caption>
+        <thead>
+          <tr>
+            <th scope="col">Implicación</th>
+            <th scope="col">Pregunta antes del cambio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Allow lists/deny lists</th>
+            <td data-label="Pregunta">¿Qué queda permitido y qué bloqueado después del cambio?</td>
+          </tr>
+          <tr>
+            <th scope="row">Restricted activities</th>
+            <td data-label="Pregunta">¿Qué puedo hacer dentro del alcance aprobado y qué no?</td>
+          </tr>
+          <tr>
+            <th scope="row">Downtime</th>
+            <td data-label="Pregunta">¿Hay indisponibilidad? ¿Cuándo, y quién tiene que saberlo?</td>
+          </tr>
+          <tr>
+            <th scope="row">Service restart</th>
+            <td data-label="Pregunta">¿Hay que reiniciar el sistema o un servicio para aplicar el cambio?</td>
+          </tr>
+          <tr>
+            <th scope="row">Application restart</th>
+            <td data-label="Pregunta">¿Los usuarios tienen que cerrar y volver a abrir la aplicación?</td>
+          </tr>
+          <tr>
+            <th scope="row">Legacy applications</th>
+            <td data-label="Pregunta">¿Alguna aplicación vieja, sin soporte, se ve afectada?</td>
+          </tr>
+          <tr>
+            <th scope="row">Dependencies</th>
+            <td data-label="Pregunta">¿Qué hay que cambiar antes, y en qué orden?</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-11">11. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Las estaciones de trabajo de Finanzas solo deben ejecutar cinco aplicaciones aprobadas y nada más. ¿Qué tipo de lista conviene?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una allow list: todo queda bloqueado salvo las aplicaciones nombradas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué se dice que un antivirus funciona como una gran deny list?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque deja ejecutar cualquier cosa, salvo el código que identifica como malicioso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un técnico tiene una ventana aprobada de dos horas para actualizar drivers de impresoras y termina en una. ¿Puede usar el tiempo restante para actualizar el navegador de los equipos?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. Está limitado al alcance documentado del cambio (restricted activities); el navegador necesita su propio pedido de cambio.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Para completar la actualización de los drivers hay que modificar un archivo de configuración que no figuraba en el alcance. ¿Qué determina si el técnico puede hacerlo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El proceso documentado de change control: puede haber políticas que permitan ampliar el alcance con modificaciones simples cuando son necesarias para cumplir el objetivo del cambio.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un servicio funciona las 24 horas y no tolera downtime. ¿Cómo se lo puede actualizar?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Pasando a los usuarios a un sistema secundario, actualizando el primario y volviendo a él. Si hay problemas, se vuelve al secundario, que conserva la configuración anterior.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué ventaja tiene reiniciar el sistema completo como parte de un cambio, aunque no sea estrictamente necesario?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que muestra si el sistema se recupera bien después de un apagado, como un corte de luz.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una aplicación contable corre hace años sobre un sistema operativo viejo, su desarrollador cerró y nadie se anima a tocarla. ¿Qué es y qué conviene hacer?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Es una legacy application. Conviene documentarla, incluida su instalación, para sumarla al ciclo normal de soporte.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">La nueva versión del software de gestión de firewalls requiere una versión nueva del código de los firewalls. ¿En qué orden se actualiza?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Primero los firewalls y después el software de gestión. Es una dependency entre sistemas distintos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Después de mover un servidor a otra dirección IP, el diagrama de red sigue mostrando la dirección vieja. ¿Qué parte del proceso faltó?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>La documentación: actualizar los diagramas (updating diagrams) como parte del cambio.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una actualización de la configuración de un router genera problemas y el equipo necesita volver exactamente a la configuración anterior. ¿Qué herramienta lo facilita?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El version control, que registra cada versión y permite volver a una anterior.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Technical implications</li>
+      <li>Allow list</li>
+      <li>Deny list</li>
+      <li>Restricted activities</li>
+      <li>Downtime</li>
+      <li>Service restart</li>
+      <li>Application restart</li>
+      <li>Legacy applications</li>
+      <li>Dependencies</li>
+      <li>Documentation</li>
+      <li>Updating diagrams</li>
+      <li>Version control</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.9-sp-gestion-cambios.html">← 01.9 - Change management y procesos de negocio</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
