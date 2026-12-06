@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Change management y procesos de negocio</title>
+<meta name="description" content="Change management: approval process, ownership, stakeholders, impact analysis, test results, backout plan, maintenance window y standard operating procedures, y por qué un cambio sin control es un riesgo de seguridad.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Change management y procesos de negocio">
+<meta property="og:description" content="Approval process, ownership, stakeholders, impact analysis, test results, backout plan, maintenance window y SOP.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Change management y procesos de negocio",
+  "description": "Change management: approval process, ownership, stakeholders, impact analysis, test results, backout plan, maintenance window y standard operating procedures, y por qué un cambio sin control es un riesgo de seguridad.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 9
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Change management y procesos de negocio</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Por qué hace falta un proceso formal</a></li>
+          <li><a href="#seccion-2">2. El recorrido de un cambio</a></li>
+          <li><a href="#seccion-3">3. Approval process</a></li>
+          <li><a href="#seccion-4">4. Ownership y stakeholders</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Ownership</a></li>
+              <li><a href="#seccion-4-2">4.2. Stakeholders</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Impact analysis</a>
+            <ol>
+              <li><a href="#seccion-5-1">5.1. Riesgos de hacer el cambio</a></li>
+              <li><a href="#seccion-5-2">5.2. Riesgos de no hacerlo</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-6">6. Test results y backout plan</a>
+            <ol>
+              <li><a href="#seccion-6-1">6.1. Test results</a></li>
+              <li><a href="#seccion-6-2">6.2. Backout plan</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-7">7. Maintenance window</a></li>
+          <li><a href="#seccion-8">8. Standard operating procedure</a></li>
+          <li><a href="#seccion-9">9. Cómo reconocer cada elemento</a></li>
+          <li><a href="#seccion-10">10. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Por qué hace falta un proceso formal</h2>
+      <p>El objetivo 1.3 pide <em>explicar la importancia de los procesos de change management y su impacto en la seguridad</em> («Explain the importance of change management processes and the impact to security»). Esta página cubre la primera parte: los procesos de negocio que impactan en la operación de seguridad (business processes impacting security operation).</p>
+      <p>En una computadora de tu casa, un cambio afecta a un solo equipo. En una organización grande, un solo cambio puede afectar a cientos o miles de sistemas. Actualizar software, modificar una aplicación o tocar la configuración de un router o un firewall requiere un proceso formal que asegure que el cambio va a funcionar.</p>
+      <p>Y los cambios son constantes: los sistemas operativos reciben actualizaciones todos los meses, y una organización puede tener cientos o miles de aplicaciones que también se actualizan. Mantenerse al día es clave, porque un sistema sin actualizar probablemente sea menos seguro. Pero si cualquiera pudiera cambiar lo que quisiera cuando quisiera, habría aplicaciones que dejan de funcionar e inconsistencias en cómo usan el sistema operativo.</p>
+      <p>Por eso <strong class="highlight">change management no es «hacer cambios», es hacer cambios con control</strong>. El proceso puede definir con qué frecuencia se hacen cambios, qué tipo de cambios se permiten y cómo volver atrás si algo sale mal. Sus objetivos:</p>
+      <ul>
+        <li>mantener el uptime y la availability de los sistemas;</li>
+        <li>que todos estén informados y no haya confusión sobre qué se cambia;</li>
+        <li>que no se cometan errores al modificar los sistemas.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: si la organización ya tiene un proceso formal, implementar y controlar cambios es fácil. Si no lo tiene, introducirlo puede ser difícil, porque implica cambiar la cultura de la empresa.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. El recorrido de un cambio</h2>
+      <p>Cada organización tiene su variante, pero el proceso suele seguir un camino parecido:</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 332" role="img" aria-labelledby="flujo-titulo flujo-desc">
+          <title id="flujo-titulo">Recorrido típico de un cambio</title>
+          <desc id="flujo-desc">Seis pasos en columna, unidos por flechas hacia abajo: formulario de cambio, impact analysis, aprobación del change control board, pruebas en sandbox, implementación en la maintenance window y verificación del owner. Desde la implementación sale una línea punteada hacia un recuadro punteado: backout plan, si algo falla.</desc>
+          <rect class="diagram__box" x="4" y="4" width="180" height="36" rx="6"/>
+          <text class="diagram__boxlabel" x="94" y="27" text-anchor="middle">Formulario de cambio</text>
+          <rect class="diagram__box" x="4" y="60" width="180" height="36" rx="6"/>
+          <text class="diagram__boxlabel" x="94" y="83" text-anchor="middle">Impact analysis</text>
+          <rect class="diagram__box" x="4" y="116" width="180" height="36" rx="6"/>
+          <text class="diagram__boxlabel" x="94" y="139" text-anchor="middle">Aprobación (CCB)</text>
+          <rect class="diagram__box" x="4" y="172" width="180" height="36" rx="6"/>
+          <text class="diagram__boxlabel" x="94" y="195" text-anchor="middle">Pruebas (sandbox)</text>
+          <rect class="diagram__box" x="4" y="228" width="180" height="36" rx="6"/>
+          <text class="diagram__boxlabel" x="94" y="251" text-anchor="middle">Implementación</text>
+          <rect class="diagram__box" x="4" y="284" width="180" height="44" rx="6"/>
+          <text class="diagram__boxlabel" x="94" y="302" text-anchor="middle">Verificación</text>
+          <text class="diagram__boxlabel" x="94" y="320" text-anchor="middle">del owner</text>
+          <line class="diagram__msg" x1="94" y1="40" x2="94" y2="58"/>
+          <path class="diagram__head" d="M88 51 L94 58 L100 51"/>
+          <line class="diagram__msg" x1="94" y1="96" x2="94" y2="114"/>
+          <path class="diagram__head" d="M88 107 L94 114 L100 107"/>
+          <line class="diagram__msg" x1="94" y1="152" x2="94" y2="170"/>
+          <path class="diagram__head" d="M88 163 L94 170 L100 163"/>
+          <line class="diagram__msg" x1="94" y1="208" x2="94" y2="226"/>
+          <path class="diagram__head" d="M88 219 L94 226 L100 219"/>
+          <line class="diagram__msg" x1="94" y1="264" x2="94" y2="282"/>
+          <path class="diagram__head" d="M88 275 L94 282 L100 275"/>
+          <rect class="diagram__box diagram__box--off" x="196" y="220" width="72" height="52" rx="6"/>
+          <text class="diagram__boxlabel" x="232" y="243" text-anchor="middle">Backout</text>
+          <text class="diagram__boxlabel" x="232" y="261" text-anchor="middle">plan</text>
+          <line class="diagram__msg diagram__msg--reply" x1="184" y1="246" x2="194" y2="246"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="232" y="290" text-anchor="middle">si falla</text>
+        </svg>
+        <figcaption>La implementación se hace en la maintenance window. Si falla, se aplica el backout plan.</figcaption>
+      </figure>
+      <p>En pocas palabras: <strong class="highlight">evaluar, aprobar, probar, cambiar y poder volver atrás</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Approval process</h2>
+      <p>El primer paso es completar un formulario formal de cambio. Todos tienen que hacerlo, para que el comité central que decide reciba siempre la misma información estándar:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Motivo</dt>
+          <dd>Por qué se hace el cambio, para que todos lo entiendan.</dd>
+        </div>
+        <div>
+          <dt>Alcance (scope)</dt>
+          <dd>Si afecta a un solo sistema o a varios. Quien decide tiene que entender el alcance real.</dd>
+        </div>
+        <div>
+          <dt>Fecha y hora</dt>
+          <dd>Cuándo exactamente se va a hacer el cambio.</dd>
+        </div>
+        <div>
+          <dt>Sistemas afectados e impacto</dt>
+          <dd>Qué sistemas toca el cambio y qué efecto tiene sobre ellos.</dd>
+        </div>
+      </dl>
+      <p>Para decidir, el change control board analiza el riesgo del cambio. Por ejemplo, un cambio importante en la época del año de más trabajo: el comité tiene que balancear el riesgo de no hacer el cambio contra el riesgo de hacerlo y que algo falle. Con toda esa información, el board aprueba o rechaza el cambio. Una vez hecho, conviene que los usuarios prueben sus sistemas y confirmen que todo funciona.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Ownership y stakeholders</h2>
+
+      <h3 id="seccion-4-1">4.1. Ownership</h3>
+      <p>El proceso suele empezar con el owner (dueño) de la aplicación o de los datos, que quiere hacer un cambio. El owner no controla el proceso de change control y normalmente tampoco ejecuta el cambio: lo gestiona y lo sigue. Se lo mantiene informado durante todo el proceso y, cuando el cambio termina, es responsable de probar sus sistemas y verificar que todo funcione.</p>
+      <p>Ejemplo: Logística se entera de que hay que actualizar el software de sus impresoras de etiquetas. Logística es el owner del proceso, pero le pasa la tarea al equipo de Sistemas, que hace el cambio en el software de impresión.</p>
+      <aside class="callout">
+        <p>Relevante: las fuentes no coinciden en el alcance del ownership. Algunas lo definen como la persona responsable de supervisar todo el cambio (planificación, ejecución y seguimiento), es decir, quien rinde cuentas por él. Lo que no cambia es que el owner no es quien aprueba ni, en general, quien ejecuta.</p>
+      </aside>
+
+      <h3 id="seccion-4-2">4.2. Stakeholders</h3>
+      <p>Los stakeholders son las personas o áreas a las que afecta el cambio. Probablemente quieran opinar sobre el proceso y tener algo de control sobre cuándo se hace. Identificarlos <strong class="highlight">no siempre es tan obvio como parece</strong>: un cambio puede afectar a mucha gente o a una sola persona, y el equipo de Sistemas tiene que investigar a quiénes alcanza.</p>
+      <p>Siguiendo el ejemplo, actualizar el software de etiquetas parece afectar solo a Logística, pero la cadena es más larga:</p>
+      <ul class="tree">
+        <li>Software de etiquetas de envío
+          <ul>
+            <li>Logística <span class="muted-detail">(imprime las etiquetas)</span>
+              <ul>
+                <li>Contabilidad <span class="muted-detail">(usa las etiquetas para sus reportes de envíos)</span></li>
+                <li>Tiempos de entrega <span class="muted-detail">(si se envía directo a los clientes)</span>
+                  <ul>
+                    <li>Reconocimiento de ingresos <span class="muted-detail">(cuándo llega el producto al cliente)</span>
+                      <ul>
+                        <li>Dirección general <span class="muted-detail">(lo sigue de cerca)</span></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <p>Un cambio que parecía menor en un software de impresión puede terminar afectando los resultados de la empresa.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Impact analysis</h2>
+      <p>Cada cambio tiene un impacto potencial distinto, así que hay que reconocer qué riesgos implica. Se le puede asignar un valor de riesgo alto, medio o bajo, pero el análisis mira en dos direcciones: <strong class="highlight">qué puede pasar si se hace el cambio y qué puede pasar si no se hace</strong>.</p>
+
+      <h3 id="seccion-5-1">5.1. Riesgos de hacer el cambio</h3>
+      <ul>
+        <li>Instalar una corrección que no corrige nada.</li>
+        <li>Instalar la corrección y romper otra cosa, algo que pasa con los parches.</li>
+        <li>Que el sistema operativo falle por la actualización.</li>
+        <li>Que se corrompan datos, y haya que recurrir a los backups.</li>
+      </ul>
+
+      <h3 id="seccion-5-2">5.2. Riesgos de no hacerlo</h3>
+      <ul>
+        <li>Dejar una vulnerabilidad sin parchear, disponible para cualquier atacante que pase por la red.</li>
+        <li>Que una aplicación quede no disponible por no aplicar el parche.</li>
+        <li>Que otros servicios dejen de funcionar por no haber cambiado un servicio secundario del que dependen.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Test results y backout plan</h2>
+
+      <h3 id="seccion-6-1">6.1. Test results</h3>
+      <p>Dados esos riesgos, conviene probar mucho antes de llevar el cambio a producción. Para eso se usa un sandbox: un entorno de pruebas donde se pueden hacer todas las pruebas que se quiera sin afectar a los sistemas de producción. Es un espacio seguro donde equivocarse y probar distintas técnicas.</p>
+      <p>En el sandbox se carga un duplicado del entorno de producción y ahí se prueba la actualización, el parche o el cambio, para ver qué efecto tiene en un sistema idéntico al que usan los usuarios. Después de las pruebas, se confirma que la actualización realmente funcionó.</p>
+
+      <h3 id="seccion-6-2">6.2. Backout plan</h3>
+      <p>El sandbox también sirve para probar el plan de contingencia. Aunque el cambio haya funcionado en las pruebas, conviene ensayar el procedimiento de reversión, para tener <strong class="highlight">una serie documentada de pasos que deje todo como estaba</strong> si algo sale mal en producción.</p>
+      <p>Hay muchos casos de cambios que parecían menores, hechos sin pensar en cómo volver a la configuración anterior, que terminaron tirando toda la red. Por eso la frase <span class="error-mark">«si el cambio funcionó en el sandbox, no hace falta backout plan»</span> es falsa: producción puede comportarse distinto.</p>
+      <ul>
+        <li>A veces volver atrás es simple: desinstalar el parche y confirmar que los archivos originales están de nuevo en su lugar.</li>
+        <li>Otros cambios son muy difíciles de revertir y requieren otras técnicas para recuperar el estado original.</li>
+        <li>Por eso, antes de cualquier cambio conviene tener un backup completo del sistema. Si el cambio falla y el backout plan también, siempre queda el backup.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Maintenance window</h2>
+      <p>Muchas veces aprobar el cambio es lo fácil; lo difícil es encontrar el momento para hacerlo. Hay que planificarlo antes de cualquier cambio importante en producción:</p>
+      <ul>
+        <li>No conviene hacerlo en horario laboral, cuando todos están trabajando con sus sistemas. Se usan horarios fuera de servicio o de mantenimiento: fines de semana, feriados o muy temprano a la mañana.</li>
+        <li>En un entorno que funciona las 24 horas, los 7 días, el margen para hacer cambios es muy chico.</li>
+        <li>También importa la época del año. Una empresa de venta minorista puede congelar todos sus sistemas durante su temporada alta, como las fiestas de fin de año, y no permitir ningún cambio hasta que termine.</li>
+      </ul>
+      <p>La maintenance window es ese período predefinido para hacer cambios <strong class="highlight">con el menor impacto posible en los usuarios</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-8">8. Standard operating procedure</h2>
+      <p>Change management es una parte crítica de las políticas y procedimientos de seguridad, y afecta a todas las personas de la organización. En casi todos los entornos el proceso está bien documentado, por ejemplo en la intranet, y cualquiera puede leerlo.</p>
+      <ul>
+        <li>Forma parte de los standard operating procedures (SOP): instrucciones escritas para que los cambios se hagan siempre de la misma manera.</li>
+        <li>Nadie debería poder hacer cambios en la red sin la aprobación correspondiente.</li>
+        <li>El propio proceso se actualiza con el tiempo, para hacerlo más eficiente y adaptarlo a las necesidades de la empresa.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-9">9. Cómo reconocer cada elemento</h2>
+      <table class="matrix-table">
+        <caption>Los elementos del proceso y la pregunta que responde cada uno</caption>
+        <thead>
+          <tr>
+            <th scope="col">Elemento</th>
+            <th scope="col">Pregunta</th>
+            <th scope="col">Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Approval process</th>
+            <td data-label="Pregunta">¿Quién autoriza el cambio?</td>
+            <td data-label="Ejemplo">El change control board revisa el formulario y aprueba o rechaza</td>
+          </tr>
+          <tr>
+            <th scope="row">Ownership</th>
+            <td data-label="Pregunta">¿De quién es lo que se cambia?</td>
+            <td data-label="Ejemplo">Logística pide el cambio y verifica el resultado</td>
+          </tr>
+          <tr>
+            <th scope="row">Stakeholders</th>
+            <td data-label="Pregunta">¿A quién afecta?</td>
+            <td data-label="Ejemplo">Logística, Contabilidad, clientes, dirección</td>
+          </tr>
+          <tr>
+            <th scope="row">Impact analysis</th>
+            <td data-label="Pregunta">¿Qué puede salir mal, haciéndolo o no?</td>
+            <td data-label="Ejemplo">Riesgo alto: el parche puede romper otra aplicación</td>
+          </tr>
+          <tr>
+            <th scope="row">Test results</th>
+            <td data-label="Pregunta">¿Se probó antes de producción?</td>
+            <td data-label="Ejemplo">El parche funcionó en un sandbox idéntico a producción</td>
+          </tr>
+          <tr>
+            <th scope="row">Backout plan</th>
+            <td data-label="Pregunta">¿Cómo se vuelve atrás?</td>
+            <td data-label="Ejemplo">Desinstalar el parche o restaurar el backup</td>
+          </tr>
+          <tr>
+            <th scope="row">Maintenance window</th>
+            <td data-label="Pregunta">¿Cuándo se hace?</td>
+            <td data-label="Ejemplo">Domingo de madrugada, fuera del horario laboral</td>
+          </tr>
+          <tr>
+            <th scope="row">SOP</th>
+            <td data-label="Pregunta">¿Cómo se hace siempre?</td>
+            <td data-label="Ejemplo">El procedimiento documentado en la intranet</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-10">10. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un administrador cambia una regla del firewall un martes al mediodía, sin avisar a nadie, y se cae el acceso de una sucursal. ¿Qué proceso faltó?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Change management: el cambio no pasó por aprobación ni impact analysis, no se hizo en una maintenance window y no había backout plan.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué información se carga en el formulario de cambio para que el comité pueda decidir?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El motivo del cambio, su alcance, la fecha y hora previstas, y los sistemas afectados con su impacto.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un parche crítico llega en la semana de más ventas del año. ¿Qué tiene que balancear el change control board?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El riesgo de no aplicar el parche (la vulnerabilidad queda expuesta) contra el riesgo de aplicarlo y que algo falle en el peor momento.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Finanzas pide actualizar su sistema contable. Sistemas hace el cambio y, al terminar, Finanzas verifica que todo funcione. ¿Qué rol cumple Finanzas?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Es el owner: pide el cambio, sigue el proceso y verifica el resultado, aunque no lo aprueba ni lo ejecuta.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Se actualiza el software de etiquetas de Logística y, días después, Contabilidad descubre que sus reportes de envíos están incompletos. ¿Qué paso del proceso falló?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>La identificación de stakeholders: Contabilidad también dependía del cambio y nadie la tuvo en cuenta.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Antes de aplicar un parche en producción, el equipo lo instala en un entorno duplicado de producción para ver qué efecto tiene. ¿Cómo se llama ese entorno y qué produce?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un sandbox. Produce los test results que confirman, antes de producción, si el cambio funciona.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un cambio sale mal en producción y el equipo sigue una lista documentada de pasos para dejar todo como estaba. ¿Qué está usando?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El backout plan.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El backout plan también falla. ¿Qué queda como último recurso?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El backup completo del sistema tomado antes del cambio.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una empresa de venta minorista no permite ningún cambio en sus sistemas durante las fiestas de fin de año. ¿Con qué concepto se relaciona?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Con la maintenance window y la planificación según la época del año: en temporada alta los sistemas se congelan y los cambios esperan.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Dónde debería estar documentado el proceso de cambios, para que todos lo sigan igual?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En los standard operating procedures (SOP), disponibles para toda la organización, por ejemplo en la intranet.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Change management</li>
+      <li>Change control board</li>
+      <li>Approval process</li>
+      <li>Ownership</li>
+      <li>Stakeholders</li>
+      <li>Impact analysis</li>
+      <li>Test results</li>
+      <li>Sandbox</li>
+      <li>Backout plan</li>
+      <li>Maintenance window</li>
+      <li>SOP</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.8-sp-deception.html">← 01.8 - Deception and disruption technology</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
