@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Deception and disruption technology</title>
+<meta name="description" content="Deception and disruption technology: honeypots, honeynets, honeyfiles y honeytokens. Qué es cada señuelo, cómo delata al atacante y en qué se diferencian.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Deception and disruption technology">
+<meta property="og:description" content="Honeypots, honeynets, honeyfiles y honeytokens: qué es cada señuelo y cómo delata al atacante.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Deception and disruption technology",
+  "description": "Deception and disruption technology: honeypots, honeynets, honeyfiles y honeytokens. Qué es cada señuelo, cómo delata al atacante y en qué se diferencian.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 8
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Deception and disruption technology</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Engañar y entorpecer al atacante</a></li>
+          <li><a href="#seccion-2">2. Honeypot</a></li>
+          <li><a href="#seccion-3">3. Honeynet</a></li>
+          <li><a href="#seccion-4">4. Honeyfile</a></li>
+          <li><a href="#seccion-5">5. Honeytoken</a></li>
+          <li><a href="#seccion-6">6. Cómo distinguir los cuatro señuelos</a></li>
+          <li><a href="#seccion-7">7. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Engañar y entorpecer al atacante</h2>
+      <p>El objetivo 1.2 pide <em>resumir conceptos fundamentales de seguridad</em> («Summarize fundamental security concepts»). Esta página cubre deception and disruption technology: honeypot, honeynet, honeyfile y honeytoken.</p>
+      <p>Buena parte del trabajo de seguridad consiste en impedir que los atacantes entren. Pero el mismo conocimiento sirve para engañarlos (deception) y entorpecer su avance (disruption): se les muestra algo que parece real y valioso, pero que está puesto para observarlos, hacerles perder tiempo y desviarlos de los recursos reales.</p>
+      <p>La lógica de todos estos señuelos es la misma: <strong class="highlight">nadie legítimo debería tocarlos, así que cualquier contacto es sospechoso</strong>. Por eso valen en la medida en que se monitorean: un señuelo sin alertas ni registros casi no aporta.</p>
+      <aside class="callout">
+        <p>Relevante: por su función principal, estos señuelos son controles de tipo detective: sirven para detectar actividad maliciosa y estudiar cómo opera el atacante (ver 01.1).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Honeypot</h2>
+      <p>Un honeypot es un sistema que atrae a los atacantes y los mantiene ocupados para poder ver qué técnicas usan. En la mayoría de los casos, el «atacante» es en realidad un proceso automatizado, así que el honeypot muestra qué automatizaciones se usan y qué sistemas buscan atacar.</p>
+      <ul>
+        <li>Es un mundo virtual: el atacante pasa el tiempo identificando y atacando sistemas que no forman parte de la producción.</li>
+        <li>Se puede armar con distintos paquetes de software, comerciales o de código abierto.</li>
+      </ul>
+      <p>Esto genera una carrera: los atacantes intentan distinguir si un sistema es real o si cayeron en una trampa, y a medida que mejoran en eso, los honeypots se vuelven más complejos e inteligentes para parecer más reales. Un honeypot <strong class="highlight">observa al atacante, no lo bloquea</strong>. La idea de que <span class="error-mark">«un honeypot protege la producción bloqueando los ataques»</span> es falsa: no frena nada, atrae y registra.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Honeynet</h2>
+      <p>Es muy común combinar varios honeypots virtualizados en una infraestructura más grande: una honeynet. Puede incluir estaciones de trabajo, servidores, routers, firewalls y todo lo que haga falta para que la infraestructura completa le parezca real al atacante.</p>
+      <p>Al unir muchos honeypots chicos en una sola honeynet, el entorno se vuelve mucho más creíble y, con suerte, mantiene al atacante ocupado mucho más tiempo.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Honeyfile</h2>
+      <p>El engaño también puede bajar al nivel de archivo. Un honeyfile contiene información falsa o parece importante y sensible. Por ejemplo, un archivo <code>passwords.txt</code> que no tiene ninguna contraseña real. El atacante no lo sabe, lo encuentra muy atractivo y puede perder mucho tiempo revisándolo.</p>
+      <p>En una red de producción normal nadie debería abrir esos archivos. Por eso se configuran para que, si alguien los abre o los consulta, se envíe una alerta a una consola de gestión: <strong class="highlight">alguien está husmeando donde no debería</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Honeytoken</h2>
+      <p>Un honeytoken es un dato rastreable que se agrega a la honeynet. Si alguien lo copia y lo distribuye, <strong class="highlight">se sabe exactamente de dónde salió</strong>. Sirve para detectar datos que se filtran al público. Algunos ejemplos:</p>
+      <ul>
+        <li>Credenciales de API inventadas, que no funcionan, dejadas en un recurso compartido público en la nube, para ver quién las toma.</li>
+        <li>Un archivo con direcciones de correo falsas. Como nadie las usa, se puede monitorear si aparecen en algún lugar de Internet; si aparecen, se ve quién las publicó, y eso da pistas sobre quién está atacando la red.</li>
+        <li>Cualquier dato falsificado que se pueda rastrear si aparece en otro lado: registros de una base de datos, cookies del navegador o píxeles en una página web.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Cómo distinguir los cuatro señuelos</h2>
+      <p>Van de la escala más grande a la más chica, desde una red entera hasta un solo dato:</p>
+      <ul>
+        <li>Honeynet <span class="muted-detail">(varios honeypots que simulan una infraestructura)</span></li>
+        <li>Honeypot <span class="muted-detail">(un sistema falso)</span></li>
+        <li>Honeyfile <span class="muted-detail">(un archivo falso o atractivo)</span></li>
+        <li>Honeytoken <span class="muted-detail">(un dato falso y rastreable)</span></li>
+      </ul>
+      <p>La diferencia más fácil de confundir es entre honeyfile y honeytoken: el honeyfile alerta cuando alguien lo abre; el honeytoken delata cuando el dato aparece o se usa en otro lado.</p>
+      <table class="matrix-table">
+        <caption>Qué es cada señuelo y cómo delata al atacante</caption>
+        <thead>
+          <tr>
+            <th scope="col">Señuelo</th>
+            <th scope="col">Qué es</th>
+            <th scope="col">Cómo delata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Honeypot</th>
+            <td data-label="Qué es">Un sistema falso que atrae atacantes</td>
+            <td data-label="Cómo delata">Registra qué técnicas y automatizaciones usan</td>
+          </tr>
+          <tr>
+            <th scope="row">Honeynet</th>
+            <td data-label="Qué es">Varios honeypots que simulan una red completa</td>
+            <td data-label="Cómo delata">Igual que el honeypot, en un entorno más creíble que retiene más tiempo al atacante</td>
+          </tr>
+          <tr>
+            <th scope="row">Honeyfile</th>
+            <td data-label="Qué es">Un archivo falso o atractivo, como <code>passwords.txt</code></td>
+            <td data-label="Cómo delata">Envía una alerta cuando alguien lo abre</td>
+          </tr>
+          <tr>
+            <th scope="row">Honeytoken</th>
+            <td data-label="Qué es">Un dato falso y rastreable: credenciales, correos, registros, cookies</td>
+            <td data-label="Cómo delata">Se detecta cuando aparece o se usa en otro lugar, y muestra de dónde salió</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">El equipo de seguridad quiere estudiar qué herramientas automatizadas usan los atacantes, sin exponer sistemas de producción. ¿Qué conviene desplegar?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un honeypot: un sistema falso que atrae a los atacantes y permite observar sus técnicas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Los atacantes detectan con facilidad un honeypot aislado. ¿Cómo se lo puede volver más creíble?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Combinando varios honeypots con estaciones de trabajo, servidores, routers y firewalls en una honeynet, que simula una infraestructura completa.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En un servidor de archivos hay un <code>passwords.txt</code> sin contraseñas reales, que envía una alerta cada vez que alguien lo abre. ¿Qué es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un honeyfile.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Se dejan credenciales de API inventadas en un recurso compartido público para ver quién las usa. ¿Qué técnica es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un honeytoken: un dato falso y rastreable que delata a quien lo toma o lo usa.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Unas direcciones de correo que solo existían en un archivo señuelo aparecen publicadas en un foro. ¿Qué información da eso?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que el archivo se filtró y de dónde salió, y quién lo publicó, lo que da pistas sobre quién está atacando la red. Es el funcionamiento de un honeytoken.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál es la diferencia principal entre un honeyfile y un honeytoken?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El honeyfile alerta cuando alguien lo abre. El honeytoken es un dato rastreable que delata al atacante cuando aparece o se usa en otro lugar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un gerente cree que instalar un honeypot impide que los atacantes lleguen a los servidores reales. ¿Tiene razón?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. El honeypot no bloquea ataques: atrae al atacante, lo mantiene ocupado y registra lo que hace. Puede desviarlo, pero no reemplaza a los controles preventivos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Se instala una honeynet, pero nadie revisa sus registros ni configura alertas. ¿Qué problema tiene?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Pierde casi todo su valor: el beneficio de un señuelo está en detectar y registrar quién lo toca, y eso requiere monitoreo.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Deception</li>
+      <li>Disruption</li>
+      <li>Honeypot</li>
+      <li>Honeynet</li>
+      <li>Honeyfile</li>
+      <li>Honeytoken</li>
+      <li>Detective control</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.7-sp-seguridad-fisica.html">← 01.7 - Physical security</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
