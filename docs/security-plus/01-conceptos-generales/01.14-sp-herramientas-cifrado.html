@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Herramientas criptográficas: TPM, HSM, key management system y secure enclave</title>
+<meta name="description" content="Dónde se generan, guardan y administran las claves: Trusted Platform Module (TPM), Hardware Security Module (HSM), key management system y secure enclave.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Herramientas criptográficas: TPM, HSM, key management system y secure enclave">
+<meta property="og:description" content="TPM, HSM, key management system y secure enclave: dónde se generan, guardan y administran las claves.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Herramientas criptográficas: TPM, HSM, key management system y secure enclave",
+  "description": "Dónde se generan, guardan y administran las claves: Trusted Platform Module (TPM), Hardware Security Module (HSM), key management system y secure enclave.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 14
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Herramientas criptográficas: TPM, HSM, key management system y secure enclave</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Dónde viven las claves</a></li>
+          <li><a href="#seccion-2">2. Trusted Platform Module (TPM)</a></li>
+          <li><a href="#seccion-3">3. Hardware Security Module (HSM)</a></li>
+          <li><a href="#seccion-4">4. Key management system</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Qué resuelve</a></li>
+              <li><a href="#seccion-4-2">4.2. Qué muestra la consola</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Secure enclave</a>
+            <ol>
+              <li><a href="#seccion-5-1">5.1. El problema: datos en todas partes</a></li>
+              <li><a href="#seccion-5-2">5.2. Qué es y qué hace</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-6">6. Cómo distinguir las cuatro herramientas</a></li>
+          <li><a href="#seccion-7">7. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Dónde viven las claves</h2>
+      <p>El objetivo 1.4 pide <em>explicar la importancia de usar soluciones criptográficas apropiadas</em> («Explain the importance of using appropriate cryptographic solutions»). Esta página cubre las herramientas (tools): Trusted Platform Module (TPM), Hardware Security Module (HSM), key management system y secure enclave.</p>
+      <p>Toda la criptografía depende de las claves (ver 01.12). Si alguien roba o compromete una clave, puede descifrar los datos o hacerse pasar por su dueño. Por eso <strong class="highlight">no alcanza con cifrar: también hay que proteger dónde se generan, se guardan y se administran las claves</strong>. Para eso están estas cuatro herramientas.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Trusted Platform Module (TPM)</h2>
+      <p>Un TPM es un chip o subsistema que está en las motherboards modernas. Es un hardware estandarizado, diseñado específicamente para dar funciones criptográficas a esa computadora:</p>
+      <ul>
+        <li>Genera números aleatorios y claves.</li>
+        <li>Tiene memoria persistente: puede guardar claves grabadas en el propio TPM, únicas de esa máquina.</li>
+        <li>Permite generar claves de forma segura para usos como el full-disk encryption, y guardarlas en el equipo. Por ejemplo, el TPM puede crear y almacenar las claves de BitLocker.</li>
+        <li>Está protegido con contraseña y diseñado para resistir ataques de fuerza bruta o de diccionario contra la información que guarda.</li>
+      </ul>
+      <p>La forma de recordarlo: <strong class="highlight">el TPM da funciones criptográficas a un solo dispositivo</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: el TPM también se usa en el arranque seguro (secure boot): guarda las claves con las que se verifica que al encender el equipo solo se cargue software de confianza. Además, está construido para resistir la manipulación física (tamper-resistant).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Hardware Security Module (HSM)</h2>
+      <p>En un data center hacen falta funciones criptográficas para cientos o miles de dispositivos. Para esa escala se usa un Hardware Security Module (HSM). Por ejemplo, si hay mil servidores web, el HSM es el lugar seguro donde se guardan todas sus claves de cifrado.</p>
+      <ul>
+        <li><strong>Alta disponibilidad:</strong> en entornos grandes, los HSM suelen estar en cluster y tener redundancia (fuentes de alimentación, conectividad de red), para que siempre estén accesibles.</li>
+        <li><strong>Velocidad:</strong> a esa escala conviene hacer la criptografía en hardware. Muchos HSM tienen placas o hardware adicional diseñado para operaciones criptográficas muy rápidas, como los aceleradores criptográficos (cryptographic accelerators), útiles cuando hay que cifrar y descifrar en tiempo real.</li>
+        <li><strong>Almacenamiento seguro:</strong> están diseñados para guardar claves de forma segura. Así, todas las claves sensibles quedan centralizadas en el HSM y protegidas contra el acceso no autorizado.</li>
+      </ul>
+      <p>Si el TPM es para un equipo, <strong class="highlight">el HSM es para toda la infraestructura</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: un HSM puede ser un dispositivo físico o un servicio en la nube, y además de guardar claves puede cifrar, descifrar, generar claves y hacer digital signatures dentro de un hardware resistente a la manipulación.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Key management system</h2>
+
+      <h3 id="seccion-4-1">4.1. Qué resuelve</h3>
+      <p>Una organización termina con claves de todo tipo: las de los servidores web, las del full-disk encryption de cada equipo, los certificados de cada usuario. Hace falta una forma de administrarlas todas, y eso es un key management system: <strong class="highlight">una consola central para gestionar todas las claves durante todo su ciclo de vida</strong>.</p>
+      <ul>
+        <li>Puede estar en equipos propios (on-premises) o ser un servicio en la nube accesible desde cualquier lugar.</li>
+        <li>Mantiene las claves separadas de los datos que protegen.</li>
+        <li>Administra claves muy distintas: SSL/TLS para un servidor web, SSH para el acceso remoto a una consola, claves de servicios de directorio o de full-disk encryption.</li>
+        <li>Asocia cada clave con usuarios específicos.</li>
+        <li>Permite configurar la rotación automática de claves (key rotation), para ir reemplazándolas con el tiempo.</li>
+        <li>Registra y reporta todas las claves y cómo se usan (logging y reporting).</li>
+      </ul>
+
+      <h3 id="seccion-4-2">4.2. Qué muestra la consola</h3>
+      <p>El panel de un key management system da un resumen de las claves en uso. Por ejemplo, para techcorp.local podría mostrar:</p>
+      <ul>
+        <li>qué certificate authorities se usaron y cuándo vencen los certificados;</li>
+        <li>las claves SSL/TLS creadas y a qué servidor web está asociada cada una;</li>
+        <li>las claves SSH, con su nombre, su fingerprint y dónde se usan;</li>
+        <li>reportes de qué claves están activas e inactivas y con qué frecuencia se usan.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Secure enclave</h2>
+
+      <h3 id="seccion-5-1">5.1. El problema: datos en todas partes</h3>
+      <p>Cuando todos los datos estaban en un mainframe central, protegerlos era relativamente fácil: alcanzaba con impedir el acceso a ese único lugar. Hoy los datos están repartidos en la notebook, el celular, la computadora de casa y muchos otros lugares. Además, cada vez que se encuentra una forma segura de guardarlos, los atacantes buscan cómo llegar a ellos, y los datos cambian todo el tiempo, así que hay que protegerlos y, a la vez, poder modificarlos en cualquier momento.</p>
+
+      <h3 id="seccion-5-2">5.2. Qué es y qué hace</h3>
+      <p>Un secure enclave es un procesador de seguridad integrado en los dispositivos: probablemente lo tengas en el celular, y quizás en la notebook o la computadora de escritorio. <strong class="highlight">No es el procesador principal</strong>: es un procesador separado, dedicado exclusivamente a la privacidad de los datos. Cada fabricante le da un nombre distinto, pero genéricamente se lo llama secure enclave. Es lo que permite mantener los datos privados aunque el dispositivo caiga en manos de otra persona.</p>
+      <ul>
+        <li>Tiene su propia boot ROM.</li>
+        <li>Gestiona y monitorea los procesos del sistema, sobre todo durante el arranque.</li>
+        <li>Tiene un generador de números verdaderamente aleatorios (true random number generator).</li>
+        <li>Cifra en tiempo real todos los datos que entran y salen de la memoria.</li>
+        <li>Trae claves criptográficas integradas que no se pueden cambiar, que sirven como raíz de toda la criptografía del sistema.</li>
+        <li>Hace cifrado AES en el hardware del dispositivo.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: como está aislado a nivel de hardware, lo que se guarda en el secure enclave (por ejemplo, claves o datos biométricos como huellas o rasgos faciales) queda protegido aunque el sistema operativo o las aplicaciones estén comprometidos. El acceso está muy limitado, incluso para el propio sistema operativo.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Cómo distinguir las cuatro herramientas</h2>
+      <table class="matrix-table">
+        <caption>Alcance y función de cada herramienta</caption>
+        <thead>
+          <tr>
+            <th scope="col">Herramienta</th>
+            <th scope="col">Alcance</th>
+            <th scope="col">Qué hace</th>
+            <th scope="col">Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">TPM</th>
+            <td data-label="Alcance">Un dispositivo</td>
+            <td data-label="Qué hace">Chip en la motherboard que genera y guarda claves del equipo</td>
+            <td data-label="Ejemplo">Clave del full-disk encryption de una notebook</td>
+          </tr>
+          <tr>
+            <th scope="row">HSM</th>
+            <td data-label="Alcance">Toda la infraestructura</td>
+            <td data-label="Qué hace">Hardware dedicado, redundante y rápido que guarda claves y hace criptografía a gran escala</td>
+            <td data-label="Ejemplo">Claves de mil servidores web</td>
+          </tr>
+          <tr>
+            <th scope="row">Key management system</th>
+            <td data-label="Alcance">Toda la organización</td>
+            <td data-label="Qué hace">Administra el ciclo de vida de las claves desde una consola central</td>
+            <td data-label="Ejemplo">Rotar automáticamente las claves SSH y ver qué certificados vencen</td>
+          </tr>
+          <tr>
+            <th scope="row">Secure enclave</th>
+            <td data-label="Alcance">Un dispositivo</td>
+            <td data-label="Qué hace">Procesador de seguridad separado que protege la privacidad de los datos</td>
+            <td data-label="Ejemplo">Proteger los datos de un celular perdido</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>El TPM y el secure enclave están dentro del dispositivo, pero no son lo mismo: el TPM es un chip estandarizado de la motherboard que genera y guarda las claves del equipo, mientras que el secure enclave es un procesador de seguridad que cada fabricante integra a su manera, aislado del procesador principal y del sistema operativo, que protege datos sensibles como claves o biometría. Por su parte, el HSM guarda y opera las claves, y el key management system las administra.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Una notebook de Sistemas necesita generar y guardar de forma segura la clave de su full-disk encryption, sin depender de otro equipo. ¿Qué herramienta usa?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El TPM de la motherboard, que genera y guarda claves únicas de ese equipo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un data center tiene mil servidores web y necesita un lugar centralizado, redundante y seguro para todas sus claves. ¿Qué conviene usar?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un HSM, normalmente en cluster y con redundancia de alimentación y de red.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué un HSM puede hacer criptografía más rápido que un servidor común?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque hace las operaciones en hardware dedicado, como placas o aceleradores criptográficos diseñados para cifrar y descifrar muy rápido.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El equipo de seguridad quiere ver en un solo lugar qué certificados están por vencer, qué claves SSH existen y cuáles están inactivas. ¿Qué herramienta necesita?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un key management system, que administra todas las claves desde una consola central y genera reportes de uso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una política exige cambiar las claves periódicamente sin intervención manual. ¿Qué función del key management system lo resuelve?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>La rotación automática de claves (key rotation).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado pierde su celular corporativo y los datos siguen protegidos aunque alguien lo encuentre. ¿Qué componente del teléfono lo hace posible?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El secure enclave: un procesador de seguridad separado del principal, dedicado a la privacidad de los datos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿El secure enclave es el procesador principal del dispositivo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. Es un procesador aparte, con su propia boot ROM, dedicado exclusivamente a la seguridad y la privacidad de los datos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué característica del secure enclave sirve como raíz de toda la criptografía del sistema?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Las claves criptográficas integradas, que no se pueden cambiar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál de estas herramientas apunta a un dispositivo individual y cuál a toda la infraestructura: TPM o HSM?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El TPM, a un dispositivo individual; el HSM, a toda la infraestructura.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>TPM</li>
+      <li>HSM</li>
+      <li>Cryptographic accelerator</li>
+      <li>Key management system</li>
+      <li>Key rotation</li>
+      <li>Secure enclave</li>
+      <li>Secure boot</li>
+      <li>True random number generator</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.13-sp-key-exchange.html">← 01.13 - Key exchange</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
