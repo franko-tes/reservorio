@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Key exchange</title>
+<meta name="description" content="Key exchange: cómo dos partes consiguen la misma clave simétrica sin exponerla. Intercambio out-of-band e in-band, session keys cifradas con la clave pública del servidor y key exchange algorithms.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Key exchange">
+<meta property="og:description" content="Intercambio out-of-band e in-band, session keys y key exchange algorithms: cómo dos partes consiguen la misma clave simétrica.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Key exchange",
+  "description": "Key exchange: cómo dos partes consiguen la misma clave simétrica sin exponerla. Intercambio out-of-band e in-band, session keys cifradas con la clave pública del servidor y key exchange algorithms.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 13
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Key exchange</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. El problema: compartir la clave</a></li>
+          <li><a href="#seccion-2">2. Out-of-band key exchange</a></li>
+          <li><a href="#seccion-3">3. In-band key exchange</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Enviar una session key cifrada</a></li>
+              <li><a href="#seccion-3-2">3.2. Generar la misma clave en los dos extremos</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Comparación de los métodos</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. El problema: compartir la clave</h2>
+      <p>El objetivo 1.4 pide <em>explicar la importancia de usar soluciones criptográficas apropiadas</em> («Explain the importance of using appropriate cryptographic solutions»). Esta página cubre key exchange.</p>
+      <p>El cifrado simétrico es rápido, pero los dos extremos necesitan la misma clave, y esa clave solo la tienen que conocer quien cifra y quien descifra (ver 01.11). Eso plantea un problema logístico, sobre todo cuando hay que cifrar muchos datos por Internet: ¿cómo se comparte esa clave entre dos personas sin mandarla por un medio inseguro como Internet?</p>
+      <p>Key exchange es el proceso que resuelve eso: <strong class="highlight">que las dos partes terminen con la misma clave simétrica sin exponerla</strong>. Hay dos caminos: fuera de la red (out-of-band) o a través de ella (in-band).</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Out-of-band key exchange</h2>
+      <p>Out-of-band significa que la clave no viaja por la red: se usa otro medio para llevarla de un lugar al otro. Es la imagen del mensajero con la valija esposada que cruza el país en tren y se la entrega a otra persona; al final, los dos lados tienen la misma clave. También se puede hacer con un courier, por teléfono o en persona.</p>
+      <p>El problema es el tiempo: <strong class="highlight">en Internet no se puede esperar a que llegue un mensajero</strong>. Hay que cifrar una comunicación al instante, por ejemplo en el navegador.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. In-band key exchange</h2>
+      <p>In-band significa que algo viaja por la red. Para que eso no exponga la clave, se usan otros mecanismos criptográficos, y todo ocurre rápido. Hay dos formas.</p>
+
+      <h3 id="seccion-3-1">3.1. Enviar una session key cifrada</h3>
+      <p>La primera forma es usar cifrado asimétrico para cifrar una clave simétrica y enviarla al otro extremo, que la descifra. Se usa sobre todo con session keys: claves simétricas que se usan solo durante una sesión.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 240" role="img" aria-labelledby="sesion-titulo sesion-desc">
+          <title id="sesion-titulo">Envío de una session key cifrada</title>
+          <desc id="sesion-desc">Diagrama de secuencia entre Cliente y Servidor. El cliente genera una session key y la cifra con la clave pública del servidor. Envía la session key cifrada al servidor. El servidor la descifra con su clave privada. Desde ahí, los dos usan la misma session key.</desc>
+          <text class="diagram__actor" x="48" y="20" text-anchor="middle">Cliente</text>
+          <text class="diagram__actor" x="224" y="20" text-anchor="middle">Servidor</text>
+          <line class="diagram__lifeline" x1="48" y1="32" x2="48" y2="232"/>
+          <line class="diagram__lifeline" x1="224" y1="32" x2="224" y2="232"/>
+          <text class="diagram__label" x="56" y="56">genera session</text>
+          <text class="diagram__label" x="56" y="76">key y la cifra</text>
+          <text class="diagram__label" x="56" y="96">con la pública</text>
+          <text class="diagram__label" x="56" y="116">del servidor</text>
+          <text class="diagram__label" x="136" y="140" text-anchor="middle">key cifrada</text>
+          <line class="diagram__msg" x1="48" y1="152" x2="222" y2="152"/>
+          <path class="diagram__head" d="M214 146 L222 152 L214 158"/>
+          <text class="diagram__label" x="216" y="188" text-anchor="end">descifra con</text>
+          <text class="diagram__label" x="216" y="208" text-anchor="end">su privada</text>
+        </svg>
+        <figcaption>Solo el servidor, con su clave privada, puede obtener la session key.</figcaption>
+      </figure>
+      <ul>
+        <li>El cliente genera una clave simétrica aleatoria para la sesión y la cifra con la clave pública del servidor.</li>
+        <li>El cliente envía esa clave cifrada al servidor.</li>
+        <li>El servidor la descifra con su clave privada. Desde ahí, los dos usan la misma session key para cifrar los datos con cifrado simétrico.</li>
+      </ul>
+      <p>Las session keys son efímeras (ephemeral): se usan, se descartan y, para la próxima sesión, se repite el proceso con una clave nueva. Así, el cifrado asimétrico protege la clave y el simétrico protege los datos.</p>
+      <aside class="callout">
+        <p>Relevante: a esta combinación de cifrado asimétrico y simétrico se la suele llamar sistema híbrido (hybrid cryptosystem). Como cada sesión usa una clave nueva, si una session key queda comprometida, el daño se limita a esa sesión.</p>
+      </aside>
+
+      <h3 id="seccion-3-2">3.2. Generar la misma clave en los dos extremos</h3>
+      <p>La segunda forma es todavía mejor: usar criptografía de clave pública para que <strong class="highlight">los dos extremos calculen la misma clave simétrica sin que esa clave viaje nunca por la red</strong>. Bruno y Ana tienen cada uno su clave privada, que solo conoce su dueño, y su clave pública, que conoce cualquiera:</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 212" role="img" aria-labelledby="kea-titulo kea-desc">
+          <title id="kea-titulo">Key exchange algorithm</title>
+          <desc id="kea-desc">Dos columnas. En la de Bruno: la privada de Bruno más la pública de Ana dan una clave simétrica. En la de Ana: la privada de Ana más la pública de Bruno dan la misma clave simétrica. Abajo: iguales, sin viajar por la red.</desc>
+          <text class="diagram__actor" x="68" y="16" text-anchor="middle">Bruno</text>
+          <text class="diagram__actor" x="204" y="16" text-anchor="middle">Ana</text>
+          <rect class="diagram__box diagram__box--off" x="4" y="24" width="128" height="88" rx="6"/>
+          <text class="diagram__boxlabel" x="68" y="48" text-anchor="middle">Privada Bruno</text>
+          <text class="diagram__boxlabel" x="68" y="72" text-anchor="middle">+</text>
+          <text class="diagram__boxlabel" x="68" y="96" text-anchor="middle">Pública Ana</text>
+          <rect class="diagram__box diagram__box--off" x="140" y="24" width="128" height="88" rx="6"/>
+          <text class="diagram__boxlabel" x="204" y="48" text-anchor="middle">Privada Ana</text>
+          <text class="diagram__boxlabel" x="204" y="72" text-anchor="middle">+</text>
+          <text class="diagram__boxlabel" x="204" y="96" text-anchor="middle">Pública Bruno</text>
+          <line class="diagram__msg" x1="68" y1="112" x2="68" y2="138"/>
+          <path class="diagram__head" d="M62 131 L68 138 L74 131"/>
+          <line class="diagram__msg" x1="204" y1="112" x2="204" y2="138"/>
+          <path class="diagram__head" d="M198 131 L204 138 L210 131"/>
+          <rect class="diagram__box" x="4" y="140" width="128" height="40" rx="6"/>
+          <text class="diagram__boxlabel" x="68" y="165" text-anchor="middle">Clave simétrica</text>
+          <rect class="diagram__box" x="140" y="140" width="128" height="40" rx="6"/>
+          <text class="diagram__boxlabel" x="204" y="165" text-anchor="middle">Clave simétrica</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="204" text-anchor="middle">Iguales, sin viajar por la red</text>
+        </svg>
+        <figcaption>Cada uno combina su clave privada con la pública del otro, y los dos llegan al mismo resultado.</figcaption>
+      </figure>
+      <ul>
+        <li>Bruno combina su clave privada con la clave pública de Ana, que tiene a su alcance porque es pública.</li>
+        <li>Ana combina su clave privada con la clave pública de Bruno.</li>
+        <li>Por cómo está diseñado el algoritmo, los dos obtienen la misma clave simétrica, aunque sus claves privadas sean distintas.</li>
+      </ul>
+      <p>Estos son los key exchange algorithms. No cifran ni hacen hashing de nada: construyen la misma clave simétrica en los dos extremos. Por eso la afirmación <span class="error-mark">«un key exchange algorithm cifra los datos de la conversación»</span> es falsa: solo consigue la clave que después se usa para cifrarlos.</p>
+      <aside class="callout">
+        <p>Relevante: el key exchange algorithm más conocido es Diffie-Hellman. Una forma de imaginarlo es con mezclas de pintura: hay un color público que todos conocen y cada uno tiene un color secreto. Cada uno publica la mezcla del color público con el suyo (esa mezcla hace de clave pública), y después le agrega su color secreto a la mezcla del otro. Como el orden de la mezcla no importa, los dos llegan al mismo color final sin haber mostrado nunca su color secreto.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Comparación de los métodos</h2>
+      <table class="matrix-table">
+        <caption>Las tres formas de compartir una clave simétrica</caption>
+        <thead>
+          <tr>
+            <th scope="col">Método</th>
+            <th scope="col">¿La clave viaja por la red?</th>
+            <th scope="col">Cuándo se usa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Out-of-band</th>
+            <td data-label="¿La clave viaja por la red?">No: viaja por otro medio (en persona, courier, teléfono)</td>
+            <td data-label="Cuándo se usa">Cuando hay tiempo; no sirve para cifrar al instante por Internet</td>
+          </tr>
+          <tr>
+            <th scope="row">In-band: session key cifrada</th>
+            <td data-label="¿La clave viaja por la red?">Sí, pero cifrada con la clave pública del receptor</td>
+            <td data-label="Cuándo se usa">Claves temporales para cada sesión</td>
+          </tr>
+          <tr>
+            <th scope="row">In-band: key exchange algorithm</th>
+            <td data-label="¿La clave viaja por la red?">No: cada extremo la calcula por su cuenta</td>
+            <td data-label="Cuándo se usa">Cuando se quiere que la clave simétrica nunca viaje</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué problema resuelve el key exchange?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Cómo hacer que dos partes tengan la misma clave simétrica sin enviarla expuesta por un medio inseguro como Internet.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Dos administradores se juntan en persona para pasarse la clave que van a usar en un enlace cifrado. ¿Qué tipo de key exchange es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Out-of-band: la clave no viaja por la red.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué el intercambio out-of-band no sirve para una conexión cifrada desde el navegador?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque la comunicación se tiene que cifrar al instante, y no se puede esperar a que la clave llegue por otro medio.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un cliente genera una clave simétrica aleatoria y la envía al servidor. ¿Con qué clave la cifra y con cuál la descifra el servidor?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El cliente la cifra con la clave pública del servidor, y el servidor la descifra con su clave privada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué pasa con una session key cuando termina la sesión, y qué ventaja tiene eso?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Se descarta, y la próxima sesión usa una nueva. Si una session key queda comprometida, solo afecta a esa sesión.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Si el cifrado asimétrico puede proteger la clave, ¿por qué no se usa también para cifrar todos los datos de la sesión?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque es más lento y tiene más overhead. El asimétrico protege la clave y el simétrico, más rápido, cifra los datos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Bruno y Ana obtienen la misma clave simétrica sin enviarla nunca por la red. ¿Qué combina cada uno?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Cada uno combina su propia clave privada con la clave pública del otro. Es un key exchange algorithm.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Un key exchange algorithm cifra los datos de la conversación?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. No cifra ni hace hashing: solo construye la clave simétrica compartida que después se usa para cifrar los datos.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Key exchange</li>
+      <li>Out-of-band</li>
+      <li>In-band</li>
+      <li>Session key</li>
+      <li>Ephemeral</li>
+      <li>Hybrid cryptosystem</li>
+      <li>Key exchange algorithm</li>
+      <li>Diffie-Hellman</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.12-sp-cifrado-datos.html">← 01.12 - Cifrado de datos: niveles, transporte, algoritmos y claves</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
