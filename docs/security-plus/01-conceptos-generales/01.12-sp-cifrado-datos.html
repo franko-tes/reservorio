@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Cifrado de datos: niveles, transporte, algoritmos y claves</title>
+<meta name="description" content="Cifrado de datos at rest por nivel (full-disk, partition, volume, file, database y record), cifrado de transporte, algoritmos, key length y key stretching.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Cifrado de datos: niveles, transporte, algoritmos y claves">
+<meta property="og:description" content="Niveles de cifrado, cifrado de transporte, algoritmos, key length y key stretching.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Cifrado de datos: niveles, transporte, algoritmos y claves",
+  "description": "Cifrado de datos at rest por nivel (full-disk, partition, volume, file, database y record), cifrado de transporte, algoritmos, key length y key stretching.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 12
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Cifrado de datos: niveles, transporte, algoritmos y claves</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Datos guardados y datos en viaje</a></li>
+          <li><a href="#seccion-2">2. Niveles de cifrado</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Full-disk y volume</a></li>
+              <li><a href="#seccion-2-2">2.2. Partition</a></li>
+              <li><a href="#seccion-2-3">2.3. File</a></li>
+              <li><a href="#seccion-2-4">2.4. Database</a></li>
+              <li><a href="#seccion-2-5">2.5. Columnas y registros (record)</a></li>
+              <li><a href="#seccion-2-6">2.6. Resumen de los niveles</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Transport/communication</a></li>
+          <li><a href="#seccion-4">4. Algorithms</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Los dos extremos usan el mismo algoritmo</a></li>
+              <li><a href="#seccion-4-2">4.2. DES y AES</a></li>
+              <li><a href="#seccion-4-3">4.3. El algoritmo es público; la clave, no</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Key length</a></li>
+          <li><a href="#seccion-6">6. Key stretching</a></li>
+          <li><a href="#seccion-7">7. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Datos guardados y datos en viaje</h2>
+      <p>El objetivo 1.4 pide <em>explicar la importancia de usar soluciones criptográficas apropiadas</em> («Explain the importance of using appropriate cryptographic solutions»). Esta página cubre los niveles de cifrado (level), el cifrado de transporte (transport/communication), los algoritmos (algorithms), el tamaño de la clave (key length) y key stretching.</p>
+      <p>Los datos se cifran en dos situaciones distintas:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Data at rest</dt>
+          <dd>Datos guardados en un SSD, un disco rígido u otro medio de almacenamiento: archivos, volúmenes, bases de datos.</dd>
+        </div>
+        <div>
+          <dt>Data in transit</dt>
+          <dd>Datos que viajan por la red entre dos dispositivos.</dd>
+        </div>
+      </dl>
+      <p>En los dos casos la idea es la misma: <strong class="highlight">si alguien accede a los datos sin la clave, no puede entender nada</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Niveles de cifrado</h2>
+      <p>Para los datos at rest, el cifrado se puede aplicar a todo el medio de almacenamiento o a partes cada vez más chicas: un archivo, una base de datos, una columna o un registro.</p>
+
+      <h3 id="seccion-2-1">2.1. Full-disk y volume</h3>
+      <p>Cifra todo lo que hay en el disco o en el volumen, no solo algunos archivos. Cada sistema operativo tiene su herramienta: en Windows se puede usar BitLocker y en macOS, FileVault; otros sistemas operativos tienen sus propias formas de cifrar todo un volumen.</p>
+
+      <h3 id="seccion-2-2">2.2. Partition</h3>
+      <p>Cifra una partición puntual del disco, en lugar del disco completo. Sirve cuando solo una parte del almacenamiento tiene información que hay que proteger.</p>
+
+      <h3 id="seccion-2-3">2.3. File</h3>
+      <p>Cifra un archivo individual, sin cifrar el volumen entero. En Windows se puede usar EFS (Encrypting File System), el cifrado a nivel archivo integrado en el sistema de archivos NTFS: en las propiedades del archivo o la carpeta, dentro de los atributos avanzados, se marca la opción de cifrar el contenido. En macOS, Linux o el propio Windows también hay utilidades de terceros que hacen algo similar.</p>
+
+      <h3 id="seccion-2-4">2.4. Database</h3>
+      <p>Muchos de los datos que se usan en línea están en bases de datos. Una forma de protegerlos es el transparent encryption: una clave simétrica cifra todo el contenido de la base, y los datos se cifran o descifran cada vez que se leen o se escriben.</p>
+      <p>El costo es el overhead: los datos se cifran y descifran cada vez que se consultan o se escriben. Y no siempre hace falta, porque <strong class="highlight">no todo lo que hay en una base es privado o sensible</strong>.</p>
+
+      <h3 id="seccion-2-5">2.5. Columnas y registros (record)</h3>
+      <p>Para reducir ese overhead se puede cifrar solo cierto tipo de datos. En una tabla de empleados de techcorp.local, el ID, el nombre y el apellido pueden quedar en plaintext, y solo el número de documento, cifrado (column-level encryption):</p>
+      <table class="matrix-table">
+        <caption>Tabla Empleados con la columna Documento cifrada (datos ficticios)</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Apellido</th>
+            <th scope="col">Documento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1001</th>
+            <td data-label="Nombre">Ana</td>
+            <td data-label="Apellido">Pérez</td>
+            <td data-label="Documento">[cifrado]</td>
+          </tr>
+          <tr>
+            <th scope="row">1002</th>
+            <td data-label="Nombre">Bruno</td>
+            <td data-label="Apellido">Gómez</td>
+            <td data-label="Documento">[cifrado]</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Así se puede buscar por nombre o por ID muy rápido, sin descifrar nada. Para ver un número de documento hay que descifrar la columna entera o solo ese registro (record).</p>
+
+      <h3 id="seccion-2-6">2.6. Resumen de los niveles</h3>
+      <table class="matrix-table">
+        <caption>Qué protege cada nivel de cifrado</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nivel</th>
+            <th scope="col">Qué protege</th>
+            <th scope="col">Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Full-disk</th>
+            <td data-label="Qué protege">Todo el contenido del disco</td>
+            <td data-label="Ejemplo">BitLocker, FileVault</td>
+          </tr>
+          <tr>
+            <th scope="row">Partition</th>
+            <td data-label="Qué protege">Una partición del disco</td>
+            <td data-label="Ejemplo">Solo la partición con datos sensibles</td>
+          </tr>
+          <tr>
+            <th scope="row">Volume</th>
+            <td data-label="Qué protege">Todo un volumen</td>
+            <td data-label="Ejemplo">BitLocker, FileVault</td>
+          </tr>
+          <tr>
+            <th scope="row">File</th>
+            <td data-label="Qué protege">Archivos o carpetas puntuales</td>
+            <td data-label="Ejemplo">EFS en NTFS</td>
+          </tr>
+          <tr>
+            <th scope="row">Database</th>
+            <td data-label="Qué protege">Toda la base de datos</td>
+            <td data-label="Ejemplo">Transparent encryption con clave simétrica</td>
+          </tr>
+          <tr>
+            <th scope="row">Record</th>
+            <td data-label="Qué protege">Columnas o registros específicos</td>
+            <td data-label="Ejemplo">Solo la columna Documento</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: cuanto más amplio el nivel, más se protege de una vez; cuanto más granular, menos overhead y más precisión sobre qué queda cifrado.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Transport/<wbr>communication</h2>
+      <p>El otro lugar donde se cifra es en la red. Todo lo que se envía entre dos dispositivos tiene que estar protegido, para que si alguien intercepta la conexión no pueda entender nada.</p>
+      <table class="matrix-table">
+        <caption>Formas comunes de cifrar la comunicación</caption>
+        <thead>
+          <tr>
+            <th scope="col">Uso</th>
+            <th scope="col">Cómo se cifra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Navegación web</th>
+            <td data-label="Cómo se cifra">HTTPS: todo lo que viaja entre el navegador y el sitio va cifrado</td>
+          </tr>
+          <tr>
+            <th scope="row">Acceso remoto de usuarios</th>
+            <td data-label="Cómo se cifra">VPN de cliente con SSL/TLS</td>
+          </tr>
+          <tr>
+            <th scope="row">Conexión entre sedes</th>
+            <td data-label="Cómo se cifra">VPN entre sitios con IPsec</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Una VPN (Virtual Private Network) crea <strong class="highlight">un túnel cifrado</strong>: todo lo que entra por un extremo viaja cifrado hasta el otro.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Algorithms</h2>
+
+      <h3 id="seccion-4-1">4.1. Los dos extremos usan el mismo algoritmo</h3>
+      <p>El algoritmo es la fórmula que define cómo se cifran los datos y, también, cómo se descifran del otro lado. Para que funcione, los dos extremos tienen que usar el mismo algoritmo, y por eso lo acuerdan desde el principio: así cada uno sabe qué esperar.</p>
+      <p>El usuario normalmente no ve esos detalles: sabe qué aplicación usa y necesita que el otro use una compatible. Una vez que ambos coinciden, el resto suele resolverse solo. El administrador de seguridad es quien conoce los requisitos y se asegura de que se usen los algoritmos adecuados.</p>
+      <p>Cada algoritmo tiene ventajas y desventajas: algunos dan más seguridad, otros son más rápidos y otros son más complejos de implementar.</p>
+      <aside class="callout">
+        <p>Relevante: en protocolos como TLS, ese acuerdo es una negociación automática. El cliente ofrece las opciones de cifrado que soporta y el servidor elige una; si no hay ninguna en común, la conexión no se establece.</p>
+      </aside>
+
+      <h3 id="seccion-4-2">4.2. DES y AES</h3>
+      <p>DES (Data Encryption Standard) y AES (Advanced Encryption Standard) son dos algoritmos simétricos que funcionan de forma muy distinta. Para el examen no hace falta conocer su funcionamiento interno; sí hay que saber que <strong class="highlight">no se puede cifrar con uno y descifrar con el otro</strong>.</p>
+      <dl class="term-list">
+        <div>
+          <dt>DES</dt>
+          <dd>Algoritmo viejo que cifra en bloques de 64 bits. Su clave efectiva es de 56 bits. Hoy se lo considera obsoleto e inseguro.</dd>
+        </div>
+        <div>
+          <dt>AES</dt>
+          <dd>El estándar simétrico moderno. Tiene distintas versiones, con claves de 128, 192 o 256 bits.</dd>
+        </div>
+      </dl>
+
+      <h3 id="seccion-4-3">4.3. El algoritmo es público; la clave, no</h3>
+      <p>Los algoritmos de cifrado suelen ser públicos: cualquiera puede leer su código o su matemática y ver exactamente cómo funcionan. Eso los hace más confiables, porque se puede verificar el proceso. Por eso la idea de que <span class="error-mark">«un algoritmo es más seguro si se mantiene en secreto»</span> es falsa.</p>
+      <p>Lo único que no se conoce es la clave. Pasa lo mismo con una cerradura: se sabe cómo funciona por dentro y cómo se fabrica, pero eso no permite abrir la puerta sin la llave. Cifrar o crear una digital signature depende de la clave, y aunque se conozca toda la matemática, sin ella no se accede a los datos. Por eso las claves privadas tienen que seguir siendo privadas.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Key length</h2>
+      <p>Las claves pueden sufrir ataques de fuerza bruta (brute force): el atacante prueba todas las combinaciones posibles hasta dar con la clave. La defensa es usar <strong class="highlight">claves muy largas</strong>, que vuelven esa búsqueda impracticable.</p>
+      <ul>
+        <li>En cifrado simétrico, una clave de 128 bits o más es muy común y hoy se considera muy segura.</li>
+        <li>El cifrado asimétrico también se puede atacar por fuerza bruta, aunque use números muy grandes (en RSA, números primos). Es común ver claves asimétricas de 3072 bits o más.</li>
+        <li>A medida que los procesadores se vuelven más potentes y se pueden combinar muchos, el tamaño de las claves tiene que crecer para mantener el mismo nivel de protección.</li>
+      </ul>
+      <p>Los tamaños de clave simétrica y asimétrica no se comparan directamente: una clave simétrica de 128 bits y una asimétrica de 3072 bits pueden considerarse seguras al mismo tiempo, porque los algoritmos funcionan de forma distinta. Tampoco alcanza con la longitud: importan el algoritmo y cómo se lo usa.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Key stretching</h2>
+      <p>Además de agrandar las claves, se puede reforzar una clave existente aplicándole el proceso muchas veces. Por ejemplo, se calcula el hash de una contraseña, después el hash de ese hash, después el hash de ese resultado, y así sucesivamente. Esto se llama key stretching o key strengthening.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 232" role="img" aria-labelledby="ks-titulo ks-desc">
+          <title id="ks-titulo">Key stretching</title>
+          <desc id="ks-desc">Cinco recuadros en columna unidos por flechas: contraseña, hash 1, hash 2, puntos suspensivos y hash N, que es la clave final. Cada paso aplica el hash al resultado anterior.</desc>
+          <rect class="diagram__box" x="56" y="4" width="160" height="32" rx="6"/>
+          <text class="diagram__boxlabel" x="136" y="25" text-anchor="middle">Contraseña</text>
+          <rect class="diagram__box" x="56" y="52" width="160" height="32" rx="6"/>
+          <text class="diagram__boxlabel" x="136" y="73" text-anchor="middle">hash 1</text>
+          <rect class="diagram__box" x="56" y="100" width="160" height="32" rx="6"/>
+          <text class="diagram__boxlabel" x="136" y="121" text-anchor="middle">hash 2</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="164" text-anchor="middle">…</text>
+          <rect class="diagram__box" x="56" y="196" width="160" height="32" rx="6"/>
+          <text class="diagram__boxlabel" x="136" y="217" text-anchor="middle">hash N (clave final)</text>
+          <line class="diagram__msg" x1="136" y1="36" x2="136" y2="50"/>
+          <path class="diagram__head" d="M131 44 L136 50 L141 44"/>
+          <line class="diagram__msg" x1="136" y1="84" x2="136" y2="98"/>
+          <path class="diagram__head" d="M131 92 L136 98 L141 92"/>
+          <line class="diagram__msg" x1="136" y1="132" x2="136" y2="146"/>
+          <line class="diagram__msg" x1="136" y1="176" x2="136" y2="194"/>
+          <path class="diagram__head" d="M131 188 L136 194 L141 188"/>
+        </svg>
+        <figcaption>Cada paso aplica el hash al resultado del paso anterior.</figcaption>
+      </figure>
+      <p>Si un atacante quiere probar contraseñas por fuerza bruta, tiene que repetir todas esas iteraciones en cada intento para ver si acertó. Ese overhead extra <strong class="highlight">multiplica el tiempo que lleva el ataque</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: key stretching sirve sobre todo para reforzar claves débiles, como las contraseñas que eligen las personas, que suelen ser predecibles. Además de repetir el hash muchas veces, suele combinarse con datos adicionales (un salt). No tiene nada que ver con cifrar el canal de comunicación.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Le roban la notebook a un empleado de Sistemas. ¿Qué nivel de cifrado garantiza que no se pueda leer nada de lo que había en el disco?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Full-disk encryption (o de volumen): cifra todo el contenido del disco, no solo algunos archivos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un usuario necesita proteger solo una carpeta con planillas de Finanzas en un equipo con NTFS. ¿Qué nivel de cifrado y qué herramienta corresponden?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Cifrado a nivel archivo (file), por ejemplo con EFS, que está integrado en NTFS.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una base de datos cifrada por completo responde muy lento a las búsquedas. ¿Qué alternativa reduce el overhead?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Cifrar solo los datos sensibles, por columna o por registro (record), y dejar en plaintext los campos que se usan para buscar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Con la columna Documento cifrada, ¿qué hay que hacer para ver el documento de un solo empleado?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Descifrar ese registro (o la columna entera). El resto de los campos se consulta sin descifrar nada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Hay que conectar la sede central con una sucursal de forma cifrada. ¿Qué se usa normalmente?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una VPN entre sitios con IPsec, que crea un túnel cifrado entre las dos redes.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un sistema cifra con DES y el otro intenta descifrar con AES. ¿Qué pasa?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No funciona: los dos extremos tienen que usar el mismo algoritmo para cifrar y descifrar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Si los algoritmos de cifrado son públicos, ¿qué impide que un atacante descifre los datos?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No tener la clave. Conocer el algoritmo es como saber cómo funciona una cerradura: sin la llave no se abre.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué se hace con el tamaño de las claves a medida que los procesadores se vuelven más potentes, y por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Se lo aumenta, para que un ataque de fuerza bruta siga siendo impracticable aunque se pueda probar combinaciones más rápido.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una clave simétrica de 128 bits y una asimétrica de 3072 bits, ¿se pueden comparar directamente por su tamaño?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. Los algoritmos funcionan de forma distinta, y las dos pueden considerarse seguras al mismo tiempo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un sistema guarda las contraseñas aplicándoles el hash miles de veces seguidas. ¿Cómo se llama la técnica y qué consigue?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Key stretching. Obliga al atacante a repetir todas las iteraciones en cada intento, lo que vuelve mucho más lento un ataque de fuerza bruta.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Data at rest</li>
+      <li>Data in transit</li>
+      <li>Full-disk encryption</li>
+      <li>Partition</li>
+      <li>Volume</li>
+      <li>File</li>
+      <li>EFS</li>
+      <li>Database</li>
+      <li>Record</li>
+      <li>Transport encryption</li>
+      <li>VPN</li>
+      <li>Algorithms</li>
+      <li>DES</li>
+      <li>AES</li>
+      <li>Key length</li>
+      <li>Brute force</li>
+      <li>Key stretching</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.11-sp-pki.html">← 01.11 - PKI, cifrado simétrico y asimétrico, y key escrow</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
