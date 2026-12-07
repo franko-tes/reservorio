@@ -253,6 +253,12 @@ los HTML siguen el mismo formato.
 - **Contenido a partir de una fuente:** entra solo lo verificado y útil, sin
   profundizar. En cada revisión se informan dos listas con su porqué: lo
   agregado que no estaba en la fuente y lo de la fuente que quedó fuera.
+- **Revisión contra las fuentes:** cada contenido nuevo se contrasta con las
+  fuentes que pasó el autor (para Security+: los objetivos del examen, las
+  Course Notes y sus notas del video). Se informan los errores, los datos
+  imprecisos, las frases ambiguas y lo que quedó afuera, cada uno con su
+  recomendación, y se aclara lo que no se pudo verificar porque solo está en el
+  video.
 - **Sin laboratorio:** no se proponen pruebas de lab. Lo que no se pudo
   verificar con una fuente oficial se señala y queda fuera.
 
