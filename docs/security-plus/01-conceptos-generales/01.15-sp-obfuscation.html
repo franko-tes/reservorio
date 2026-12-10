@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Obfuscation, steganography, tokenization y data masking</title>
+<meta name="description" content="Obfuscation: esconder información en otro medio (steganography), reemplazar un dato sensible por un token (tokenization) y mostrar solo una parte del dato (data masking), y en qué se diferencian del cifrado.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Obfuscation, steganography, tokenization y data masking">
+<meta property="og:description" content="Steganography, tokenization y data masking, y en qué se diferencian del cifrado.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Obfuscation, steganography, tokenization y data masking",
+  "description": "Obfuscation: esconder información en otro medio (steganography), reemplazar un dato sensible por un token (tokenization) y mostrar solo una parte del dato (data masking), y en qué se diferencian del cifrado.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 15
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Obfuscation, steganography, tokenization y data masking</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es obfuscation</a></li>
+          <li><a href="#seccion-2">2. Steganography</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Datos ocultos en una imagen</a></li>
+              <li><a href="#seccion-2-2">2.2. Otros medios</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Tokenization</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Reemplazar el dato por un token</a></li>
+              <li><a href="#seccion-3-2">3.2. Ejemplo: pagar con el celular</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Data masking</a></li>
+          <li><a href="#seccion-5">5. Cómo distinguir las técnicas</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es obfuscation</h2>
+      <p>El objetivo 1.4 pide <em>explicar la importancia de usar soluciones criptográficas apropiadas</em> («Explain the importance of using appropriate cryptographic solutions»). Esta página cubre obfuscation: steganography, tokenization y data masking.</p>
+      <p>Obfuscation es tomar algo que normalmente sería muy fácil de entender y volverlo mucho más difícil de entender. El dato puede quedar escondido, reemplazado o enmascarado, <strong class="highlight">pero no necesariamente cifrado</strong>.</p>
+      <p>En muchos casos, quien conoce el método puede revertirlo y recuperar el dato original. La información está oculta a la vista de todos, y solo quien sabe cómo se escondió reconoce que ahí hay datos.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Steganography</h2>
+
+      <h3 id="seccion-2-1">2.1. Datos ocultos en una imagen</h3>
+      <p>Steganography viene del griego y significa «escritura oculta». Es esconder información dentro de otra cosa; lo más conocido es ocultarla dentro de una imagen. Con una utilidad de terceros se guarda un dato dentro de los datos de la imagen, y mirándola no se ve nada distinto. El archivo que contiene la información oculta se llama covertext.</p>
+      <p>A diferencia del cifrado, no solo protege el dato: <strong class="highlight">esconde que el dato existe</strong>. Pero si alguien conoce el método con que se ocultó, lo recupera con facilidad. Por eso se la considera security through obscurity (seguridad por oscuridad), y la frase <span class="error-mark">«la steganography es una forma segura de proteger datos sensibles»</span> es falsa: la seguridad por oscuridad no es realmente seguridad.</p>
+
+      <h3 id="seccion-2-2">2.2. Otros medios</h3>
+      <ul>
+        <li><strong>Tráfico de red:</strong> se pueden incrustar mensajes en los paquetes TCP que viajan por la red, unos pocos bits o bytes por vez. Quien sabe cómo se envían reconstruye el mensaje del otro lado.</li>
+        <li><strong>Papel impreso:</strong> muchas impresoras láser agregan puntos amarillos casi invisibles en cada página, llamados machine identification codes. Si se conoce su formato, permiten identificar la impresora que imprimió el documento.</li>
+        <li><strong>Audio y video:</strong> también se puede esconder información dentro de un archivo o una pista de audio (audio steganography) o dentro de un video (video steganography), que puede ocultar una gran cantidad de datos.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: también existe la steganography en texto, por ejemplo usando el formato, espacios en blanco o pequeñas alteraciones en ciertos caracteres.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Tokenization</h2>
+
+      <h3 id="seccion-3-1">3.1. Reemplazar el dato por un token</h3>
+      <p>Tokenization es reemplazar un dato sensible por un token: un valor sustituto. Por ejemplo, un número de documento se cambia por un número completamente distinto, y por detrás un sistema guarda la relación entre los dos. El token viaja por la red y, del otro lado, se cambia por el valor real.</p>
+      <p>Si alguien captura el token, no le sirve para nada práctico, porque no es el dato real. Y como <strong class="highlight">el token no tiene ninguna relación matemática con el dato original</strong>, no hay forma de calcularlo a partir de él: solo el sistema que guarda la correspondencia puede hacer el reemplazo.</p>
+
+      <h3 id="seccion-3-2">3.2. Ejemplo: pagar con el celular</h3>
+      <p>Es lo que pasa cuando pagás con el celular o el reloj: lo que viaja no es el número de tu tarjeta, sino un token temporal de un solo uso.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 300" role="img" aria-labelledby="token-titulo token-desc">
+          <title id="token-titulo">Tokenization en un pago con el celular</title>
+          <desc id="token-desc">Diagrama de secuencia entre Celular, Comercio y Servidor de tokens. Registro: el celular envía la tarjeta al servidor y el servidor le devuelve una serie de tokens. Pago: el celular le pasa un token al comercio por NFC, el comercio envía el token al servidor y el servidor responde aprobado. Las respuestas van con línea punteada.</desc>
+          <text class="diagram__actor" x="32" y="20" text-anchor="middle">Celular</text>
+          <text class="diagram__actor" x="132" y="20" text-anchor="middle">Comercio</text>
+          <text class="diagram__actor" x="232" y="20" text-anchor="middle">Servidor</text>
+          <line class="diagram__lifeline" x1="32" y1="32" x2="32" y2="292"/>
+          <line class="diagram__lifeline" x1="132" y1="32" x2="132" y2="292"/>
+          <line class="diagram__lifeline" x1="232" y1="32" x2="232" y2="292"/>
+          <text class="diagram__label" x="132" y="60" text-anchor="middle">tarjeta</text>
+          <line class="diagram__msg" x1="32" y1="72" x2="230" y2="72"/>
+          <path class="diagram__head" d="M222 66 L230 72 L222 78"/>
+          <text class="diagram__label" x="132" y="104" text-anchor="middle">tokens</text>
+          <line class="diagram__msg diagram__msg--reply" x1="232" y1="116" x2="34" y2="116"/>
+          <path class="diagram__head" d="M42 110 L34 116 L42 122"/>
+          <text class="diagram__label" x="82" y="184" text-anchor="middle">token</text>
+          <line class="diagram__msg" x1="32" y1="196" x2="130" y2="196"/>
+          <path class="diagram__head" d="M122 190 L130 196 L122 202"/>
+          <text class="diagram__label" x="182" y="228" text-anchor="middle">token</text>
+          <line class="diagram__msg" x1="132" y1="240" x2="230" y2="240"/>
+          <path class="diagram__head" d="M222 234 L230 240 L222 246"/>
+          <text class="diagram__label" x="182" y="268" text-anchor="middle">aprobado</text>
+          <line class="diagram__msg diagram__msg--reply" x1="232" y1="280" x2="134" y2="280"/>
+          <path class="diagram__head" d="M142 274 L134 280 L142 286"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="152" text-anchor="middle">— al pagar —</text>
+        </svg>
+        <figcaption>Arriba, el registro de la tarjeta; abajo, el pago. El número real nunca sale del servidor de tokens.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Registro:</strong> al cargar la tarjeta en el celular, este se conecta con un servidor de tokens (token service server), que le entrega una serie de tokens. Se guardan en el teléfono y son números muy distintos al de la tarjeta.</li>
+        <li><strong>Pago:</strong> en la caja, el celular le pasa uno de esos tokens al sistema de cobro por NFC (near-field communication), en lugar del número de la tarjeta.</li>
+        <li><strong>Validación:</strong> el comercio envía el token al servidor de tokens, que busca a qué tarjeta corresponde (reverse lookup), y la transacción se aprueba.</li>
+        <li><strong>Descarte:</strong> el celular tira ese token, que ya no sirve para otra compra, y prepara el siguiente de su lista o le pide uno nuevo al servidor.</li>
+      </ul>
+      <p>Como el token es de un solo uso, si alguien lo captura e intenta usarlo de nuevo, se rechaza. Tokenization no es cifrado ni hashing: aunque alguien capture el token, no le sirve. Normalmente ni se lo ve, aunque a veces el ticket muestra un número de tarjeta que no coincide con el real.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Data masking</h2>
+      <p>En el ticket de compra suele haber otra forma de obfuscation: el número de tarjeta aparece como una serie de asteriscos y solo los últimos cuatro dígitos, por ejemplo <code>**** **** **** 2512</code>. Eso es data masking: <strong class="highlight">ocultar parte del dato y mostrar solo una porción</strong>.</p>
+      <ul>
+        <li>Si alguien consigue el ticket, no puede usar ese número para pagar. La empresa de la tarjeta conoce el número completo, pero para imprimir el ticket alcanza con una parte.</li>
+        <li>También se usa en la atención al cliente: el operador ve solo los últimos cuatro dígitos («la tarjeta terminada en 2512»). Es común limitar quién puede ver el dato completo.</li>
+        <li>No hace falta usar asteriscos: también se pueden reordenar los números o reemplazar algunos por otros.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: otra forma de data masking es crear una versión sustituta de un conjunto de datos, con valores cambiados pero el mismo formato. Así una organización puede hacer pruebas o capacitaciones como si usara datos reales, sin exponer la información de los usuarios.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Cómo distinguir las técnicas</h2>
+      <p>Las tres técnicas de obfuscation se confunden fácilmente entre sí y con el cifrado. La pregunta clave es qué le pasa al dato:</p>
+      <table class="matrix-table">
+        <caption>Qué hace cada técnica con el dato</caption>
+        <thead>
+          <tr>
+            <th scope="col">Técnica</th>
+            <th scope="col">Qué hace con el dato</th>
+            <th scope="col">Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Steganography</th>
+            <td data-label="Qué hace con el dato">Lo esconde dentro de otro medio, para que no se note que existe</td>
+            <td data-label="Ejemplo">Un mensaje oculto en una imagen</td>
+          </tr>
+          <tr>
+            <th scope="row">Tokenization</th>
+            <td data-label="Qué hace con el dato">Lo reemplaza por un token sin relación matemática; el real queda guardado aparte</td>
+            <td data-label="Ejemplo">El token de un pago con el celular</td>
+          </tr>
+          <tr>
+            <th scope="row">Data masking</th>
+            <td data-label="Qué hace con el dato">Muestra solo una parte o una versión alterada</td>
+            <td data-label="Ejemplo"><code>**** 2512</code> en un ticket</td>
+          </tr>
+          <tr>
+            <th scope="row">Encryption</th>
+            <td data-label="Qué hace con el dato">Lo transforma para que solo se lea con la clave correcta (ver 01.12)</td>
+            <td data-label="Ejemplo">Un disco con full-disk encryption</td>
+          </tr>
+          <tr>
+            <th scope="row">Hash</th>
+            <td data-label="Qué hace con el dato">Genera una huella; no está pensado para recuperar el original (ver 01.3)</td>
+            <td data-label="Ejemplo">Verificar que un archivo no cambió</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo clasifican distinto. Algunas incluyen el cifrado como un tipo más de obfuscation, junto con el data masking y la tokenization. Lo que importa para el examen es reconocer qué hace cada técnica: el objetivo lista steganography, tokenization y data masking dentro de obfuscation, y el cifrado aparte.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante extrae datos de una empresa escondiéndolos dentro de fotos que publica en una red social. ¿Qué técnica usa?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Steganography: oculta la información dentro de una imagen, el covertext, para que no se note que existe.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué se dice que la steganography es security through obscurity?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque su protección depende de que no se conozca el método. Si alguien sabe cómo se ocultó el dato, lo recupera fácilmente.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Analizando una hoja impresa con una impresora láser se encuentran pequeños puntos amarillos casi invisibles. ¿Qué son y para qué sirven?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Son machine identification codes, una forma de steganography: si se conoce su formato, permiten identificar la impresora que imprimió el documento.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un sistema reemplaza el número de tarjeta por un número aleatorio y guarda la correspondencia en un servidor aparte. ¿Qué técnica es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Tokenization.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante captura el token de un pago con el celular e intenta reutilizarlo. ¿Qué pasa y por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Se rechaza, porque es un token de un solo uso. Además, no tiene relación matemática con el número de la tarjeta, así que no permite obtenerlo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En un pago con tokenization, ¿quién averigua a qué tarjeta corresponde el token?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El servidor de tokens (token service server), que hace un reverse lookup y valida la transacción.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El ticket de una compra muestra <code>**** **** **** 2512</code>. ¿Qué técnica es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Data masking: se oculta parte del número y se muestran solo los últimos cuatro dígitos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Los operadores de atención al cliente necesitan confirmar la tarjeta del cliente, pero no deben ver el número completo. ¿Qué técnica conviene?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Data masking: el operador ve solo una parte del número, por ejemplo los últimos cuatro dígitos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El equipo de desarrollo necesita probar una aplicación con datos que tengan el formato de los reales, sin exponer información de los clientes. ¿Qué técnica sirve?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Data masking: una versión sustituta del conjunto de datos, con valores cambiados pero el mismo formato.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál es la diferencia principal entre tokenization y encryption?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El dato cifrado se recupera con la clave, porque está transformado matemáticamente. El token no tiene relación matemática con el original: el dato real solo se obtiene consultando el sistema que guarda la correspondencia.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Obfuscation</li>
+      <li>Steganography</li>
+      <li>Covertext</li>
+      <li>Security through obscurity</li>
+      <li>Machine identification codes</li>
+      <li>Tokenization</li>
+      <li>Token service server</li>
+      <li>NFC</li>
+      <li>Data masking</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.14-sp-herramientas-cifrado.html">← 01.14 - TPM, HSM, key management system y secure enclave</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
