@@ -169,12 +169,16 @@
       <h3 id="seccion-3-2">3.2. Definiciones</h3>
       <dl class="term-list">
         <div>
-          <dt>Preventive</dt>
-          <dd>Limita el acceso a un recurso: impide que el incidente ocurra aunque el atacante lo intente, sin dejar la decisión en manos de nadie.</dd>
+          <dt>Directive</dt>
+          <dd>Indica a las personas que hagan algo de forma más segura. Es un control relativamente débil: depende de que cada persona decida cumplirlo. Preventive, en cambio, bloquea sin esperar esa decisión.</dd>
         </div>
         <div>
           <dt>Deterrent</dt>
           <dd>No impide el acceso, pero desalienta: hace que el atacante lo piense dos veces antes de intentarlo. Un cartel de advertencia no detiene a quien decide entrar; una cerradura (Preventive), sí.</dd>
+        </div>
+        <div>
+          <dt>Preventive</dt>
+          <dd>Limita el acceso a un recurso: impide que el incidente ocurra aunque el atacante lo intente, sin dejar la decisión en manos de nadie.</dd>
         </div>
         <div>
           <dt>Detective</dt>
@@ -188,12 +192,8 @@
           <dt>Compensating</dt>
           <dd>Usa otros medios cuando el control principal no se puede aplicar, no alcanza o no hay recursos para revertir el evento. Muchas veces es temporal, hasta que se resuelve el problema de fondo. A diferencia de Corrective, no revierte lo ocurrido: cubre el riesgo con otro medio.</dd>
         </div>
-        <div>
-          <dt>Directive</dt>
-          <dd>Indica a las personas que hagan algo de forma más segura. Es un control relativamente débil: depende de que cada persona decida cumplirlo. Preventive, en cambio, bloquea sin esperar esa decisión.</dd>
-        </div>
       </dl>
-      <p class="callout--key">El verbo del enunciado suele delatar el tipo: <strong class="highlight">impedir, desalentar, detectar, corregir, sustituir, indicar</strong>.</p>
+      <p class="callout--key">El verbo del enunciado suele delatar el tipo: <strong class="highlight">indicar, desalentar, impedir, detectar, corregir, sustituir</strong>.</p>
     </section>
 
     <section>
@@ -214,11 +214,11 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Preventive</th>
-            <td data-label="Technical">Regla de firewall</td>
-            <td data-label="Managerial">Política de onboarding</td>
-            <td data-label="Operational">Guard shack (puesto de guardia)</td>
-            <td data-label="Physical">Cerradura de puerta</td>
+            <th scope="row">Directive</th>
+            <td data-label="Technical">Políticas de almacenamiento de archivos (por ejemplo, guardar lo sensible en una carpeta protegida)</td>
+            <td data-label="Managerial">Política de compliance</td>
+            <td data-label="Operational">Capacitación sobre las security policies</td>
+            <td data-label="Physical">Cartel «Authorized personnel only»</td>
           </tr>
           <tr>
             <th scope="row">Deterrent</th>
@@ -226,6 +226,13 @@
             <td data-label="Managerial">Amenaza de descenso</td>
             <td data-label="Operational">Recepción que recibe a todos los que entran</td>
             <td data-label="Physical">Carteles de advertencia sobre las consecuencias de entrar</td>
+          </tr>
+          <tr>
+            <th scope="row">Preventive</th>
+            <td data-label="Technical">Regla de firewall</td>
+            <td data-label="Managerial">Política de onboarding</td>
+            <td data-label="Operational">Guard shack (puesto de guardia)</td>
+            <td data-label="Physical">Cerradura de puerta</td>
           </tr>
           <tr>
             <th scope="row">Detective</th>
@@ -248,13 +255,6 @@
             <td data-label="Operational">Varios guardias trabajando a la vez</td>
             <td data-label="Physical">Generador ante un corte de energía</td>
           </tr>
-          <tr>
-            <th scope="row">Directive</th>
-            <td data-label="Technical">Políticas de almacenamiento de archivos (por ejemplo, guardar lo sensible en una carpeta protegida)</td>
-            <td data-label="Managerial">Política de compliance</td>
-            <td data-label="Operational">Capacitación sobre las security policies</td>
-            <td data-label="Physical">Cartel «Authorized personnel only»</td>
-          </tr>
         </tbody>
       </table>
       <aside class="callout">
@@ -264,12 +264,16 @@
       <h3 id="seccion-4-2">4.2. Más ejemplos por tipo</h3>
       <dl class="term-list">
         <div>
-          <dt>Preventive</dt>
-          <dd>IPS, cifrado, control de acceso, lector de credenciales.</dd>
+          <dt>Directive</dt>
+          <dd>Políticas, procedimientos, awareness training.</dd>
         </div>
         <div>
           <dt>Deterrent</dt>
           <dd>Perros guardianes, cámaras a la vista, alambre de púas, cercos, iluminación.</dd>
+        </div>
+        <div>
+          <dt>Preventive</dt>
+          <dd>IPS, cifrado, control de acceso, lector de credenciales.</dd>
         </div>
         <div>
           <dt>Detective</dt>
@@ -282,10 +286,6 @@
         <div>
           <dt>Compensating</dt>
           <dd>Monitoreo adicional, una tecnología de seguridad alternativa, un proceso manual.</dd>
-        </div>
-        <div>
-          <dt>Directive</dt>
-          <dd>Políticas, procedimientos, awareness training.</dd>
         </div>
       </dl>
 
