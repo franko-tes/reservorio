@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Certificados digitales</title>
+<meta name="description" content="Certificados digitales: X.509, certificate authorities, root of trust, certificados third-party y self-signed, generación del CSR, wildcard, y revocación con CRL y OCSP.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Certificados digitales">
+<meta property="og:description" content="X.509, certificate authorities, root of trust, third-party y self-signed, CSR, wildcard, CRL y OCSP.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Certificados digitales",
+  "description": "Certificados digitales: X.509, certificate authorities, root of trust, certificados third-party y self-signed, generación del CSR, wildcard, y revocación con CRL y OCSP.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 18
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Certificados digitales</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un certificado digital</a></li>
+          <li><a href="#seccion-2">2. Cómo se construye la confianza</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Certificate authorities</a></li>
+              <li><a href="#seccion-2-2">2.2. Root of trust</a></li>
+              <li><a href="#seccion-2-3">2.3. Web of trust</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Third-party y self-signed</a></li>
+          <li><a href="#seccion-4">4. Generación del CSR</a></li>
+          <li><a href="#seccion-5">5. Wildcard</a></li>
+          <li><a href="#seccion-6">6. Revocación</a>
+            <ol>
+              <li><a href="#seccion-6-1">6.1. Por qué revocar un certificado</a></li>
+              <li><a href="#seccion-6-2">6.2. Certificate revocation lists (CRL)</a></li>
+              <li><a href="#seccion-6-3">6.3. OCSP y OCSP stapling</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-7">7. Qué revisa el navegador</a></li>
+          <li><a href="#seccion-8">8. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un certificado digital</h2>
+      <p>El objetivo 1.4 pide <em>explicar la importancia de usar soluciones criptográficas apropiadas</em> («Explain the importance of using appropriate cryptographic solutions»). Esta página cubre los certificados: certificate authorities, certificate revocation lists (CRLs), Online Certificate Status Protocol (OCSP), self-signed, third-party, root of trust, generación del certificate signing request (CSR) y wildcard.</p>
+      <p>Un certificado digital es un archivo que contiene, al menos, una clave pública y una digital signature. Se lo puede pensar como una versión digital de un documento de identidad, aunque hace mucho más que autenticar. Su función central es <strong class="highlight">aportar confianza: vincular una identidad con su clave pública</strong>. El certificado no contiene la clave privada, así que la idea de que <span class="error-mark">«quien tiene el certificado de un servidor tiene su clave privada»</span> es falsa: la clave privada se guarda aparte y nunca se distribuye.</p>
+      <p>Cuando te conectás a un sitio de forma segura, el navegador muestra un candado en la barra de direcciones; al hacer clic, se ven los detalles del certificado del servidor. El navegador puede leer el certificado de cualquier sitio porque todos usan el mismo formato estándar: X.509. Un certificado X.509 incluye, entre otros datos:</p>
+      <ul>
+        <li>número de serie (serial number) y versión;</li>
+        <li>algoritmo de firma (signature algorithm);</li>
+        <li>quién lo emitió (issuer);</li>
+        <li>a quién pertenece (subject);</li>
+        <li>período de validez (validity period);</li>
+        <li>la clave pública del titular.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Cómo se construye la confianza</h2>
+      <p>El desafío es confiar en algo que hasta ahora era desconocido. Por ejemplo, la primera vez que visitás un sitio, ¿cómo sabe el navegador que te conectaste al sitio correcto?</p>
+
+      <h3 id="seccion-2-1">2.1. Certificate authorities</h3>
+      <p>La solución es que un tercero dé fe del sitio: si ese tercero confía en el sitio, vos también podés confiar. Ese tercero es la certificate authority (CA), que firma digitalmente el certificado que el sitio instala en su servidor. Tu navegador confía en la CA, así que al ver que el certificado lo firmó una CA conocida, también confía en el sitio. Esa comprobación del navegador ocurre en tiempo real, con cada sitio que visitás.</p>
+      <ul>
+        <li>El navegador trae incorporada una lista de cientos de CA de confianza. Un sitio puede comprar su certificado a cualquiera de ellas y, mientras esa CA esté en la lista, el navegador lo acepta.</li>
+        <li>Lo que se compra no es la firma en sí, sino <strong class="highlight">el proceso de validación</strong>: la CA verifica que quien pide el certificado sea realmente el dueño del sitio. Ahí está la confianza.</li>
+      </ul>
+
+      <h3 id="seccion-2-2">2.2. Root of trust</h3>
+      <p>Toda cadena de confianza parte de un componente en el que se confía de forma inherente: el root of trust. Puede estar en el hardware, el software o el firmware. Según el sistema, puede ser un HSM, un secure enclave (ver 01.14) o una CA.</p>
+      <p>En PKI, el root of trust suele ser una root CA. De ella se deriva la confianza en todos los demás certificados, como en esta cadena de ejemplo (ver 01.4):</p>
+      <ul class="tree">
+        <li>Root CA <span class="muted-detail">(root of trust)</span>
+          <ul>
+            <li>CA intermedia <span class="muted-detail">(firmada por la root CA)</span>
+              <ul>
+                <li>www.techcorp.local <span class="muted-detail">(firmado por la CA intermedia)</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 id="seccion-2-3">2.3. Web of trust</h3>
+      <p>Hay otra forma de dar confianza, sin una CA central: el web of trust. Las personas firman los certificados de otras y se forma una red de confianza. Si confiás en un amigo y ese amigo firmó el certificado de un tercero, entonces podés confiar en ese tercero.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Third-party y self-signed</h2>
+      <p>No siempre hace falta una CA pública. Si las aplicaciones y los servidores web son internos y solo los usa gente de la organización, la organización puede ser su propia CA:</p>
+      <ul>
+        <li>Instala un software de CA dentro de la organización. Hay muchos paquetes para hacerlo.</li>
+        <li>Instala el certificado público de esa CA en todas las computadoras de la organización, en la cadena de confianza (trusted chain).</li>
+        <li>Desde ese momento, los equipos confían en la CA interna igual que en una externa, y todo lo que ella firma se acepta.</li>
+      </ul>
+      <p>El proceso de crear, firmar y distribuir certificados es el mismo que con una CA externa; lo único que cambia es quién da la confianza. Es común en organizaciones medianas y grandes con servicios internos.</p>
+      <table class="matrix-table">
+        <caption>Certificados third-party y self-signed</caption>
+        <thead>
+          <tr>
+            <th scope="col">Característica</th>
+            <th scope="col">Third-party</th>
+            <th scope="col">Self-signed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Quién lo firma</th>
+            <td data-label="Third-party">Una CA de confianza, que verifica la identidad</td>
+            <td data-label="Self-signed">La misma entidad que representa: da fe de sí misma</td>
+          </tr>
+          <tr>
+            <th scope="row">Confianza</th>
+            <td data-label="Third-party">Alta: lo aceptan todos los que confían en esa CA</td>
+            <td data-label="Self-signed">Nadie lo acepta automáticamente; hay que instalarlo o verificarlo por otro medio (out-of-band)</td>
+          </tr>
+          <tr>
+            <th scope="row">Uso típico</th>
+            <td data-label="Third-party">Sitios web y servicios públicos</td>
+            <td data-label="Self-signed">Entornos de prueba y redes internas</td>
+          </tr>
+          <tr>
+            <th scope="row">Costo</th>
+            <td data-label="Third-party">Suele tener costo</td>
+            <td data-label="Self-signed">Sin costo</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: el certificado de la root CA de una CA interna también es self-signed, porque no hay nadie por encima que lo firme. Por eso hay que instalarlo a mano en los equipos: es lo que hace que confíen en ella.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Generación del CSR</h2>
+      <p>Para obtener un certificado firmado por una CA para un servidor web, se genera un certificate signing request (CSR):</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 244" role="img" aria-labelledby="csr-titulo csr-desc">
+          <title id="csr-titulo">Generación y firma de un CSR</title>
+          <desc id="csr-desc">Diagrama de secuencia entre Servidor y CA. El servidor genera su par de claves y arma el CSR con su clave pública y sus datos. Envía el CSR a la CA. La CA valida que el solicitante controla el servidor y firma el certificado con su clave privada. Devuelve el certificado firmado al servidor.</desc>
+          <text class="diagram__actor" x="48" y="20" text-anchor="middle">Servidor</text>
+          <text class="diagram__actor" x="224" y="20" text-anchor="middle">CA</text>
+          <line class="diagram__lifeline" x1="48" y1="32" x2="48" y2="236"/>
+          <line class="diagram__lifeline" x1="224" y1="32" x2="224" y2="236"/>
+          <text class="diagram__label" x="56" y="56">pública +</text>
+          <text class="diagram__label" x="56" y="76">datos = CSR</text>
+          <text class="diagram__label" x="136" y="108" text-anchor="middle">CSR</text>
+          <line class="diagram__msg" x1="48" y1="120" x2="222" y2="120"/>
+          <path class="diagram__head" d="M214 114 L222 120 L214 126"/>
+          <text class="diagram__label" x="216" y="152" text-anchor="end">valida y</text>
+          <text class="diagram__label" x="216" y="172" text-anchor="end">firma</text>
+          <text class="diagram__label" x="136" y="204" text-anchor="middle">certificado</text>
+          <line class="diagram__msg diagram__msg--reply" x1="224" y1="216" x2="50" y2="216"/>
+          <path class="diagram__head" d="M58 210 L50 216 L58 222"/>
+        </svg>
+        <figcaption>La clave privada del servidor nunca sale del servidor; la CA firma con su propia clave privada.</figcaption>
+      </figure>
+      <ul>
+        <li>El servidor genera su par de claves (pública y privada).</li>
+        <li>Se toma la clave pública del servidor y se le agrega la información de identificación del servidor y de la organización. Todo eso junto forma el CSR.</li>
+        <li>El CSR se envía a la CA.</li>
+        <li>La CA hace la validación: confirma que el certificado pedido es para un servidor web que el solicitante realmente posee y controla.</li>
+        <li>Si la CA lo aprueba, firma el certificado con su clave privada y lo devuelve.</li>
+      </ul>
+      <p>El paso central es la validación: <strong class="highlight">si la CA no valida bien, no se puede confiar en ninguno de sus certificados</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: el CSR va firmado con la clave privada del solicitante, lo que prueba que tiene la clave privada que corresponde a la clave pública incluida. Qué tan profunda es la validación depende del tipo de certificado: para uno de validación de dominio puede alcanzar con demostrar el control del dominio; uno de validación extendida verifica además que se trate de una organización legítima.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Wildcard</h2>
+      <p>Un certificado wildcard usa un asterisco en lugar del nombre del equipo, como <code>*.techcorp.local</code>. Así, un mismo certificado sirve para cualquier equipo de ese dominio: <code>www.techcorp.local</code>, <code>ftp.techcorp.local</code>, <code>mail.techcorp.local</code>, etc.</p>
+      <p>Desde la administración, esto facilita mucho las cosas: <strong class="highlight">se crea un solo certificado y se distribuye a muchos equipos</strong>. Mientras el nombre del equipo esté directamente debajo de ese dominio, el certificado es válido para ese servicio.</p>
+      <aside class="callout">
+        <p>Relevante: las fuentes no coinciden en cómo presentarlo. A veces se llama «wildcard» a la sección Subject Alternative Name (SAN) del certificado, que lista todos los nombres para los que vale. En sentido estricto, el SAN es la lista de nombres, y el wildcard es una entrada con asterisco, que puede figurar ahí. El asterisco cubre un solo nivel: <code>*.techcorp.local</code> vale para <code>www.techcorp.local</code>, pero no para <code>a.b.techcorp.local</code>.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Revocación</h2>
+
+      <h3 id="seccion-6-1">6.1. Por qué revocar un certificado</h3>
+      <p>A veces hay que invalidar un certificado antes de que venza: porque se da de baja un servidor web, porque se sospecha que un atacante accedió a los certificados, o porque se emitió por error o cambiaron sus datos. Entonces se revocan y se crean otros nuevos.</p>
+      <p>Un caso conocido fue Heartbleed, en abril de 2014: una vulnerabilidad en la biblioteca OpenSSL permitía que un servidor web le entregara su clave privada a un tercero. Una vez corregido el código, hubo que revocar todos los certificados afectados, pasarlos a la lista de revocación e instalar certificados nuevos en los servidores.</p>
+
+      <h3 id="seccion-6-2">6.2. Certificate revocation lists (CRL)</h3>
+      <p>Una CRL es la lista de todos los certificados revocados por una CA, que la propia CA mantiene. Crear y revocar certificados es un proceso administrativo que trae cualquier CA.</p>
+      <ul>
+        <li>En los detalles del certificado hay una sección llamada CRL Distribution Points, con una lista de URI que apuntan al archivo de la CRL.</li>
+        <li>Al conectarse a un sitio, el navegador recibe su certificado, busca esos URI, descarga la CRL y comprueba que el certificado no esté en la lista.</li>
+        <li>Si no está, la navegación sigue. Si está, el certificado no es válido y el navegador no permite el acceso.</li>
+      </ul>
+
+      <h3 id="seccion-6-3">6.3. OCSP y OCSP stapling</h3>
+      <p>Descargar un archivo con todas las revocaciones de una CA no es muy eficiente. Para eso se creó OCSP (Online Certificate Status Protocol), que permite consultar el estado de un certificado puntual en tiempo real.</p>
+      <ul>
+        <li>Al recibir un certificado, el navegador consulta al servidor OCSP de la CA, cuya dirección se agrega al certificado.</li>
+        <li>Con OCSP stapling, el propio servidor web incluye el estado de su certificado en el handshake de TLS (antes SSL) al iniciar la conexión, en lugar de que cada navegador se lo pregunte a la CA.</li>
+        <li>Como no se puede confiar en que un servidor diga la verdad sobre su propio certificado, esa respuesta va firmada digitalmente por la CA.</li>
+      </ul>
+      <table class="matrix-table">
+        <caption>Formas de comprobar si un certificado fue revocado</caption>
+        <thead>
+          <tr>
+            <th scope="col">Método</th>
+            <th scope="col">Cómo funciona</th>
+            <th scope="col">Eficiencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">CRL</th>
+            <td data-label="Cómo funciona">El cliente descarga la lista completa de revocados</td>
+            <td data-label="Eficiencia">Baja: hay que bajar toda la lista</td>
+          </tr>
+          <tr>
+            <th scope="row">OCSP</th>
+            <td data-label="Cómo funciona">El cliente consulta el estado de un certificado puntual</td>
+            <td data-label="Eficiencia">Mayor: una consulta por certificado</td>
+          </tr>
+          <tr>
+            <th scope="row">OCSP stapling</th>
+            <td data-label="Cómo funciona">El servidor entrega su estado, firmado por la CA, en el handshake</td>
+            <td data-label="Eficiencia">La más alta: el cliente no consulta a nadie</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Los navegadores modernos en general soportan OCSP, pero algunos dicen soportarlo y no hacen bien la verificación, y los muy antiguos no lo soportan. Conviene comprobar que el navegador realmente valide el estado de los certificados.</p>
+      <aside class="callout">
+        <p>Relevante: en la práctica, el uso de OCSP viene disminuyendo. En 2023 se aprobó que ofrecer OCSP sea opcional para las CA públicas, y algunas CA grandes dejaron de usarlo y volvieron a las CRL. Para el examen, OCSP sigue siendo la respuesta cuando se pide una verificación de revocación en tiempo real.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Qué revisa el navegador</h2>
+      <p>Al recibir el certificado de un sitio, la validación completa comprueba que:</p>
+      <ul>
+        <li>la firma digital de la CA sea auténtica;</li>
+        <li>la CA sea una en la que confía (que esté en su lista);</li>
+        <li>el certificado no figure como revocado, en una CRL o por OCSP;</li>
+        <li>el certificado contenga los datos en los que se confía, como el nombre del sitio.</li>
+      </ul>
+      <p>Si todo se cumple, <strong class="highlight">la confianza en la CA se traslada al sitio</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-8">8. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué contiene un certificado digital y qué no?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Contiene la clave pública del titular, datos de identificación (issuer, subject, número de serie, algoritmo) y la firma digital de quien lo emitió. No contiene la clave privada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué el navegador puede leer el certificado de cualquier sitio, aunque los emitan CA distintas?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque todos usan el mismo formato estándar, X.509.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Cuando una empresa le compra un certificado a una CA, ¿qué está pagando en realidad?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El proceso de validación: la CA verifica que el solicitante sea realmente el dueño del sitio antes de firmar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cómo se llama el componente en el que se confía de forma inherente y del que parte toda la cadena de confianza?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Root of trust. En PKI suele ser una root CA.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un grupo de usuarios firma los certificados entre sí, sin ninguna CA central. ¿Qué modelo de confianza usan?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Web of trust.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Sistemas monta una CA interna para los servidores de techcorp.local. ¿Qué hay que hacer para que las computadoras de la empresa confíen en sus certificados?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Instalar el certificado de la CA interna en la cadena de confianza de todos los equipos de la organización.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un equipo de pruebas usa un certificado firmado por el propio servidor. ¿Qué tipo es y qué pasa al conectarse desde un navegador común?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Es self-signed. El navegador no confía en él automáticamente, porque ninguna CA conocida lo validó.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué contiene un CSR y a quién se envía?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>La clave pública del solicitante y su información de identificación (servidor y organización). Se envía a una CA para que lo valide y lo firme.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">La empresa quiere un único certificado para <code>www.techcorp.local</code>, <code>mail.techcorp.local</code> y <code>ftp.techcorp.local</code>. ¿Qué tipo de certificado conviene?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un certificado wildcard para <code>*.techcorp.local</code>.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un servidor incluye en el handshake el estado de su certificado, firmado por la CA, para que el navegador no tenga que consultarlo. ¿Cómo se llama esto?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>OCSP stapling.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué OCSP es más eficiente que una CRL?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque consulta el estado de un solo certificado en tiempo real, en lugar de descargar la lista completa de certificados revocados de la CA.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Digital certificate</li>
+      <li>X.509</li>
+      <li>Certificate authority</li>
+      <li>Root of trust</li>
+      <li>Web of trust</li>
+      <li>Third-party</li>
+      <li>Self-signed</li>
+      <li>CSR</li>
+      <li>Wildcard</li>
+      <li>Subject Alternative Name</li>
+      <li>CRL</li>
+      <li>OCSP</li>
+      <li>OCSP stapling</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.17-sp-blockchain.html">← 01.17 - Blockchain y open public ledger</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
