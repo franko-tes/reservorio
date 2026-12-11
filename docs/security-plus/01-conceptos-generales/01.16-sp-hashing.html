@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Hashing, salting y digital signatures</title>
+<meta name="description" content="Hashing: características de un hash, colisiones y algoritmos (MD5, SHA-1, SHA-256), almacenamiento de contraseñas, salting contra rainbow tables y el papel del hash en las digital signatures.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Hashing, salting y digital signatures">
+<meta property="og:description" content="Características de un hash, colisiones, almacenamiento de contraseñas, salting y digital signatures.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Hashing, salting y digital signatures",
+  "description": "Hashing: características de un hash, colisiones y algoritmos (MD5, SHA-1, SHA-256), almacenamiento de contraseñas, salting contra rainbow tables y el papel del hash en las digital signatures.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 16
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Hashing, salting y digital signatures</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un hash</a></li>
+          <li><a href="#seccion-2">2. Características de un hash</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Un cambio mínimo, un hash totalmente distinto</a></li>
+              <li><a href="#seccion-2-2">2.2. Las propiedades que se esperan</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Colisiones y algoritmos</a></li>
+          <li><a href="#seccion-4">4. Usos prácticos</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Verificar una descarga</a></li>
+              <li><a href="#seccion-4-2">4.2. Guardar contraseñas</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Salting</a>
+            <ol>
+              <li><a href="#seccion-5-1">5.1. Rainbow tables</a></li>
+              <li><a href="#seccion-5-2">5.2. Cómo las neutraliza el salt</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-6">6. Digital signatures</a></li>
+          <li><a href="#seccion-7">7. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un hash</h2>
+      <p>El objetivo 1.4 pide <em>explicar la importancia de usar soluciones criptográficas apropiadas</em> («Explain the importance of using appropriate cryptographic solutions»). Esta página cubre hashing, salting y digital signatures.</p>
+      <p>Un hash criptográfico representa un dato como una cadena corta de longitud fija. También se lo llama message digest o fingerprint: así como una huella digital representa a una persona, el hash representa a un dato. Y así como con una huella no se puede reconstruir a la persona, <strong class="highlight">con el hash no se puede reconstruir el dato original</strong>. Por eso un hash no es encryption.</p>
+      <p>Se usa sobre todo para dos cosas, que ya aparecieron antes (ver 01.2 y 01.3):</p>
+      <ul>
+        <li>Verificar que un documento descargado es igual al original publicado: integrity.</li>
+        <li>Crear digital signatures, que dan integrity, authentication y non-repudiation.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Características de un hash</h2>
+
+      <h3 id="seccion-2-1">2.1. Un cambio mínimo, un hash totalmente distinto</h3>
+      <p>SHA-256 es un algoritmo de hash muy común. Produce 256 bits, que se representan como 64 caracteres hexadecimales. Estas dos frases difieren en un solo carácter (el punto final pasa a ser un signo de exclamación), y sus hashes SHA-256 no se parecen en nada:</p>
+      <pre class="code-block"><code>"Mi nombre es Ana."
+3a3f13beeb17f8e1eefd924e67c57643d26cde59260f182ef7312223d5e7e173
+
+"Mi nombre es Ana!"
+3c747e84bb301278624f98d0e2cbdcdb1fb570cea7277b4ead496b7f3065340c</code></pre>
+      <p>Esto es justamente lo que se busca: <strong class="highlight">un cambio mínimo en la entrada produce un hash muy distinto</strong>. Se lo conoce como efecto avalancha (avalanche effect).</p>
+
+      <h3 id="seccion-2-2">2.2. Las propiedades que se esperan</h3>
+      <dl class="term-list">
+        <div>
+          <dt>Determinista</dt>
+          <dd>La misma entrada siempre produce el mismo hash. Por eso dos personas pueden comparar sus resultados.</dd>
+        </div>
+        <div>
+          <dt>De un solo sentido</dt>
+          <dd>A partir del hash no se puede reconstruir la entrada (one-way, o pre-image resistance).</dd>
+        </div>
+        <div>
+          <dt>Efecto avalancha</dt>
+          <dd>Un cambio mínimo en la entrada cambia el hash por completo.</dd>
+        </div>
+        <div>
+          <dt>Resistente a colisiones</dt>
+          <dd>Es extremadamente improbable que dos entradas distintas den el mismo hash (collision resistance).</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Colisiones y algoritmos</h2>
+      <p>Lo esperable es que entradas distintas produzcan hashes distintos. Si dos entradas diferentes dan exactamente el mismo hash, hay una colisión (collision). En la práctica nunca deberías encontrarte con una: un buen algoritmo hace que sean extremadamente raras.</p>
+      <p>Pero algunos algoritmos tuvieron problemas de colisiones. El ejemplo clásico es MD5: se puede tomar un texto, modificarlo levemente en varios lugares, y las dos versiones dan exactamente el mismo hash MD5. Por eso <strong class="highlight">MD5 ya no se recomienda</strong>, y la frase <span class="error-mark">«MD5 es un buen algoritmo para verificar la integridad de un archivo»</span> es falsa: dos archivos distintos podrían dar el mismo hash.</p>
+      <table class="matrix-table">
+        <caption>Algoritmos de hash frecuentes</caption>
+        <thead>
+          <tr>
+            <th scope="col">Algoritmo</th>
+            <th scope="col">Tamaño del hash</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">MD5</th>
+            <td data-label="Tamaño del hash">128 bits</td>
+            <td data-label="Estado">Tiene colisiones demostradas; no usar para integridad</td>
+          </tr>
+          <tr>
+            <th scope="row">SHA-1</th>
+            <td data-label="Tamaño del hash">160 bits</td>
+            <td data-label="Estado">Obsoleto (deprecated); no usar</td>
+          </tr>
+          <tr>
+            <th scope="row">SHA-256</th>
+            <td data-label="Tamaño del hash">256 bits (64 caracteres hexadecimales)</td>
+            <td data-label="Estado">De uso común</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: SHA-256 forma parte de la familia SHA-2, que también incluye SHA-224, SHA-384 y SHA-512. Para trabajo forense o legal, donde hay que demostrar que la evidencia no cambió, se recomienda usar algoritmos de la familia SHA y no MD5.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Usos prácticos</h2>
+
+      <h3 id="seccion-4-1">4.1. Verificar una descarga</h3>
+      <p>Los sitios que publican archivos importantes, como las distribuciones de Linux, suelen mostrar el hash de cada archivo. Descargás la imagen ISO, le aplicás el mismo algoritmo y comparás el resultado con el hash publicado. En Linux, por ejemplo:</p>
+      <pre class="code-block"><code>sha256sum distribucion.iso</code></pre>
+      <p>Si los dos hashes coinciden, descargaste exactamente el mismo archivo que está en el sitio.</p>
+
+      <h3 id="seccion-4-2">4.2. Guardar contraseñas</h3>
+      <p>Las contraseñas no se guardan en plaintext. Tampoco se cifran, porque lo cifrado se puede descifrar. Lo que se guarda es <strong class="highlight">el hash de cada contraseña</strong>, así el sistema no sabe cuál es la contraseña real.</p>
+      <ul>
+        <li>Al iniciar sesión, el sistema calcula el hash de la contraseña que escribís y lo compara con el hash guardado.</li>
+        <li>Si coinciden, la contraseña es correcta y accedés al sistema.</li>
+      </ul>
+      <p>En realidad, lo que se guarda es un hash más un poco de información extra: un salted hash.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Salting</h2>
+      <p>El salt es información aleatoria que se agrega a la contraseña durante el proceso de hashing para modificar el resultado. Cada usuario recibe un salt aleatorio distinto, así que aunque todos usen la misma contraseña, <strong class="highlight">cada uno queda guardado con un hash diferente</strong>.</p>
+      <p>Ejemplo con la contraseña <code>dragon</code> en SHA-256, sin salt y con tres salts distintos (salt antepuesto a la contraseña):</p>
+      <pre class="code-block"><code>sin salt   a9c43be948c5cabd56ef2bacffb77cdaa5eec49dd5eb0cc4129cf3eda5f0e74c
+salt k9P2  67554cafa5c3ce26b71953f58bd295285e83ec5e0627a842ebffdb2068cdb4f3
+salt Xr7m  a73bf625e6e9f8e120539ade568d9f257b02702da88e65a3747ff22ba03ee66c
+salt b4Qz  d931a37f2478fecbf643607e6a7618450f4d698f0f78cc4f13e1adbf3f54215a</code></pre>
+      <p>Si los tres usuarios con salt están en la misma base y alguien accede a ella, va a ver tres hashes distintos y creer que son tres contraseñas distintas, cuando en realidad es una sola con salts distintos.</p>
+
+      <h3 id="seccion-5-1">5.1. Rainbow tables</h3>
+      <p>Una rainbow table es un conjunto precalculado de entradas posibles con sus hashes correspondientes. Con un hash sin salt, el atacante solo tiene que buscarlo en la tabla y en cuestión de segundos sabe cuál era la contraseña.</p>
+
+      <h3 id="seccion-5-2">5.2. Cómo las neutraliza el salt</h3>
+      <p>Si cada contraseña tiene un salt aleatorio, las rainbow tables dejan de servir: ninguna tabla precalculada contempla ese salt. Al atacante le queda la fuerza bruta, que puede llevar días, semanas o más para encontrar una contraseña, en lugar de segundos.</p>
+      <aside class="callout">
+        <p>Relevante: el salt se guarda junto al hash en la base de datos, porque el sistema lo necesita para verificar el login: toma el salt de esa cuenta, lo agrega a la contraseña que escribiste y compara los hashes. El salt no es secreto; su función es que cada hash sea único. Se suele combinar con key stretching (ver 01.12).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Digital signatures</h2>
+      <p>Los hashes también son la base de las digital signatures. Una firma digital funciona como la firma de un documento en papel, pero en su versión digital, y aporta tres cosas:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Integrity</dt>
+          <dd>Prueba que el mensaje no cambió mientras viajaba.</dd>
+        </div>
+        <div>
+          <dt>Authentication</dt>
+          <dd>Prueba el origen del mensaje.</dd>
+        </div>
+        <div>
+          <dt>Non-repudiation</dt>
+          <dd>El firmante no puede negar haberlo firmado, porque solo él tiene su clave privada.</dd>
+        </div>
+      </dl>
+      <p>El proceso es casi el inverso del cifrado para confidencialidad: el emisor firma con su clave privada y el receptor verifica con la clave pública del emisor (ver 01.11). En resumen (el paso a paso con diagrama está en la 01.3):</p>
+      <ul>
+        <li>El emisor marca la opción de firmar. Su aplicación calcula el hash del plaintext y lo cifra con la clave privada del emisor: eso es la firma.</li>
+        <li>El mensaje viaja en plaintext, con la firma adjunta. Firmar no cifra el mensaje.</li>
+        <li>La aplicación del receptor descifra la firma con la clave pública del emisor y obtiene el hash original. Después calcula ella misma el hash del mensaje recibido.</li>
+        <li>Si los dos hashes coinciden, la firma es válida. Si no, algo en el mensaje cambió y no se puede confiar en él.</li>
+      </ul>
+      <p>La diferencia clave con un hash solo: <strong class="highlight">el hash dice si el dato cambió; la firma dice además quién lo firmó</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Se puede recuperar un archivo a partir de su hash SHA-256?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. El hash es de un solo sentido: como con una huella digital, no se puede reconstruir lo que representa. Por eso hashing no es encryption.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuántos caracteres hexadecimales tiene un hash SHA-256 y por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>64: produce 256 bits, y cada carácter hexadecimal representa 4 bits.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Se cambia una sola letra de un documento de 100 páginas. ¿Cuánto cambia su hash?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Por completo: es el efecto avalancha. Un cambio mínimo en la entrada produce un hash muy distinto.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Dos archivos distintos producen exactamente el mismo hash. ¿Cómo se llama eso y qué indica?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una colisión. Indica una debilidad del algoritmo de hash.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un proveedor publica el hash MD5 de su instalador. ¿Por qué no alcanza para confiar en la integridad del archivo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque MD5 tiene colisiones demostradas: un archivo modificado podría tener el mismo hash. Conviene un algoritmo como SHA-256.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué las contraseñas se guardan como hash y no cifradas?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque lo cifrado se puede descifrar. Con el hash, el sistema puede verificar la contraseña sin saber cuál es.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Tres usuarios eligen la misma contraseña, pero en la base de datos aparecen tres hashes distintos. ¿Por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Por el salt: a cada contraseña se le agrega un valor aleatorio distinto antes de calcular el hash.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante roba una base de hashes de contraseñas sin salt. ¿Qué herramienta le permite obtener muchas contraseñas en segundos?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una rainbow table: un conjunto precalculado de entradas con sus hashes, en el que solo tiene que buscar cada hash robado.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Si la base tuviera salt, ¿qué le quedaría al atacante?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>La fuerza bruta contra cada contraseña, que puede llevar días, semanas o más. Las rainbow tables dejan de servir.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Al verificar un correo firmado, la clave pública del emisor no logra validar la firma. ¿Qué significa?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que algo en el mensaje cambió, o que no lo firmó ese emisor. No hay que confiar en el mensaje.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Hashing</li>
+      <li>Message digest</li>
+      <li>SHA-256</li>
+      <li>Avalanche effect</li>
+      <li>Collision</li>
+      <li>MD5</li>
+      <li>SHA-1</li>
+      <li>Salting</li>
+      <li>Salted hash</li>
+      <li>Rainbow table</li>
+      <li>Digital signatures</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.15-sp-obfuscation.html">← 01.15 - Obfuscation, steganography, tokenization y data masking</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
