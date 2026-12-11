@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Blockchain y open public ledger</title>
+<meta name="description" content="Blockchain como libro de registro distribuido (open public ledger): cómo se registran las transacciones en bloques, por qué el hash hace que una alteración se detecte y qué pilares de la tríada CIA protege.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Blockchain y open public ledger">
+<meta property="og:description" content="Cómo se registran las transacciones en bloques, por qué una alteración se detecta y qué protege blockchain.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Blockchain y open public ledger",
+  "description": "Blockchain como libro de registro distribuido (open public ledger): cómo se registran las transacciones en bloques, por qué el hash hace que una alteración se detecte y qué pilares de la tríada CIA protege.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Conceptos generales"
+  },
+  "position": 17
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Blockchain y open public ledger</h1>
+      <p class="ficha__subtitle">Conceptos generales · Objetivo 1.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es blockchain</a></li>
+          <li><a href="#seccion-2">2. Open public ledger</a></li>
+          <li><a href="#seccion-3">3. Cómo se registra una transacción</a></li>
+          <li><a href="#seccion-4">4. Por qué una alteración se detecta</a></li>
+          <li><a href="#seccion-5">5. Qué protege y qué no</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es blockchain</h2>
+      <p>El objetivo 1.4 pide <em>explicar la importancia de usar soluciones criptográficas apropiadas</em> («Explain the importance of using appropriate cryptographic solutions»). Esta página cubre blockchain y open public ledger.</p>
+      <p>Blockchain se suele describir como un libro de registro distribuido (distributed ledger): un registro que cualquiera puede ver y cuya función es llevar la cuenta de transacciones individuales. Lo distintivo es que <strong class="highlight">todos los participantes pueden mantener el registro y todos tienen una copia</strong>. Cuando se registra un cambio, se distribuye a todos los que mantienen una copia.</p>
+      <p>Por eso sirve para cualquier cosa que requiera llevar registro de transacciones:</p>
+      <ul>
+        <li>procesamiento de pagos;</li>
+        <li>identificación digital;</li>
+        <li>seguimiento de la cadena de suministro (supply chain);</li>
+        <li>voto digital.</li>
+      </ul>
+      <p>Para el examen, lo central no son las criptomonedas: es entender blockchain como una tecnología de registro compartido y difícil de alterar.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Open public ledger</h2>
+      <p>Es el término que usa el objetivo para el registro de blockchain: un sistema de registro descentralizado y transparente. Cualquiera puede consultarlo, y conserva <strong class="highlight">un registro permanente de todas las transacciones</strong> que ocurrieron en la red.</p>
+      <table class="matrix-table">
+        <caption>Un registro central frente a un open public ledger</caption>
+        <thead>
+          <tr>
+            <th scope="col">Característica</th>
+            <th scope="col">Registro central</th>
+            <th scope="col">Open public ledger</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Quién tiene una copia</th>
+            <td data-label="Registro central">Una sola organización</td>
+            <td data-label="Open public ledger">Todos los participantes</td>
+          </tr>
+          <tr>
+            <th scope="row">Quién puede verlo</th>
+            <td data-label="Registro central">Quien tenga acceso autorizado</td>
+            <td data-label="Open public ledger">Cualquiera</td>
+          </tr>
+          <tr>
+            <th scope="row">Punto único de falla</th>
+            <td data-label="Registro central">Sí: si cae el servidor central, cae el registro</td>
+            <td data-label="Open public ledger">No: está repartido en muchos equipos (nodos)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Cómo se registra una transacción</h2>
+      <ol>
+        <li><strong>Transacción:</strong> todo empieza con una transacción. Puede ser transferir bitcoins de una persona a otra, registrar el traslado de un backup o transferir el título de una casa.</li>
+        <li><strong>Distribución:</strong> en lugar de enviar el resultado a una sola persona, la transacción se envía a todos los participantes de la blockchain. Cada equipo que mantiene el registro recibe una copia.</li>
+        <li><strong>Bloque:</strong> la transacción se suma a un bloque más grande de transacciones, que después se procesa para agregarlo a la blockchain.</li>
+        <li><strong>Hash:</strong> para completar el bloque se le agrega un hash, que da <strong class="highlight">integridad a todas las transacciones del bloque</strong> (ver 01.16).</li>
+        <li><strong>Publicación:</strong> una copia del bloque se envía a todos los que tienen una copia del registro.</li>
+      </ol>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 264" role="img" aria-labelledby="cadena-titulo cadena-desc">
+          <title id="cadena-titulo">Bloques encadenados por hash</title>
+          <desc id="cadena-desc">Tres bloques en columna, unidos por flechas. Cada bloque muestra el hash del bloque anterior y su propio hash: el bloque 1 no tiene anterior, el bloque 2 guarda el hash del bloque 1 y el bloque 3 guarda el hash del bloque 2.</desc>
+          <rect class="diagram__box" x="36" y="4" width="200" height="72" rx="6"/>
+          <text class="diagram__actor" x="48" y="26">Bloque 1</text>
+          <text class="diagram__label" x="48" y="48">anterior: —</text>
+          <text class="diagram__label" x="48" y="68">hash: 7f2c</text>
+          <line class="diagram__msg" x1="136" y1="76" x2="136" y2="94"/>
+          <path class="diagram__head" d="M130 87 L136 94 L142 87"/>
+          <rect class="diagram__box" x="36" y="96" width="200" height="72" rx="6"/>
+          <text class="diagram__actor" x="48" y="118">Bloque 2</text>
+          <text class="diagram__label" x="48" y="140">anterior: 7f2c</text>
+          <text class="diagram__label" x="48" y="160">hash: 3a91</text>
+          <line class="diagram__msg" x1="136" y1="168" x2="136" y2="186"/>
+          <path class="diagram__head" d="M130 179 L136 186 L142 179"/>
+          <rect class="diagram__box" x="36" y="188" width="200" height="72" rx="6"/>
+          <text class="diagram__actor" x="48" y="210">Bloque 3</text>
+          <text class="diagram__label" x="48" y="232">anterior: 3a91</text>
+          <text class="diagram__label" x="48" y="252">hash: c40e</text>
+        </svg>
+        <figcaption>Además de sus transacciones, cada bloque guarda el hash del anterior. Los hashes del ejemplo están abreviados.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Por qué una alteración se detecta</h2>
+      <p>Si alguien entra a la blockchain y modifica una transacción ya registrada, el hash de ese bloque deja de ser válido. Los demás equipos que mantienen el registro ven que llegó un bloque con un hash inválido, lo descartan y confirman que fue modificado.</p>
+      <p>Además, como cada bloque guarda el hash del anterior, alterar un bloque viejo obligaría a cambiar todos los bloques que vienen después, y eso requiere el acuerdo (consenso) de la red. Así, <strong class="highlight">modificar el registro sin que se note es prácticamente imposible</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Qué protege y qué no</h2>
+      <p>Blockchain usa hashing para proteger el registro, pero no es lo mismo que hashing ni que encryption. Por eso la idea de que <span class="error-mark">«blockchain cifra las transacciones para que nadie pueda verlas»</span> es falsa: el registro es público. Lo que protege es <strong class="highlight">la integridad del registro, no su confidencialidad</strong>.</p>
+      <table class="matrix-table">
+        <caption>Blockchain frente a la tríada CIA (ver 01.2)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pilar</th>
+            <th scope="col">¿Lo protege?</th>
+            <th scope="col">Por qué</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Integrity</th>
+            <td data-label="¿Lo protege?">Sí, es su fuerte</td>
+            <td data-label="Por qué">El hash de cada bloque y el encadenamiento hacen que cualquier alteración se detecte</td>
+          </tr>
+          <tr>
+            <th scope="row">Availability</th>
+            <td data-label="¿Lo protege?">Ayuda</td>
+            <td data-label="Por qué">Muchos participantes tienen una copia: no hay un punto único de falla</td>
+          </tr>
+          <tr>
+            <th scope="row">Confidentiality</th>
+            <td data-label="¿Lo protege?">No por sí mismo</td>
+            <td data-label="Por qué">Es un registro público: cualquiera puede verlo</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: según el sistema, las transacciones también pueden firmarse con digital signatures, lo que ayuda a validar quién hizo cada operación y deja evidencia de ella. Pero blockchain no garantiza automáticamente el anonimato ni es una «seguridad mágica».</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué significa que blockchain sea un distributed ledger?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que el registro de transacciones no está en un solo lugar: todos los participantes pueden mantenerlo y tener una copia, y cada cambio se distribuye a todos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué características tiene un open public ledger?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Es descentralizado y transparente: cualquiera puede consultarlo y conserva un registro permanente de todas las transacciones.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una empresa quiere seguir cada paso de su cadena de suministro con un registro que ningún participante pueda alterar sin que se note. ¿Qué tecnología encaja?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Blockchain: registra las transacciones en bloques con hash, distribuidos entre todos los participantes.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué se le agrega a cada bloque para proteger la integridad de sus transacciones?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un hash. Si alguien modifica una transacción del bloque, el hash deja de ser válido.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un nodo recibe un bloque cuyo hash no es válido. ¿Qué hace?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Lo descarta y confirma que el bloque fue modificado.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué alterar un bloque viejo de la cadena es tan difícil?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque cada bloque guarda el hash del anterior: cambiar uno obligaría a cambiar todos los siguientes, y eso requiere el consenso de la red.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué pilar de la tríada CIA protege principalmente blockchain, y cuál no?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Protege principalmente la integridad, y también ayuda a la disponibilidad. No protege la confidencialidad, porque el registro es público.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Con qué tema del objetivo 1.4 se relaciona más blockchain: hashing u obfuscation?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Con hashing, que es lo que permite detectar alteraciones. Obfuscation busca ocultar información, y blockchain hace justamente lo contrario: un registro visible para todos.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Blockchain</li>
+      <li>Distributed ledger</li>
+      <li>Open public ledger</li>
+      <li>Block</li>
+      <li>Hash</li>
+      <li>Integrity</li>
+      <li>Consensus</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="01.16-sp-hashing.html">← 01.16 - Hashing, salting y digital signatures</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
