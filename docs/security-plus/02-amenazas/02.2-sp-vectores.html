@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Threat vectors y attack surface</title>
+<meta name="description" content="Threat vectors y attack surface: message-based, image-based, file-based, voice call, removable device, vulnerable software (client-based vs. agentless), unsupported systems, unsecure networks, open service ports, default credentials y supply chain.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Threat vectors y attack surface">
+<meta property="og:description" content="Por dónde entra un atacante: mensajes, imágenes, archivos, voz, USB, software, redes, puertos, credenciales por defecto y supply chain.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Threat vectors y attack surface",
+  "description": "Threat vectors y attack surface: message-based, image-based, file-based, voice call, removable device, vulnerable software (client-based vs. agentless), unsupported systems, unsecure networks, open service ports, default credentials y supply chain.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 2
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Threat vectors y attack surface</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Threat vector y attack surface</a></li>
+          <li><a href="#seccion-2">2. Message-based</a></li>
+          <li><a href="#seccion-3">3. Imágenes y archivos</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Image-based</a></li>
+              <li><a href="#seccion-3-2">3.2. File-based</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Voice call</a></li>
+          <li><a href="#seccion-5">5. Removable device</a></li>
+          <li><a href="#seccion-6">6. Software</a>
+            <ol>
+              <li><a href="#seccion-6-1">6.1. Vulnerable software: client-based vs. agentless</a></li>
+              <li><a href="#seccion-6-2">6.2. Unsupported systems and applications</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-7">7. La red y sus servicios</a>
+            <ol>
+              <li><a href="#seccion-7-1">7.1. Unsecure networks</a></li>
+              <li><a href="#seccion-7-2">7.2. Open service ports</a></li>
+              <li><a href="#seccion-7-3">7.3. Default credentials</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-8">8. Supply chain</a></li>
+          <li><a href="#seccion-9">9. Resumen de vectores</a></li>
+          <li><a href="#seccion-10">10. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Threat vector y attack surface</h2>
+      <p>El objetivo 2.2 pide <em>explicar los threat vectors y attack surfaces más comunes</em> («Explain common threat vectors and attack surfaces»). Esta página cubre todos los vectores que lista el objetivo, salvo los human vectors (social engineering).</p>
+      <p>Un threat vector es el método que usa un atacante para obtener acceso a los sistemas. También se lo llama attack vector. Si el threat actor es quién ataca, <strong class="highlight">el threat vector es por dónde entra</strong>.</p>
+      <p>Los atacantes dedican su tiempo a descubrir o crear vectores nuevos. Por eso no alcanza con cubrir los conocidos: también hay que buscar oportunidades que alguien podría aprovechar con un vector todavía desconocido.</p>
+      <p>La attack surface es el conjunto de todos los puntos por donde un atacante podría intentar entrar. Cada servicio, puerto, aplicación o dispositivo que se agrega la amplía; cada uno que se quita o se restringe la reduce.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Message-based</h2>
+      <p>Los sistemas de mensajería son uno de los puntos de partida más comunes, porque casi todos los usamos para comunicarnos. El objetivo lista tres:</p>
+      <ul>
+        <li><strong>Email:</strong> el atacante incluye un enlace malicioso y busca que la víctima haga clic. El enlace puede instalar malware o llevar a una página de phishing.</li>
+        <li><strong>SMS (Short Message Service):</strong> los mensajes de texto, sobre todo en el celular, buscan lo mismo: llamar la atención y que se haga clic en un enlace.</li>
+        <li><strong>IM (instant messaging):</strong> los mensajes instantáneos o directos permiten que el atacante le hable directamente a la víctima.</li>
+      </ul>
+      <p>El phishing funciona muy bien por estos medios porque <strong class="highlight">aprovecha la confianza que tenemos en nuestra mensajería</strong>. El enlace puede llevar a una página idéntica al login del banco que no es el banco. El mensaje también puede traer el malware adentro, o llevar a un sitio que lo descarga.</p>
+      <p>Además, sirve de entrada para muchas técnicas de engaño:</p>
+      <ul>
+        <li>Una factura por email que pide el pago de un servicio que nunca se prestó.</li>
+        <li>Una estafa con criptomonedas, para entrar a la billetera de la víctima o venderle criptomonedas que no existen.</li>
+        <li>Un SMS que avisa que un paquete quedó retenido por una dirección incorrecta y pide entrar a un enlace para resolverlo.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: no todos los ataques por mensajería buscan información. Un atacante también puede usarla para un denial of service contra los sistemas de la organización.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Imágenes y archivos</h2>
+
+      <h3 id="seccion-3-1">3.1. Image-based</h3>
+      <p>Las imágenes que vemos en pantalla también pueden ser un vector. El ejemplo típico es el formato SVG (Scalable Vector Graphics), que entienden casi todos los navegadores.</p>
+      <p>Un SVG es más que una imagen: es un archivo XML que describe la imagen y permite incluir otra información adentro. Un atacante puede inyectar ahí código HTML o JavaScript, y el navegador lo ejecuta mientras muestra la imagen. Es un ataque de cross-site scripting.</p>
+      <p>Los navegadores tienen protecciones contra esto, pero si tienen una vulnerabilidad, o el código no se reconoce como cross-site scripting, puede pasar igual. Algunas defensas posibles:</p>
+      <ul>
+        <li>Habilitar o deshabilitar ciertos tipos de imagen en el navegador.</li>
+        <li>Aplicar input validation a las descripciones de los SVG.</li>
+      </ul>
+
+      <h3 id="seccion-3-2">3.2. File-based</h3>
+      <p>Los ejecutables son el vector más obvio, porque son software que corre en la memoria del sistema. Pero hay otros formatos de archivo que sirven igual:</p>
+      <ul>
+        <li><strong>PDF:</strong> funciona como un contenedor de otros objetos, como texto, imágenes y, a veces, scripts. Es un buen lugar para iniciar un ataque.</li>
+        <li><strong>Archivos comprimidos</strong> (zip, rar u otros): esconden la amenaza. Solo se ve el archivo comprimido, pero adentro puede haber cientos o miles de archivos, y uno de ellos ser malicioso.</li>
+        <li><strong>Documentos y planillas con macros:</strong> la mayoría de las macros son útiles e inofensivas, pero un atacante puede escribir una que junte información personal del equipo y se la envíe.</li>
+        <li><strong>Extensiones y complementos del navegador:</strong> si la extensión es maliciosa, con solo agregarla se pone en riesgo todo el sistema.</li>
+      </ul>
+      <p>Lo que tienen en común: <strong class="highlight">el ataque se activa cuando el archivo se abre o se ejecuta</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Voice call</h2>
+      <p>Los teléfonos y los sistemas de llamadas también son un vector. Algunas formas:</p>
+      <ul>
+        <li><strong>Vishing (voice phishing):</strong> el atacante llama para que la víctima entregue los datos de su tarjeta de crédito u otra información personal.</li>
+        <li><strong>Spam por VoIP:</strong> los atacantes usan sistemas de voice over IP para enviar mensajes de spam en forma automatizada.</li>
+        <li><strong>War dialing:</strong> buscar números de teléfono no publicados que den acceso a sistemas. Todavía se ve.</li>
+      </ul>
+      <p>En una pregunta, la clave es el medio: si el engaño llega <strong class="highlight">por una llamada</strong>, el vector es voice call, aunque el objetivo sea el mismo que el de un phishing por email.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Removable device</h2>
+      <p>Una organización puede gastar mucho dinero en firewalls, intrusion prevention systems y productos de filtrado de red, y un atacante puede saltearlos todos con <strong class="highlight">un pendrive USB barato</strong>.</p>
+      <p>Esto sirve sobre todo contra una red air gapped, que no tiene ninguna conexión directa desde afuera. El atacante tira algunos pendrives en el estacionamiento de la empresa y espera que alguien levante uno, lo lleve adentro y lo conecte. El pendrive trae malware que puede interrumpir las operaciones o sacar datos de la red.</p>
+      <p>Por eso <span class="error-mark">«una red air gapped no tiene ningún threat vector, porque no está conectada»</span> es falso: un dispositivo removible cruza el aislamiento.</p>
+      <p>Otros usos del USB como vector:</p>
+      <ul>
+        <li><strong>Hacerse pasar por teclado:</strong> muchos teclados se conectan por USB, y un pendrive modificado puede presentarse ante el equipo como uno. Al conectarlo, empieza a escribir solo en la pantalla.</li>
+        <li><strong>Exfiltración:</strong> si se permite conectar un USB, alguien puede copiar grandes cantidades de datos, guardarse el pendrive en el bolsillo y salir por la puerta.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Software</h2>
+
+      <h3 id="seccion-6-1">6.1. Vulnerable software: client-based vs. agentless</h3>
+      <p>El software suele traer problemas de seguridad que se corrigen con una versión nueva. Si un atacante encuentra primero una vulnerabilidad desconocida, tiene ventaja para entrar. Por eso hay que mantener actualizado todo el software y aplicar cada parche de seguridad que se publica.</p>
+      <p>El objetivo distingue dos casos, según dónde corre el software vulnerable:</p>
+      <table class="matrix-table">
+        <caption>Client-based vs. agentless</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tipo</th>
+            <th scope="col">Dónde corre</th>
+            <th scope="col">Cómo se aprovecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Client-based</th>
+            <td data-label="Dónde corre">Instalado en el equipo del usuario.</td>
+            <td data-label="Cómo se aprovecha">Un ejecutable infectado: al correr la aplicación, se infecta el equipo local.</td>
+          </tr>
+          <tr>
+            <th scope="row">Agentless</th>
+            <td data-label="Dónde corre">En un sistema aparte; el usuario no instala nada y se conecta, por ejemplo desde el navegador.</td>
+            <td data-label="Cómo se aprovecha">Si el atacante infecta el servidor central, puede infectar a todos los clientes que se conectan.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>El caso agentless es muy fácil de distribuir: <strong class="highlight">cada usuario que se conecta corre una instancia nueva</strong> del software, que sale del servidor. Por ejemplo, si comprometen la aplicación web de <code>intranet.techcorp.local</code>, todos los empleados que la abran ese día reciben el código malicioso.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agregan que el software agentless, al no tener nada instalado en el equipo, es más difícil de monitorear.</p>
+      </aside>
+
+      <h3 id="seccion-6-2">6.2. Unsupported systems and applications</h3>
+      <p>El patching protege contra las vulnerabilidades conocidas. Pero un sistema unsupported es uno para el que el fabricante ya no publica parches, así que no hay forma de actualizarlo. Es muy común con versiones de sistemas operativos que llegaron al fin de su soporte. Sin parches de seguridad, ese sistema es un riesgo enorme.</p>
+      <p>El problema empeora cuando nadie sabe que el sistema existe: por ejemplo, una computadora vieja con un sistema operativo sin soporte, debajo de un escritorio, que el área de Sistemas desconoce. Por eso hace falta:</p>
+      <ul>
+        <li>Mantener un inventario actualizado de todos los sistemas.</li>
+        <li>Escanear la red periódicamente para encontrar los sistemas sin soporte y asegurarlos.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. La red y sus servicios</h2>
+      <p>La red propia es una autopista por la que el atacante se mueve libremente entre los sistemas, y él aprovecha las vulnerabilidades de esa infraestructura.</p>
+
+      <h3 id="seccion-7-1">7.1. Unsecure networks</h3>
+      <p>El objetivo lista tres tipos de red:</p>
+      <ul>
+        <li><strong>Wireless:</strong> hay que usar los protocolos de seguridad más recientes. Si la red usa WEP, WPA o WPA2, conviene pasar a WPA3. También conviene escanear periódicamente para detectar access points abiertos o no autorizados (rogue), que darían acceso fácil al resto de la red.</li>
+        <li><strong>Wired:</strong> quien tiene acceso físico a la red cableada puede usarlo para entrar.</li>
+        <li><strong>Bluetooth:</strong> sirve para hacer reconnaissance y ubicar un sistema. Además, si la implementación de Bluetooth de un equipo tiene limitaciones o poca seguridad, es una buena puerta de entrada.</li>
+      </ul>
+      <p>Para las redes wired y wireless, se recomienda habilitar 802.1X: es un protocolo de autenticación que no deja entrar a nadie a la red sin las credenciales correctas.</p>
+
+      <h3 id="seccion-7-2">7.2. Open service ports</h3>
+      <p>Cada servicio que se instala en un equipo necesita su propio puerto para ofrecerse hacia afuera. Por ejemplo, un servidor web puede usar TCP 80 y TCP 443. Un puerto abierto le da a un tercero una forma de llegar, al menos, a una parte de ese sistema.</p>
+      <p>Normalmente hay seguridad que impide el acceso no autorizado. Pero si el atacante conoce una vulnerabilidad del software del servidor web, puede usar ese puerto para entrar. Por eso también hay que mantener parcheados estos servicios. Además, son aplicaciones complejas, y una configuración equivocada puede habilitar el acceso.</p>
+      <p>Cuantos más servicios se instalan, más puertos abiertos hay y <strong class="highlight">mayor es la attack surface</strong>. Para limitarla se usan firewalls basados en puertos o que reconocen aplicaciones (application-aware): si un equipo tiene seis servicios, se puede permitir desde afuera el acceso a uno solo.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 260" role="img" aria-labelledby="puertos-titulo puertos-desc">
+          <title id="puertos-titulo">Un firewall reduce la attack surface de un servidor</title>
+          <desc id="puertos-desc">Desde Internet, el tráfico pasa por un firewall. Debajo hay un servidor con seis servicios, de A a F. Solo el servicio A, con borde continuo, recibe una flecha desde el firewall. Los servicios B a F tienen borde punteado: el firewall no deja llegar a ellos desde afuera.</desc>
+          <text class="diagram__actor" x="136" y="18" text-anchor="middle">Internet</text>
+          <line class="diagram__msg" x1="136" y1="26" x2="136" y2="54"/>
+          <path class="diagram__head" d="M130 46 L136 54 L142 46"/>
+          <rect class="diagram__box" x="36" y="56" width="200" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="79" text-anchor="middle">Firewall</text>
+          <line class="diagram__msg" x1="78" y1="92" x2="78" y2="126"/>
+          <path class="diagram__head" d="M72 118 L78 126 L84 118"/>
+          <text class="diagram__actor" x="194" y="116" text-anchor="middle">Servidor</text>
+          <rect class="diagram__box" x="24" y="128" width="108" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="78" y="151" text-anchor="middle">Servicio A</text>
+          <rect class="diagram__box diagram__box--off" x="140" y="128" width="108" height="36" rx="4"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="194" y="151" text-anchor="middle">Servicio B</text>
+          <rect class="diagram__box diagram__box--off" x="24" y="172" width="108" height="36" rx="4"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="78" y="195" text-anchor="middle">Servicio C</text>
+          <rect class="diagram__box diagram__box--off" x="140" y="172" width="108" height="36" rx="4"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="194" y="195" text-anchor="middle">Servicio D</text>
+          <rect class="diagram__box diagram__box--off" x="24" y="216" width="108" height="36" rx="4"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="78" y="239" text-anchor="middle">Servicio E</text>
+          <rect class="diagram__box diagram__box--off" x="140" y="216" width="108" height="36" rx="4"/>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="194" y="239" text-anchor="middle">Servicio F</text>
+        </svg>
+        <figcaption>El firewall solo deja llegar desde afuera al servicio A (borde continuo). Los otros cinco (borde punteado) quedan fuera del alcance externo.</figcaption>
+      </figure>
+
+      <h3 id="seccion-7-3">7.3. Default credentials</h3>
+      <p>Muchos access points, routers y cable modems vienen con credenciales de fábrica, como usuario <code>admin</code> y contraseña <code>admin</code>. Encontrarlas es muy fácil: hay sitios que las publican para miles de dispositivos. Si nadie las cambió, quien las conoce tiene acceso total al equipo.</p>
+      <p>Por suerte, muchos dispositivos actuales obligan a cambiar la contraseña la primera vez que se inicia sesión. Desde ese momento, las credenciales por defecto ya no sirven.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-8">8. Supply chain</h2>
+      <p>A veces el vector entra por la puerta principal: a través de la cadena de suministro. Un tercero consigue acceso a la infraestructura <strong class="highlight">a través de alguien o algo en lo que la organización ya confía</strong>. El objetivo lista tres:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Managed service providers (MSPs)</dt>
+          <dd>Empresas a las que se les paga para administrar o monitorear la red. Si un atacante entra al MSP, también tiene acceso a los sistemas de sus clientes.</dd>
+        </div>
+        <div>
+          <dt>Vendors</dt>
+          <dd>Proveedores con los que la organización trabaja. Si sus sistemas son vulnerados, pueden servir de puerta de entrada a la infraestructura de la organización.</dd>
+        </div>
+        <div>
+          <dt>Suppliers</dt>
+          <dd>Quienes proveen equipos o insumos. Un compromiso en su seguridad se propaga a sus clientes; por ejemplo, un equipo al que le agregan algo malicioso.</dd>
+        </div>
+      </dl>
+      <p>El hardware puede llegar comprometido de dos formas:</p>
+      <ul>
+        <li>Durante la fabricación, a veces sin que el propio fabricante lo sepa.</li>
+        <li>Después de la fabricación, por un tercero que quiere acceder a los sistemas del cliente.</li>
+      </ul>
+      <p>Dos casos reales ilustran el riesgo:</p>
+      <ul>
+        <li>Unos atacantes entraron a los sistemas de un contratista de climatización (HVAC) de una gran cadena minorista. Desde esa red saltaron a la red de la cadena y de ahí a todas sus tiendas, donde instalaron malware en los puntos de venta para robar números de tarjetas de crédito.</li>
+        <li>Se documentó la instalación de switches falsificados, que se detectaron porque no podían actualizar su software correctamente. Un equipo así podría traer software malicioso que le permita a un atacante tomar el control.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-9">9. Resumen de vectores</h2>
+      <p>Para identificar el vector en una pregunta, <strong class="highlight">buscá el medio por el que llega el ataque</strong>, no lo que el atacante busca.</p>
+      <table class="matrix-table">
+        <caption>Threat vectors del objetivo 2.2</caption>
+        <thead>
+          <tr>
+            <th scope="col">Vector</th>
+            <th scope="col">Ejemplo</th>
+            <th scope="col">Cómo se reduce</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Message-based</th>
+            <td data-label="Ejemplo">Email, SMS o IM con un enlace a una página de phishing</td>
+            <td data-label="Cómo se reduce">No hacer clic en enlaces inesperados; reportar el mensaje</td>
+          </tr>
+          <tr>
+            <th scope="row">Image-based</th>
+            <td data-label="Ejemplo">SVG con JavaScript dentro del XML</td>
+            <td data-label="Cómo se reduce">Deshabilitar tipos de imagen; input validation</td>
+          </tr>
+          <tr>
+            <th scope="row">File-based</th>
+            <td data-label="Ejemplo">PDF con scripts, zip con un archivo malicioso, macro, extensión</td>
+            <td data-label="Cómo se reduce">Tratar con cuidado cualquier archivo que se abra o ejecute</td>
+          </tr>
+          <tr>
+            <th scope="row">Voice call</th>
+            <td data-label="Ejemplo">Vishing, spam por VoIP, war dialing</td>
+            <td data-label="Cómo se reduce">No dar datos personales por teléfono</td>
+          </tr>
+          <tr>
+            <th scope="row">Removable device</th>
+            <td data-label="Ejemplo">Pendrive en el estacionamiento, USB que actúa como teclado</td>
+            <td data-label="Cómo se reduce">No permitir conectar dispositivos USB</td>
+          </tr>
+          <tr>
+            <th scope="row">Vulnerable software</th>
+            <td data-label="Ejemplo">Ejecutable infectado (client-based) o servidor web comprometido (agentless)</td>
+            <td data-label="Cómo se reduce">Mantener todo el software actualizado</td>
+          </tr>
+          <tr>
+            <th scope="row">Unsupported systems</th>
+            <td data-label="Ejemplo">Sistema operativo sin soporte que nadie tiene registrado</td>
+            <td data-label="Cómo se reduce">Inventario actualizado y escaneos periódicos</td>
+          </tr>
+          <tr>
+            <th scope="row">Unsecure networks</th>
+            <td data-label="Ejemplo">Wireless con WEP, rogue access point, Bluetooth inseguro</td>
+            <td data-label="Cómo se reduce">WPA3, 802.1X, escaneos de access points</td>
+          </tr>
+          <tr>
+            <th scope="row">Open service ports</th>
+            <td data-label="Ejemplo">Servidor con muchos servicios expuestos</td>
+            <td data-label="Cómo se reduce">Firewall que limite el acceso externo; parches</td>
+          </tr>
+          <tr>
+            <th scope="row">Default credentials</th>
+            <td data-label="Ejemplo">Router con admin/admin</td>
+            <td data-label="Cómo se reduce">Cambiar las credenciales en el primer inicio de sesión</td>
+          </tr>
+          <tr>
+            <th scope="row">Supply chain</th>
+            <td data-label="Ejemplo">MSP comprometido, hardware falsificado</td>
+            <td data-label="Cómo se reduce">Controlar a los terceros y verificar el hardware</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-10">10. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Varios empleados reciben un SMS que dice que un paquete quedó retenido por una dirección incorrecta, con un enlace para resolverlo. ¿Qué threat vector es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Message-based, por SMS. El mensaje busca que la víctima haga clic en un enlace malicioso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un usuario abre una imagen SVG en el navegador y, además de la imagen, aparece un mensaje generado por JavaScript. ¿Qué vector es y por qué es posible?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Image-based. Un SVG es un archivo XML, así que puede llevar código HTML o JavaScript que el navegador ejecuta al mostrar la imagen.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una planilla que llega por email tiene una macro que junta información personal del equipo y la envía afuera. ¿Qué vector aprovecha?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>File-based: el ataque se activa al abrir el documento.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una red sin ninguna conexión externa resulta infectada después de que alguien conectó un pendrive que encontró en el estacionamiento. ¿Qué vector es y cómo se llama ese tipo de red?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Removable device. La red es air gapped: el USB cruzó el aislamiento.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante compromete el servidor de la aplicación web de intranet.techcorp.local, y todos los empleados que la abren reciben el código malicioso, sin instalar nada. ¿Client-based o agentless?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Agentless: el software corre en el servidor central y cada usuario que se conecta ejecuta una instancia nueva de él.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un escaneo encuentra, debajo de un escritorio, una computadora con un sistema operativo que ya no recibe parches y que Sistemas no tenía registrada. ¿Qué vector es y qué controles lo hubieran evitado?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Unsupported systems. Lo evitan un inventario actualizado de todos los sistemas y los escaneos periódicos de la red.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un técnico entra a un router de la oficina con usuario admin y contraseña admin. ¿Qué vector es y cuál es la mitigación?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Default credentials. Hay que cambiarlas; muchos equipos actuales obligan a hacerlo en el primer inicio de sesión.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante compromete a la empresa que administra y monitorea la red de techcorp.local y desde ahí entra a sus sistemas. ¿Qué vector es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Supply chain, a través de un MSP (managed service provider).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un servidor tiene seis servicios instalados, pero desde afuera solo hace falta uno. ¿Cómo se reduce su attack surface?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Con un firewall basado en puertos o application-aware que permita el acceso externo solo al servicio necesario.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">La red inalámbrica de una sucursal todavía usa WEP. ¿Qué vector es y qué se recomienda?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Unsecure network (wireless). Se recomienda pasar a WPA3 y habilitar 802.1X para que nadie entre sin las credenciales correctas.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Threat vector</li>
+      <li>Attack surface</li>
+      <li>Message-based</li>
+      <li>Image-based</li>
+      <li>File-based</li>
+      <li>Voice call</li>
+      <li>Removable device</li>
+      <li>Client-based</li>
+      <li>Agentless</li>
+      <li>Unsupported systems</li>
+      <li>Unsecure networks</li>
+      <li>Open service ports</li>
+      <li>Default credentials</li>
+      <li>Supply chain</li>
+      <li>MSP</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.1-sp-actores.html">← 02.1 - Threat actors y motivaciones</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
