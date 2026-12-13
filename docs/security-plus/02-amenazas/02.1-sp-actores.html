@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Threat actors y motivaciones</title>
+<meta name="description" content="Threat actors: nation-state, unskilled attacker, hacktivist, insider threat, organized crime y shadow IT; sus atributos (internal/external, resources/funding, sophistication) y las diez motivaciones del objetivo 2.1.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Threat actors y motivaciones">
+<meta property="og:description" content="Los seis threat actors, sus atributos y sus motivaciones, con una tabla comparativa y preguntas de repaso.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Threat actors y motivaciones",
+  "description": "Threat actors: nation-state, unskilled attacker, hacktivist, insider threat, organized crime y shadow IT; sus atributos (internal/external, resources/funding, sophistication) y las diez motivaciones del objetivo 2.1.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 1
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Threat actors y motivaciones</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.1</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un threat actor</a></li>
+          <li><a href="#seccion-2">2. Attributes of actors</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Internal/external</a></li>
+              <li><a href="#seccion-2-2">2.2. Resources/funding</a></li>
+              <li><a href="#seccion-2-3">2.3. Level of sophistication/capability</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Motivations</a></li>
+          <li><a href="#seccion-4">4. Los seis threat actors</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Nation-state</a></li>
+              <li><a href="#seccion-4-2">4.2. Unskilled attacker</a></li>
+              <li><a href="#seccion-4-3">4.3. Hacktivist</a></li>
+              <li><a href="#seccion-4-4">4.4. Insider threat</a></li>
+              <li><a href="#seccion-4-5">4.5. Organized crime</a></li>
+              <li><a href="#seccion-4-6">4.6. Shadow IT</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Comparación de los actores</a></li>
+          <li><a href="#seccion-6">6. Cómo identificar el actor en una pregunta</a></li>
+          <li><a href="#seccion-7">7. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un threat actor</h2>
+      <p>El objetivo 2.1 pide <em>comparar y contrastar los threat actors y motivaciones más comunes</em> («Compare and contrast common threat actors and motivations»).</p>
+      <p>Un threat actor es la entidad que causa un evento que afecta la seguridad de otros. También se lo llama malicious actor, porque lo que hace suele tener un efecto negativo sobre la seguridad ajena.</p>
+      <p>Saber quién está detrás de un ataque ayuda a entender por qué ocurre y qué buscaba el atacante. Con eso se puede ajustar la seguridad para frenar a ese tipo de actor en particular.</p>
+      <p>El objetivo organiza el tema en tres preguntas: <strong class="highlight">el actor es quién, los attributes son cómo es y la motivation es por qué ataca</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Attributes of actors</h2>
+      <p>Para comparar actores no alcanza con el nombre. Cada uno se describe con tres atributos.</p>
+
+      <h3 id="seccion-2-1">2.1. Internal/external</h3>
+      <p>Indica desde dónde ataca. Un actor internal ya está dentro de la organización, por ejemplo un empleado. Un actor external está afuera e intenta entrar a través de los recursos que la organización expone al público.</p>
+
+      <h3 id="seccion-2-2">2.2. Resources/funding</h3>
+      <p>Es la cantidad de dinero y recursos que tiene disponible. Un atacante sin dinero tiene acceso limitado a herramientas e infraestructura. Uno con mucho dinero puede sostener ataques constantes y contra varios objetivos a la vez.</p>
+
+      <h3 id="seccion-2-3">2.3. Level of sophistication/capability</h3>
+      <p>Es su nivel técnico. En un extremo está quien ejecuta un script sin saber qué hace ni qué resultado va a dar. En el otro, <strong class="highlight">quien construye sus propias herramientas</strong>. Muchos atacantes quedan en algún punto intermedio.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Motivations</h2>
+      <p>Las motivaciones dependen de la situación, del atacante y de a quién ataca. Un mismo actor puede tener varias. El objetivo lista diez.</p>
+      <dl class="term-list">
+        <div>
+          <dt>Data exfiltration</dt>
+          <dd>Encontrar datos dentro de la organización y sacarlos afuera, por ejemplo para venderlos o usarlos como presión.</dd>
+        </div>
+        <div>
+          <dt>Espionage</dt>
+          <dd>Espiar para obtener información sensible. Por ejemplo, un competidor que quiere saber en qué trabaja otra empresa, o un gobierno que espía a otro.</dd>
+        </div>
+        <div>
+          <dt>Service disruption</dt>
+          <dd>Interrumpir un servicio concreto para crearle problemas a la organización y a sus clientes.</dd>
+        </div>
+        <div>
+          <dt>Blackmail</dt>
+          <dd>Amenazar con publicar información sensible si no se cumple una exigencia, que suele ser un pago.</dd>
+        </div>
+        <div>
+          <dt>Financial gain</dt>
+          <dd>Ganar dinero, ya sea robando datos para venderlos o sacando dinero directamente.</dd>
+        </div>
+        <div>
+          <dt>Philosophical/political beliefs</dt>
+          <dd>Actuar por las creencias propias o de un grupo, como forma de protesta o para difundir una causa.</dd>
+        </div>
+        <div>
+          <dt>Ethical</dt>
+          <dd>Actuar por lo que el atacante considera una obligación ética, como quien denuncia una irregularidad o expone una vulnerabilidad.</dd>
+        </div>
+        <div>
+          <dt>Revenge</dt>
+          <dd>Atacar para vengarse de lo que el atacante percibe como un daño o una injusticia.</dd>
+        </div>
+        <div>
+          <dt>Disruption/chaos</dt>
+          <dd>Generar desorden por el desorden mismo, sin un objetivo político ni económico concreto. A diferencia de service disruption, no apunta a un servicio en particular.</dd>
+        </div>
+        <div>
+          <dt>War</dt>
+          <dd>Operaciones informáticas que forman parte de un conflicto armado, o que buscan arrastrar a un país a una guerra.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Los seis threat actors</h2>
+      <p>El objetivo lista seis actores. Para cada uno conviene recordar sus tres atributos y sus motivaciones más habituales.</p>
+
+      <h3 id="seccion-4-1">4.1. Nation-state</h3>
+      <p>Es un gobierno entero, o un brazo de ese gobierno dedicado a la seguridad nacional. Suele ser external a la organización atacada.</p>
+      <p>Tiene recursos enormes: puede pagar a los desarrolladores más sofisticados, crear ataques muy avanzados y atacar varios lugares al mismo tiempo y de forma constante. Por eso sus campañas suelen llamarse <strong class="highlight">APT (Advanced Persistent Threat)</strong>: entran y se mantienen dentro del objetivo durante mucho tiempo sin ser detectadas.</p>
+      <p>Sus motivaciones incluyen data exfiltration, espionage, razones filosóficas o políticas, service disruption y war. Suele apuntar a instalaciones militares, servicios públicos (utilities) o las finanzas de otro país.</p>
+      <aside class="callout">
+        <p>Relevante: un ejemplo conocido es Stuxnet, un worm atribuido a Estados Unidos e Israel, diseñado específicamente para destruir centrífugas nucleares. Muestra lo que pueden lograr varios gobiernos trabajando juntos.</p>
+      </aside>
+
+      <h3 id="seccion-4-2">4.2. Unskilled attacker</h3>
+      <p>Es el extremo opuesto: corre scripts sin saber qué pasa por debajo. Si el script funciona, el ataque tuvo éxito; si no funciona, no tiene los conocimientos para entender por qué ni para modificarlo. Por eso también se lo llama script kiddie.</p>
+      <p>Tiene pocos recursos, nunca el respaldo de un gobierno ni de una gran organización, así que busca el camino más fácil con herramientas que ya están disponibles. Lo motiva el ataque en sí, y puede buscar service disruption, data exfiltration o, a veces, una causa filosófica o política.</p>
+      <p>Suele ser external, aunque también aparecen unskilled attackers dentro de las organizaciones.</p>
+
+      <h3 id="seccion-4-3">4.3. Hacktivist</h3>
+      <p>Es un hacker activista: ataca por razones filosóficas o políticas, o para perjudicar a una organización con la que tiene diferencias.</p>
+      <p>Suele ser external, pero puede conseguir que lo contraten y convertirse en una amenaza interna. Muchas veces tiene un nivel técnico muy alto, y lo aplica de formas muy dirigidas:</p>
+      <ul>
+        <li>Denial of service contra el sitio o el servicio de la organización.</li>
+        <li>Defacement: entrar a un sitio web para reemplazar su contenido con mensajes propios.</li>
+        <li>Buscar documentos privados para publicarlos.</li>
+      </ul>
+      <p>No suele tener mucho dinero, aunque algunos grupos hacen colectas para financiar su actividad.</p>
+
+      <h3 id="seccion-4-4">4.4. Insider threat</h3>
+      <p>Es alguien de adentro que quiere dañar a la organización, por ejemplo por revenge o por financial gain. Es difícil de detectar, y más difícil de frenar, porque ya tiene acceso legítimo.</p>
+      <p>No necesita recursos propios: usa los que la organización ya le dio. Su nivel técnico suele ser medio, pero sabe exactamente dónde están los datos y cómo eludir los controles de seguridad existentes para llegar a ellos.</p>
+      <p>Por eso es tan importante verificar bien a las personas durante el proceso de contratación: así no se incorpora a alguien que después va a atacar desde adentro.</p>
+      <aside class="callout">
+        <p>Relevante: las fuentes no coinciden en el alcance. Una lo limita a quien actúa con intención, y aclara que es más que alguien que anota su contraseña en un papel bajo el teclado. Otra incluye también al insider no intencional, como el empleado que cae en un phishing y expone la red. Esa misma fuente cuenta también como insiders a ex empleados, contratistas y socios de negocio que conocen las prácticas de seguridad de la organización.</p>
+      </aside>
+
+      <h3 id="seccion-4-5">4.5. Organized crime</h3>
+      <p>Son grupos criminales cuya motivación principal es financial gain: todo lo que hacen apunta a ganar dinero con sus ataques. Suelen ser external.</p>
+      <p>Como el negocio les deja dinero, tienen muchos recursos y un nivel técnico alto. Algunos se organizan casi como una empresa, con roles separados:</p>
+      <ul>
+        <li>Alguien que hace el hacking.</li>
+        <li>Alguien que administra los exploits y crea otros nuevos.</li>
+        <li>Alguien que vende los datos robados a terceros.</li>
+        <li>Incluso alguien que atiende a las víctimas, sobre todo en los ataques de ransomware.</li>
+      </ul>
+
+      <h3 id="seccion-4-6">4.6. Shadow IT</h3>
+      <p>Es un grupo o un área de la propia organización que trabaja por fuera de las reglas del departamento de IT. Arma su propia infraestructura e instala y usa sus propias aplicaciones sin que IT se entere.</p>
+      <p>Así evita las limitaciones que impone IT, como el change control o el presupuesto. En lugar de eso, paga servicios cloud con su propio presupuesto o con tarjetas de crédito y los usa desde el navegador. Por ejemplo, el área de Finanzas de techcorp.local contrata un servicio de almacenamiento en la nube para compartir planillas, sin pasar por Sistemas.</p>
+      <p>Sus recursos se limitan al presupuesto del área, aunque con poco dinero puede armar bastante infraestructura en la nube. Su nivel técnico suele ser bajo: a veces nadie del grupo tiene formación en IT, y no conocen lo que hace falta para los backups, el change control o la seguridad. Ahí está el riesgo.</p>
+      <p>Shadow IT es un actor internal: <span class="error-mark">«shadow IT es un actor external, porque usa servicios cloud de terceros»</span> es falso. Los servicios están afuera, pero quien los contrata y los usa está dentro de la organización.</p>
+      <aside class="callout">
+        <p>Relevante: shadow IT no busca dañar a la organización. Es una amenaza por la falta de supervisión y de control, no por la intención: los sistemas que IT no revisó pueden no cumplir las políticas de seguridad.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Comparación de los actores</h2>
+      <p>La tabla resume los tres atributos y las motivaciones típicas de cada actor. Son tendencias, no reglas: <strong class="highlight">un mismo actor puede tener más de una motivación</strong>.</p>
+      <table class="matrix-table">
+        <caption>Threat actors según sus atributos</caption>
+        <thead>
+          <tr>
+            <th scope="col">Actor</th>
+            <th scope="col">Internal/external</th>
+            <th scope="col">Resources/funding</th>
+            <th scope="col">Sophistication</th>
+            <th scope="col">Motivaciones típicas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Nation-state</th>
+            <td data-label="Internal/external">External</td>
+            <td data-label="Resources/funding">Enormes</td>
+            <td data-label="Sophistication">Muy alta</td>
+            <td data-label="Motivaciones típicas">Espionage, war, data exfiltration, service disruption, políticas</td>
+          </tr>
+          <tr>
+            <th scope="row">Unskilled attacker</th>
+            <td data-label="Internal/external">Generalmente external</td>
+            <td data-label="Resources/funding">Muy limitados</td>
+            <td data-label="Sophistication">Baja</td>
+            <td data-label="Motivaciones típicas">El ataque en sí, service disruption, data exfiltration</td>
+          </tr>
+          <tr>
+            <th scope="row">Hacktivist</th>
+            <td data-label="Internal/external">Generalmente external</td>
+            <td data-label="Resources/funding">Limitados, a veces con colectas</td>
+            <td data-label="Sophistication">Puede ser muy alta</td>
+            <td data-label="Motivaciones típicas">Philosophical/political beliefs</td>
+          </tr>
+          <tr>
+            <th scope="row">Insider threat</th>
+            <td data-label="Internal/external">Internal</td>
+            <td data-label="Resources/funding">Los de la propia organización</td>
+            <td data-label="Sophistication">Media, con conocimiento interno</td>
+            <td data-label="Motivaciones típicas">Revenge, financial gain</td>
+          </tr>
+          <tr>
+            <th scope="row">Organized crime</th>
+            <td data-label="Internal/external">External</td>
+            <td data-label="Resources/funding">Muchos</td>
+            <td data-label="Sophistication">Muy alta</td>
+            <td data-label="Motivaciones típicas">Financial gain</td>
+          </tr>
+          <tr>
+            <th scope="row">Shadow IT</th>
+            <td data-label="Internal/external">Internal</td>
+            <td data-label="Resources/funding">El presupuesto del área</td>
+            <td data-label="Sophistication">Baja o limitada</td>
+            <td data-label="Motivaciones típicas">No busca dañar: evita las limitaciones de IT</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 272 268" role="img" aria-labelledby="nivel-titulo nivel-desc">
+          <title id="nivel-titulo">Threat actors según su nivel de sofisticación</title>
+          <desc id="nivel-desc">Escala vertical con tres niveles. Alta: nation-state, organized crime y hacktivist. Media: insider threat, que es interno. Baja: unskilled attacker y shadow IT, que es interno. La flecha de la izquierda indica que la sofisticación aumenta hacia arriba.</desc>
+          <line class="diagram__msg" x1="14" y1="262" x2="14" y2="10"/>
+          <path class="diagram__head" d="M8 18 L14 8 L20 18"/>
+          <rect class="diagram__box" x="32" y="8" width="236" height="96" rx="4"/>
+          <text class="diagram__actor" x="44" y="32">Alta</text>
+          <text class="diagram__boxlabel" x="44" y="56">Nation-state</text>
+          <text class="diagram__boxlabel" x="44" y="76">Organized crime</text>
+          <text class="diagram__boxlabel" x="44" y="96">Hacktivist</text>
+          <rect class="diagram__box" x="32" y="116" width="236" height="56" rx="4"/>
+          <text class="diagram__actor" x="44" y="140">Media</text>
+          <text class="diagram__boxlabel" x="44" y="164">Insider threat (interno)</text>
+          <rect class="diagram__box" x="32" y="184" width="236" height="76" rx="4"/>
+          <text class="diagram__actor" x="44" y="208">Baja</text>
+          <text class="diagram__boxlabel" x="44" y="232">Unskilled attacker</text>
+          <text class="diagram__boxlabel" x="44" y="252">Shadow IT (interno)</text>
+        </svg>
+        <figcaption>La sofisticación crece hacia arriba. Los actores internos están marcados; el resto suele ser externo.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Cómo identificar el actor en una pregunta</h2>
+      <p>Las preguntas suelen describir un escenario y preguntar quién está detrás o por qué lo hizo. Primero fijate qué te piden: si es el actor (quién) o la motivación (por qué). Después buscá la pista del enunciado que <strong class="highlight">solo encaja con un actor</strong>.</p>
+      <table class="matrix-table">
+        <caption>Pistas frecuentes en el enunciado</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pista</th>
+            <th scope="col">Actor más probable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Recursos enormes, ataque sostenido y sigiloso, objetivos militares, utilities u otro gobierno</th>
+            <td data-label="Actor más probable">Nation-state (APT)</td>
+          </tr>
+          <tr>
+            <th scope="row">Herramientas o scripts públicos, sin entender por qué fallan</th>
+            <td data-label="Actor más probable">Unskilled attacker</td>
+          </tr>
+          <tr>
+            <th scope="row">Defacement con un mensaje, publicación de documentos, protesta</th>
+            <td data-label="Actor más probable">Hacktivist</td>
+          </tr>
+          <tr>
+            <th scope="row">Empleado con acceso legítimo que sabe dónde están los datos, venganza</th>
+            <td data-label="Actor más probable">Insider threat</td>
+          </tr>
+          <tr>
+            <th scope="row">Ransomware, venta de datos, roles separados, todo por dinero</th>
+            <td data-label="Actor más probable">Organized crime</td>
+          </tr>
+          <tr>
+            <th scope="row">Un área contrata o instala algo sin que IT lo sepa</th>
+            <td data-label="Actor más probable">Shadow IT</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un grupo modifica la portada del sitio de una empresa para publicar un mensaje contra su política ambiental. ¿Qué actor es más probable y cuál es su motivación?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un hacktivist, motivado por philosophical/political beliefs. El ataque es un defacement.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante con recursos prácticamente ilimitados mantiene durante meses un acceso sigiloso a la red de una empresa de energía. ¿Qué actor es y cómo se llama este tipo de amenaza?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un nation-state. Las campañas largas y sigilosas de este tipo se llaman APT (Advanced Persistent Threat).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante descarga un exploit y lo ejecuta contra un servidor. Como no funciona, lo abandona porque no entiende qué falló. ¿Qué actor es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un unskilled attacker: usa herramientas hechas por otros y no tiene los conocimientos para modificarlas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un administrador de Sistemas, enojado porque no lo ascendieron, borra los backups de techcorp.local usando los permisos que ya tiene. ¿Qué actor y qué motivación?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un insider threat, motivado por revenge. Es internal y usa los recursos que la propia organización le dio.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El área de Finanzas paga con una tarjeta corporativa un servicio cloud para compartir planillas, sin avisar a Sistemas. ¿Qué actor es y es internal o external?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Shadow IT, y es internal: el servicio está en la nube, pero quien lo contrata y lo usa es un área de la propia organización.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un grupo reparte las tareas: uno ataca, otro desarrolla exploits, otro vende los datos y otro atiende a las víctimas de ransomware. ¿Qué actor y qué motivación?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Organized crime, motivado por financial gain.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué tres atributos usa el objetivo para comparar threat actors?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Internal/external, resources/funding y level of sophistication/capability.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una empresa de la competencia intenta averiguar qué producto está desarrollando techcorp.local. ¿Qué motivación describe el escenario?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Espionage: obtener información sensible de otra organización.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado le entrega a un periodista documentos que prueban un fraude interno porque cree que es lo correcto. ¿Qué motivación es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Ethical: actúa por lo que considera una obligación ética, no por dinero ni por venganza.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué verificar a las personas durante la contratación ayuda contra los insider threats?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque un insider ya tiene acceso legítimo y conoce dónde están los datos, lo que lo hace difícil de detectar y de frenar. Es mejor evitar incorporar a alguien que después va a atacar desde adentro.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Threat actor</li>
+      <li>Nation-state</li>
+      <li>APT</li>
+      <li>Unskilled attacker</li>
+      <li>Hacktivist</li>
+      <li>Insider threat</li>
+      <li>Organized crime</li>
+      <li>Shadow IT</li>
+      <li>Internal/external</li>
+      <li>Resources/funding</li>
+      <li>Sophistication</li>
+      <li>Motivations</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="../01-conceptos-generales/01.18-sp-certificados.html">← 01.18 - Conceptos generales: Certificados digitales</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
