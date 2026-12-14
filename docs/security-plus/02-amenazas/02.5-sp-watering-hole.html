@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Watering hole attack</title>
+<meta name="description" content="Watering hole attack: cómo el atacante compromete un sitio de terceros que la víctima visita, cómo elige a quién infectar y por qué se defiende con defense in depth.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Watering hole attack">
+<meta property="og:description" content="Envenenar el sitio que la víctima ya visita y esperar: el ataque, un caso real y la defensa en capas.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Watering hole attack",
+  "description": "Watering hole attack: cómo el atacante compromete un sitio de terceros que la víctima visita, cómo elige a quién infectar y por qué se defiende con defense in depth.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 5
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Watering hole attack</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un watering hole attack</a></li>
+          <li><a href="#seccion-2">2. Cómo se ejecuta</a></li>
+          <li><a href="#seccion-3">3. Envenenar solo una parte del agua</a></li>
+          <li><a href="#seccion-4">4. Diferencias con phishing e impersonation</a></li>
+          <li><a href="#seccion-5">5. Defensa: defense in depth</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un watering hole attack</h2>
+      <p>El objetivo 2.2 pide <em>explicar los threat vectors y attack surfaces más comunes</em> («Explain common threat vectors and attack surfaces»). Dentro de los human vectors (social engineering), esta página cubre el watering hole.</p>
+      <p>Supongamos que los empleados están tan bien entrenados que no conectan un pendrive encontrado en el estacionamiento, no hacen clic en los enlaces de los correos y no abren los adjuntos. El atacante no logra entrar a la red desde afuera.</p>
+      <p>Entonces cambia de estrategia: en lugar de entrar a la red, intenta acceder a un sistema que los empleados van a visitar después. Es el watering hole attack. El nombre viene del abrevadero: el atacante <strong class="highlight">envenena el agua y espera a que vayas a tomar</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo definen como un ataque dirigido a un grupo específico de usuarios. El atacante infecta sitios que ese grupo visita con frecuencia, para infectar sus equipos y llegar a la red de la organización donde trabajan.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Cómo se ejecuta</h2>
+      <p>El ataque requiere que el atacante investigue un poco. Los pasos:</p>
+      <ul>
+        <li><strong>Investigar:</strong> averiguar qué sitios de terceros visita la organización. Puede ser algo que los empleados hacen todos los días, como pedir el almuerzo en el sitio web de la sandwichería de la zona.</li>
+        <li><strong>Entrar al sitio de terceros:</strong> para eso necesita una vulnerabilidad en ese sitio. Otra opción es enviarle adjuntos por email a la sandwichería, esperar que alguien los abra y, desde la red de la sandwichería, comprometer su sitio web.</li>
+        <li><strong>Envenenar y esperar:</strong> el atacante puede envenenar el agua para todos los que visitan el sitio, pero solo le interesa una conexión: la de la organización, que tarde o temprano va a entrar.</li>
+      </ul>
+      <p>Lo clave es que <strong class="highlight">el atacante no contacta a la víctima</strong>: la víctima llega sola a un sitio en el que ya confía.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 220" role="img" aria-labelledby="abrevadero-titulo abrevadero-desc">
+          <title id="abrevadero-titulo">Watering hole attack</title>
+          <desc id="abrevadero-desc">Arriba, el atacante. Una flecha baja hasta el sitio que visitan los empleados: paso 1, el atacante lo compromete. Abajo, los empleados de techcorp.local. Una flecha continua sube de los empleados al sitio: paso 2, lo visitan. Una flecha punteada baja del sitio a los empleados: paso 3, el sitio les entrega malware.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="31" text-anchor="middle">Atacante</text>
+          <line class="diagram__msg" x1="136" y1="44" x2="136" y2="78"/>
+          <path class="diagram__head" d="M130 70 L136 78 L142 70"/>
+          <text class="diagram__label" x="146" y="66">1. Compromete</text>
+          <rect class="diagram__box" x="18" y="80" width="236" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="103" text-anchor="middle">Sitio que visitan</text>
+          <line class="diagram__msg" x1="96" y1="174" x2="96" y2="118"/>
+          <path class="diagram__head" d="M90 126 L96 118 L102 126"/>
+          <text class="diagram__label" x="88" y="150" text-anchor="end">2. Visitan</text>
+          <line class="diagram__msg diagram__msg--reply" x1="176" y1="116" x2="176" y2="174"/>
+          <path class="diagram__head" d="M170 166 L176 174 L182 166"/>
+          <text class="diagram__label" x="184" y="150">3. Malware</text>
+          <rect class="diagram__box" x="18" y="176" width="236" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="199" text-anchor="middle">Empleados de techcorp.local</text>
+        </svg>
+        <figcaption>El atacante compromete el sitio y espera: son los empleados los que van hacia él.</figcaption>
+      </figure>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agregan que la infección suele llegar por drive-by downloads (una descarga que se instala sin que el usuario lo sepa) o por redirecciones a un sitio malicioso.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Envenenar solo una parte del agua</h2>
+      <p>Un caso real, de enero de 2017: los atacantes lograron envenenar los sitios web de organismos financieros de varios países, entre ellos un regulador financiero, una comisión bancaria y de valores, y un banco estatal.</p>
+      <p>Una vez comprometidos los sitios, agregaron archivos JavaScript maliciosos en los servidores web. Pero fueron muy precisos sobre a quién infectar: no envenenaron toda el agua, solo una parte. <strong class="highlight">Solo las direcciones IP de ciertas organizaciones financieras</strong> recibían los archivos maliciosos; el resto de los visitantes veía el sitio normal, sin código malicioso.</p>
+      <p>Los resultados nunca se hicieron públicos, así que no se sabe si los atacantes lograron el acceso que buscaban. Sí se sabe que infectaron una cantidad considerable de sitios.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Diferencias con phishing e impersonation</h2>
+      <p>Las tres técnicas aprovechan la confianza de la víctima, pero de formas distintas. En el watering hole, <strong class="highlight">la confianza está puesta en el lugar</strong>, no en un mensaje ni en una persona.</p>
+      <table class="matrix-table">
+        <caption>Watering hole frente a otras técnicas</caption>
+        <thead>
+          <tr>
+            <th scope="col">Técnica</th>
+            <th scope="col">Qué hace el atacante</th>
+            <th scope="col">Pista en el enunciado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Watering hole</th>
+            <td data-label="Qué hace el atacante">Compromete un sitio real que la víctima ya visita y espera</td>
+            <td data-label="Pista en el enunciado">Sitio de un tercero, del rubro o muy visitado por el grupo atacado</td>
+          </tr>
+          <tr>
+            <th scope="row">Phishing (ver 02.3)</th>
+            <td data-label="Qué hace el atacante">Contacta a la víctima con un email, SMS o mensaje</td>
+            <td data-label="Pista en el enunciado">Mensaje con un enlace o un adjunto</td>
+          </tr>
+          <tr>
+            <th scope="row">Impersonation (ver 02.4)</th>
+            <td data-label="Qué hace el atacante">Se hace pasar por una persona confiable</td>
+            <td data-label="Pista en el enunciado">«Soy de la mesa de ayuda», «soy el gerente»</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Defensa: defense in depth</h2>
+      <p>No hay una sola medida que prevenga un watering hole attack. Hace falta una defensa en capas, lo que se conoce como <strong class="highlight">defense in depth</strong>: antivirus, firewall, intrusion prevention system (IPS) y otras capas de seguridad, para que si un dispositivo no reconoce algo malicioso, otra capa sí lo haga.</p>
+      <p>Por eso suelen venir juntos el firewall y el IPS. El firewall puede dejar pasar el tráfico, pero cuando ese tráfico llega al IPS, este reconoce que el contenido es malicioso. Por eso la idea de que <span class="error-mark">«con un buen firewall alcanza para frenar un watering hole»</span> es falsa: el tráfico hacia un sitio legítimo y conocido es justamente el que el firewall deja pasar.</p>
+      <p>En el caso de 2017, los visitantes con las direcciones IP elegidas que tenían un antivirus actualizado recibieron un aviso de que se había detectado código malicioso, y el antivirus evitó que se ejecutara en su equipo. Cuantas más capas, más probabilidades de reconocer y bloquear el software malicioso.</p>
+      <p>Distintas fuentes suman otras medidas:</p>
+      <ul>
+        <li>Mantener los sistemas y el software al día con los parches de seguridad y las definiciones del antivirus.</li>
+        <li>Capacitar a los empleados sobre los riesgos de visitar sitios no confiables y las señales de un posible compromiso.</li>
+        <li>Segmentar la red, para limitar el alcance de un ataque, y monitorear la actividad inusual.</li>
+        <li>Auditar regularmente los sitios web propios, para que no se conviertan en el abrevadero de otros.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Los empleados de techcorp.local no hacen clic en enlaces sospechosos ni conectan dispositivos desconocidos. Un atacante compromete el sitio de un proveedor que todos usan a diario y espera. ¿Qué ataque es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un watering hole attack: compromete un sitio que las víctimas ya visitan y espera a que lleguen.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué tiene que hacer el atacante antes de un watering hole attack?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Investigar qué sitios de terceros visita la organización, y después encontrar una forma de entrar a alguno de ellos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un sitio comprometido solo entrega el JavaScript malicioso a las direcciones IP de ciertos bancos; el resto de los visitantes ve el sitio normal. ¿Qué busca el atacante con eso?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Infectar solo a los objetivos que le interesan (envenenar solo una parte del agua) y pasar desapercibido para todos los demás.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El atacante no puede vulnerar el sitio web de la sandwichería, así que le manda adjuntos maliciosos por email para entrar a su red. ¿Sigue siendo un watering hole?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Sí, siempre que lo use para comprometer el sitio que visitan los empleados y esperar. El email es solo la forma de entrar al tercero; el ataque sigue siendo envenenar el abrevadero.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál es la diferencia principal entre un watering hole y un phishing?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En el phishing el atacante contacta a la víctima con un mensaje. En el watering hole no la contacta: compromete un sitio que la víctima ya visita y espera.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál es la MEJOR estrategia para defenderse de un watering hole attack?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Defense in depth: varias capas de seguridad (antivirus, firewall, IPS y otras), porque ninguna medida sola alcanza.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El firewall dejó pasar el tráfico hacia un sitio comprometido, pero el ataque se frenó igual. ¿Qué capa lo detectó con más probabilidad y por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El IPS, que analiza el contenido del tráfico y reconoce que es malicioso, aunque el firewall lo haya permitido. También podría haberlo detenido el antivirus del equipo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué una organización debería auditar sus propios sitios web aunque no sea el objetivo del atacante?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Para que su sitio no se convierta en el abrevadero que un atacante usa contra sus visitantes.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Watering hole</li>
+      <li>Social engineering</li>
+      <li>Sitio de terceros</li>
+      <li>Drive-by download</li>
+      <li>Defense in depth</li>
+      <li>Firewall</li>
+      <li>IPS</li>
+      <li>Antivirus</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.4-sp-impersonation.html">← 02.4 - Impersonation y business email compromise</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
