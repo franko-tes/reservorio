@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Impersonation y business email compromise</title>
+<meta name="description" content="Impersonation: tácticas para ganar confianza, elicitation, identity fraud, business email compromise (BEC) y cómo prevenirlos con verificación.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Impersonation y business email compromise">
+<meta property="og:description" content="Hacerse pasar por otro: tácticas, elicitation, identity fraud, BEC y verificación.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Impersonation y business email compromise",
+  "description": "Impersonation: tácticas para ganar confianza, elicitation, identity fraud, business email compromise (BEC) y cómo prevenirlos con verificación.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 4
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Impersonation y business email compromise</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es impersonation</a></li>
+          <li><a href="#seccion-2">2. Tácticas para ganar confianza</a></li>
+          <li><a href="#seccion-3">3. Elicitation: sacar información</a></li>
+          <li><a href="#seccion-4">4. Identity fraud</a></li>
+          <li><a href="#seccion-5">5. Business email compromise (BEC)</a></li>
+          <li><a href="#seccion-6">6. Cómo prevenirlo</a></li>
+          <li><a href="#seccion-7">7. Cómo distinguir las técnicas</a></li>
+          <li><a href="#seccion-8">8. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es impersonation</h2>
+      <p>El objetivo 2.2 pide <em>explicar los threat vectors y attack surfaces más comunes</em> («Explain common threat vectors and attack surfaces»). Dentro de los human vectors (social engineering), este contenido cubre impersonation y business email compromise.</p>
+      <p>Impersonation es cuando el atacante <strong class="highlight">finge ser alguien que no es</strong>, para que la víctima confíe más en él. Algunos ejemplos de llamadas y mensajes de voz reales de estafa:</p>
+      <ul>
+        <li>Una persona que dice ser de una conocida empresa de software y llama para un «chequeo urgente» de tu computadora, porque encontraron «varios problemas».</li>
+        <li>Un mensaje que dice ser una acción de cobro de un organismo del gobierno y exige tu atención inmediata, con errores de redacción incluidos.</li>
+        <li>Una felicitación por tu «excelente historial de pagos», que te ofrece una tasa de interés del 0 % en todas tus tarjetas de crédito, de alguien que no trabaja para ninguna entidad financiera.</li>
+      </ul>
+      <p>En todos hay un actor y una historia. La identidad falsa hace que la conversación resulte más cómoda, y que la víctima le dé información a alguien «confiable» en lugar de a un desconocido que llama desde afuera.</p>
+      <aside class="callout">
+        <p>Relevante: impersonation y pretexting (ver 02.3) suelen ir juntos, pero no son lo mismo. Impersonation es asumir una identidad falsa; pretexting es la historia inventada que justifica el pedido. Un atacante puede hacerse pasar por la mesa de ayuda (impersonation) y además contar que necesita validar tu cuenta por una auditoría (pretexting).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Tácticas para ganar confianza</h2>
+      <p>La identidad que elige el atacante no es casual: cada una activa un tipo de confianza distinto.</p>
+      <dl class="term-list">
+        <div>
+          <dt>Ser de la misma organización</dt>
+          <dd>El atacante llama diciendo que es de la mesa de ayuda de tu empresa y que hay problemas para resolver en tu equipo. Creer que trabaja en la misma empresa que vos ya le da cierto nivel de confianza.</dd>
+        </div>
+        <div>
+          <dt>Tener un cargo más alto</dt>
+          <dd>Se presenta como el vicepresidente de Finanzas o el responsable de producción. Al mostrarse con un rango superior, espera que le des la información sin pensarlo.</dd>
+        </div>
+        <div>
+          <dt>Abrumar con tecnicismos</dt>
+          <dd>Usa términos complicados o detalles técnicos para que pienses en lo que dice y no en si la llamada es legítima.</dd>
+        </div>
+      </dl>
+      <p>Lo que tienen en común: <strong class="highlight">buscan que respondas sin detenerte a verificar</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Elicitation: sacar información</h2>
+      <p>Uno de los objetivos del atacante es obtener (elicit) de la persona a la que llama un dato o un detalle importante al que normalmente no tendría acceso. Es muy común en el vishing: una llamada con una historia que, al final, lleva a la víctima a dar el número de su tarjeta de crédito, su número de identificación, sus datos bancarios u otra información sensible.</p>
+      <p>El atacante no puede preguntar directamente «¿cuál es tu número de cuenta?». Necesita <strong class="highlight">una historia que haga parecer necesario el dato</strong>: por ejemplo, que hubo un problema al enviar un pago a un tercero y que, para resolverlo, hace falta tu número de cuenta. A lo largo de la historia, la víctima termina confiando y entregando la información.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Identity fraud</h2>
+      <p>Otro uso de la impersonation es el identity fraud: el atacante <strong class="highlight">se hace pasar por vos</strong> usando tu información privada, y es él quien abre las cuentas a tu nombre.</p>
+      <table class="matrix-table">
+        <caption>Usos del identity fraud</caption>
+        <thead>
+          <tr>
+            <th scope="col">Qué hace el atacante</th>
+            <th scope="col">Qué consigue</th>
+            <th scope="col">Qué le queda a la víctima</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Abre una tarjeta de crédito con tus datos y su dirección</th>
+            <td data-label="Qué consigue">La tarjeta le llega a él y compra productos y servicios sin intención de pagar</td>
+            <td data-label="Qué le queda a la víctima">Deudas impagas en su historial crediticio, por una cuenta que supuestamente abrió</td>
+          </tr>
+          <tr>
+            <th scope="row">Abre una cuenta bancaria a tu nombre</th>
+            <td data-label="Qué consigue">Un lugar para guardar el dinero de sus actividades ilegales y, como cliente del banco, la posibilidad de pedir préstamos</td>
+            <td data-label="Qué le queda a la víctima">Préstamos a su nombre, cuyo dinero se llevó el atacante</td>
+          </tr>
+          <tr>
+            <th scope="row">Hace trámites ante organismos del gobierno como si fuera vos</th>
+            <td data-label="Qué consigue">Beneficios a tu nombre; por ejemplo, presenta tu declaración de impuestos y cobra la devolución</td>
+            <td data-label="Qué le queda a la víctima">Se queda sin su devolución, porque el atacante la cobró antes</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Business email compromise (BEC)</h2>
+      <p>En un business email compromise, el atacante usa una cuenta de correo corporativa, tomada o falsificada, y <strong class="highlight">se hace pasar por alguien de confianza</strong> para estafar a la empresa, a sus empleados, a sus clientes o a sus socios. Lo habitual es que pida transferencias de dinero o datos sensibles.</p>
+      <p>Por ejemplo: desde la cuenta real del gerente de Finanzas de techcorp.local llega un correo a un empleado del área. Pide pagar hoy mismo la factura de un proveedor en una cuenta bancaria «nueva». El correo es auténtico en apariencia, porque sale de la cuenta verdadera; lo falso es quien lo escribe.</p>
+      <p>Sus características:</p>
+      <ul>
+        <li><strong>Cuentas suplantadas o tomadas:</strong> el atacante falsifica (spoof) una cuenta corporativa o directamente se apodera de ella, para que el correo parezca legítimo.</li>
+        <li><strong>Motivación financiera:</strong> suele terminar en transferencias de fondos no autorizadas.</li>
+        <li><strong>Mensajes hechos a medida:</strong> usan información específica de la empresa o de la persona atacada.</li>
+        <li><strong>Muchas veces sin malware:</strong> por eso es más difícil de detectar con las herramientas de seguridad habituales.</li>
+      </ul>
+      <p>Para mitigarlo se combinan la capacitación de los empleados y los protocolos de autenticación de email: SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail) y DMARC (Domain-based Message Authentication, Reporting, and Conformance). Estos protocolos sirven contra el correo falsificado: si el atacante tomó la cuenta real, el correo los pasa igual.</p>
+      <aside class="callout">
+        <p>Relevante: BEC es un caso específico de impersonation por correo empresarial, por ejemplo de un ejecutivo o de un proveedor.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Cómo prevenirlo</h2>
+      <ul>
+        <li><strong>No ofrecer información:</strong> si alguien dice ser de la mesa de ayuda y pide tu contraseña para arreglar un problema, probablemente esté buscando información. El equipo de soporte no necesita tu contraseña para acceder a tu sistema. Por eso <span class="error-mark">«si llama la mesa de ayuda, hay que darle la contraseña para que pueda arreglar el equipo»</span> es falso.</li>
+        <li><strong>No dar datos personales</strong> por teléfono, email ni ningún otro medio. Al atacante le sirven tu dirección, tu número de identificación o tu fecha de nacimiento para abrir cuentas a tu nombre.</li>
+        <li><strong>Verificar por tu cuenta:</strong> si creés que el contacto es legítimo pero no te sentís cómodo dando datos, decile que vas a verificarlo, buscá un número de teléfono público y llamá vos para confirmar que es quien dice ser.</li>
+      </ul>
+      <p>La verificación debería ser <strong class="highlight">un proceso normal dentro de la organización</strong>. Nadie debería aceptar una llamada tal como viene, sobre todo si pide información financiera o datos sensibles.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes suman controles técnicos: MFA, para que una credencial robada no alcance para entrar, y el monitoreo de los accesos, para detectar inicios de sesión inusuales.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Cómo distinguir las técnicas</h2>
+      <p>Las técnicas de social engineering suelen aparecer combinadas. Para elegir la mejor respuesta, <strong class="highlight">buscá en qué se apoya el engaño</strong>.</p>
+      <table class="matrix-table">
+        <caption>Impersonation y técnicas cercanas</caption>
+        <thead>
+          <tr>
+            <th scope="col">Técnica</th>
+            <th scope="col">En qué se apoya</th>
+            <th scope="col">Pista en el enunciado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Impersonation</th>
+            <td data-label="En qué se apoya">Una identidad falsa</td>
+            <td data-label="Pista en el enunciado">«Soy de la mesa de ayuda», «soy el vicepresidente»</td>
+          </tr>
+          <tr>
+            <th scope="row">Pretexting</th>
+            <td data-label="En qué se apoya">Una historia inventada</td>
+            <td data-label="Pista en el enunciado">Un problema con un pago, una auditoría urgente</td>
+          </tr>
+          <tr>
+            <th scope="row">Identity fraud</th>
+            <td data-label="En qué se apoya">Hacerse pasar por la víctima, con sus datos</td>
+            <td data-label="Pista en el enunciado">Cuentas, tarjetas o préstamos que la víctima nunca pidió</td>
+          </tr>
+          <tr>
+            <th scope="row">Business email compromise</th>
+            <td data-label="En qué se apoya">Una cuenta de correo corporativa suplantada o tomada</td>
+            <td data-label="Pista en el enunciado">Correo de un ejecutivo o proveedor que pide una transferencia</td>
+          </tr>
+          <tr>
+            <th scope="row">Phishing</th>
+            <td data-label="En qué se apoya">Un mensaje para que hagas clic o entregues datos</td>
+            <td data-label="Pista en el enunciado">Enlace a una página de login falsa</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-8">8. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado recibe una llamada de alguien que dice ser de la mesa de ayuda de techcorp.local y le pide la contraseña para resolver un problema en su equipo. ¿Qué técnica usa y qué debería hacer el empleado?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Impersonation. No debe dar la contraseña, porque soporte no la necesita para acceder a su sistema, y debería verificar la llamada por un canal conocido.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Quien llama se presenta como el vicepresidente de Finanzas y exige un dato con apuro. ¿Qué busca el atacante al usar ese cargo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que la víctima, al ver un rango superior, le dé la información sin pensarlo ni verificar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Durante una llamada, el supuesto técnico usa muchos términos complicados. ¿Para qué sirve esa táctica?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Para que la víctima se concentre en entender lo que dice y no en preguntarse si la llamada es legítima.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una persona descubre en su historial crediticio una tarjeta impaga que nunca pidió. ¿Qué ataque sufrió?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Identity fraud: el atacante abrió la tarjeta con los datos de la víctima y su propia dirección, la del atacante, la usó y no la pagó.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué es elicitation y por qué el atacante necesita una historia para lograrla?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Es obtener de la víctima un dato al que el atacante no tendría acceso. Necesita una historia porque no puede pedir el dato directamente: tiene que hacer que parezca necesario.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante toma la cuenta de correo del gerente de Finanzas y desde ahí pide pagar una factura en una cuenta bancaria nueva. ¿Qué ataque es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Business email compromise (BEC): usa una cuenta corporativa real para hacerse pasar por su dueño y obtener una transferencia.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué un BEC puede pasar desapercibido para las herramientas de seguridad habituales?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque muchas veces no usa malware: es un correo de apariencia legítima que pide una acción.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante dice ser de la mesa de ayuda y cuenta que necesita validar tu cuenta por una auditoría. ¿Qué dos técnicas combina?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Impersonation (la identidad falsa de la mesa de ayuda) y pretexting (la historia de la auditoría).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un proveedor llama para pedir datos financieros y suena legítimo, pero el empleado no está seguro. ¿Qué debería hacer?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Decirle que va a verificar, buscar el número público del proveedor y llamar él para confirmar que el pedido es real.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué tres protocolos de autenticación de email ayudan a mitigar el BEC?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail) y DMARC (Domain-based Message Authentication, Reporting, and Conformance).</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Impersonation</li>
+      <li>Social engineering</li>
+      <li>Elicitation</li>
+      <li>Identity fraud</li>
+      <li>Business email compromise</li>
+      <li>BEC</li>
+      <li>Vishing</li>
+      <li>Pretexting</li>
+      <li>Verificación</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.3-sp-phishing.html">← 02.3 - Phishing, vishing y smishing</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
