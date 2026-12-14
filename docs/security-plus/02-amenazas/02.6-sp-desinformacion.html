@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Misinformation, disinformation y brand impersonation</title>
+<meta name="description" content="Misinformation y disinformation: influence campaigns y cómo se amplifica una noticia falsa en redes sociales. Brand impersonation: sitios que copian marcas conocidas. Resumen de los diez human vectors del objetivo 2.2.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Misinformation, disinformation y brand impersonation">
+<meta property="og:description" content="Influence campaigns, amplificación en redes sociales, sitios que imitan marcas y el resumen de los human vectors.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Misinformation, disinformation y brand impersonation",
+  "description": "Misinformation y disinformation: influence campaigns y cómo se amplifica una noticia falsa en redes sociales. Brand impersonation: sitios que copian marcas conocidas. Resumen de los diez human vectors del objetivo 2.2.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 6
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Misinformation, disinformation y brand impersonation</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué cubre esta página</a></li>
+          <li><a href="#seccion-2">2. Misinformation y disinformation</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Qué son</a></li>
+              <li><a href="#seccion-2-2">2.2. Cómo se amplifica una noticia falsa</a></li>
+              <li><a href="#seccion-2-3">2.3. Cómo se mitiga</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Brand impersonation</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Cómo funciona</a></li>
+              <li><a href="#seccion-3-2">3.2. Cómo se mitiga</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Cómo distinguir las técnicas</a></li>
+          <li><a href="#seccion-5">5. Los diez human vectors del objetivo</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué cubre esta página</h2>
+      <p>El objetivo 2.2 pide <em>explicar los threat vectors y attack surfaces más comunes</em> («Explain common threat vectors and attack surfaces»). Esta página cubre los últimos human vectors (social engineering) de la lista: misinformation/disinformation y brand impersonation.</p>
+      <p>Las dos técnicas manipulan <strong class="highlight">lo que la víctima cree</strong>: que una información falsa es cierta, o que un sitio falso pertenece a una marca que conoce.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Misinformation y disinformation</h2>
+
+      <h3 id="seccion-2-1">2.1. Qué son</h3>
+      <p>Una técnica de social engineering muy efectiva es difundir información incorrecta. No se trata de una diferencia de opinión: misinformation y disinformation contienen datos que son falsos. Suelen estar diseñadas para dividir o confundir a distintos grupos de personas.</p>
+      <p>Se distinguen por la intención:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Misinformation</dt>
+          <dd>Información falsa o inexacta que se difunde, muchas veces sin intención y sin malicia: por error o por un malentendido. Aun así, si alguien actúa en base a ella, puede generar problemas de seguridad.</dd>
+        </div>
+        <div>
+          <dt>Disinformation</dt>
+          <dd>Información falsa que se difunde a propósito, para engañar, manipular o causar daño. Suele ser planificada y coordinada, con varios actores, y buscar una ventaja política, económica o competitiva.</dd>
+        </div>
+      </dl>
+      <p>Se ve mucho en las influence campaigns: campañas en redes sociales sobre temas políticos o sociales. Hay casos documentados en los que un gobierno extranjero (nation-state) genera divisiones dentro de otra población. El objetivo puede ser:</p>
+      <ul>
+        <li>Convencer a la gente de algo que no es cierto.</li>
+        <li>Distraer de algo que sí es cierto y que perjudicaría a ese nation-state.</li>
+      </ul>
+      <p>Puede llegar por sitios web o por publicidad, y las redes sociales son el lugar perfecto para empezar a difundirla.</p>
+
+      <h3 id="seccion-2-2">2.2. Cómo se amplifica una noticia falsa</h3>
+      <p>Los atacantes saben usar las redes sociales y sus herramientas para crear artículos y después compartirlos y darles like, hasta ponerlos frente a la mayor cantidad de gente posible. El proceso típico:</p>
+      <ul>
+        <li><strong>Cuentas falsas:</strong> el atacante crea muchas cuentas de usuarios que no son personas reales. Todas le pertenecen.</li>
+        <li><strong>Publicación:</strong> con una de esas cuentas crea el contenido y lo publica en una red social.</li>
+        <li><strong>Amplificación:</strong> con las demás cuentas le da like, lo comparte y lo sigue, para llevar el mensaje a un grupo más grande.</li>
+        <li><strong>El algoritmo:</strong> la red social detecta que la publicación recibe likes y se comparte, y se la muestra a más personas.</li>
+        <li><strong>Usuarios reales:</strong> personas de verdad la ven y la comparten con sus conocidos.</li>
+        <li><strong>Medios masivos:</strong> cuando la información se vuelve popular, los medios publican sus propias notas sobre algo que fue falso desde el principio.</li>
+      </ul>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 288" role="img" aria-labelledby="amplificacion-titulo amplificacion-desc">
+          <title id="amplificacion-titulo">Cómo se amplifica una noticia falsa</title>
+          <desc id="amplificacion-desc">Seis pasos en vertical, unidos por flechas: 1, cuentas falsas; 2, el atacante publica el contenido; 3, likes y shares de las cuentas falsas; 4, el algoritmo lo difunde; 5, usuarios reales lo comparten; 6, lo cubren los medios.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="29" text-anchor="middle">1. Cuentas falsas</text>
+          <line class="diagram__msg" x1="136" y1="40" x2="136" y2="55"/>
+          <path class="diagram__head" d="M130 49 L136 55 L142 49"/>
+          <rect class="diagram__box" x="18" y="56" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="77" text-anchor="middle">2. Publica el contenido</text>
+          <line class="diagram__msg" x1="136" y1="88" x2="136" y2="103"/>
+          <path class="diagram__head" d="M130 97 L136 103 L142 97"/>
+          <rect class="diagram__box" x="18" y="104" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="125" text-anchor="middle">3. Likes y shares falsos</text>
+          <line class="diagram__msg" x1="136" y1="136" x2="136" y2="151"/>
+          <path class="diagram__head" d="M130 145 L136 151 L142 145"/>
+          <rect class="diagram__box" x="18" y="152" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="173" text-anchor="middle">4. El algoritmo lo difunde</text>
+          <line class="diagram__msg" x1="136" y1="184" x2="136" y2="199"/>
+          <path class="diagram__head" d="M130 193 L136 199 L142 193"/>
+          <rect class="diagram__box" x="18" y="200" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="221" text-anchor="middle">5. Usuarios reales comparten</text>
+          <line class="diagram__msg" x1="136" y1="232" x2="136" y2="247"/>
+          <path class="diagram__head" d="M130 241 L136 247 L142 241"/>
+          <rect class="diagram__box" x="18" y="248" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="269" text-anchor="middle">6. Lo cubren los medios</text>
+        </svg>
+        <figcaption>Los pasos 1 a 3 son del atacante; desde el 4, la difusión la hacen el algoritmo y personas reales.</figcaption>
+      </figure>
+      <p>Lo que hace efectivo el proceso es que <strong class="highlight">el atacante solo arranca la difusión</strong>: el resto lo hacen el algoritmo y personas reales. Por la intención, lo que publica el atacante es disinformation; cuando los usuarios reales lo comparten creyendo que es cierto, para ellos es misinformation.</p>
+
+      <h3 id="seccion-2-3">2.3. Cómo se mitiga</h3>
+      <p>Las medidas principales:</p>
+      <ul>
+        <li><strong>Educación en medios:</strong> enseñar a evaluar las fuentes con sentido crítico y a distinguir las confiables de las que no lo son.</li>
+        <li><strong>Verificar antes de compartir o de actuar:</strong> usar herramientas y servicios de fact-checking.</li>
+        <li><strong>Security awareness:</strong> explicar los riesgos de seguridad que trae la información falsa, como hacer clic en enlaces sospechosos o descargar archivos sin verificar.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Brand impersonation</h2>
+
+      <h3 id="seccion-3-1">3.1. Cómo funciona</h3>
+      <p>Otra técnica de social engineering es aprovechar marcas conocidas: nombres de empresas que casi todos reconocen al instante, como una cadena de comida rápida o una marca de gaseosas.</p>
+      <ul>
+        <li>Los atacantes crean cientos o incluso miles de sitios con el nombre de esa marca.</li>
+        <li>Los buscadores indexan esos sitios.</li>
+        <li>Quien busca la marca puede terminar en uno de los sitios falsos, creyendo que entra al legítimo.</li>
+        <li>Ahí aparece un mensaje emergente o una imagen: «ganaste», una oferta especial, un software para descargar.</li>
+        <li>El software no es legítimo: probablemente trae malware que infecta el equipo. Puede mostrar publicidad, rastrear los sitios que visitás o sacar datos del equipo y entregárselos al atacante.</li>
+      </ul>
+      <p>Funciona porque <strong class="highlight">la víctima confía en la marca</strong>, no en el sitio. Distintas fuentes agregan que los atacantes copian logos, estilos y otros elementos visuales de la marca, tanto en sitios falsos como en emails de phishing. Además, a diferencia de un ataque dirigido, apunta a un público amplio: cualquiera que reconozca la marca.</p>
+
+      <h3 id="seccion-3-2">3.2. Cómo se mitiga</h3>
+      <p>Las medidas principales, desde el lado de la empresa cuya marca se imita:</p>
+      <ul>
+        <li><strong>Brand monitoring:</strong> vigilar internet en busca de usos no autorizados de la marca, incluidos registros de dominios y cuentas en redes sociales.</li>
+        <li><strong>Informar al público</strong> cómo reconocer las comunicaciones y los sitios legítimos.</li>
+        <li><strong>Seguridad interna sólida:</strong> controles que eviten filtraciones de datos, que le darían credibilidad a quien imita la marca.</li>
+        <li><strong>Tener un plan de respuesta</strong> para actuar rápido ante una suplantación, incluidas acciones legales si hacen falta.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Cómo distinguir las técnicas</h2>
+      <p>Brand impersonation se confunde fácilmente con otras técnicas que también usan un sitio web. La pregunta clave es <strong class="highlight">si el sitio es falso o es real y fue comprometido</strong>. Por eso la idea de que <span class="error-mark">«brand impersonation y watering hole son lo mismo, porque los dos usan un sitio web»</span> es falsa.</p>
+      <table class="matrix-table">
+        <caption>Brand impersonation y técnicas cercanas</caption>
+        <thead>
+          <tr>
+            <th scope="col">Técnica</th>
+            <th scope="col">Qué hace el atacante</th>
+            <th scope="col">Pista en el enunciado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Brand impersonation</th>
+            <td data-label="Qué hace el atacante">Crea sitios falsos que copian una marca conocida</td>
+            <td data-label="Pista en el enunciado">Logo y nombre de la marca, se llega desde el buscador, «ganaste un premio»</td>
+          </tr>
+          <tr>
+            <th scope="row">Typosquatting (ver 02.3)</th>
+            <td data-label="Qué hace el atacante">Usa un dominio casi igual al real</td>
+            <td data-label="Pista en el enunciado">Una letra de más, de menos o cambiada</td>
+          </tr>
+          <tr>
+            <th scope="row">Watering hole (ver 02.5)</th>
+            <td data-label="Qué hace el atacante">Compromete un sitio real que la víctima ya visita</td>
+            <td data-label="Pista en el enunciado">El sitio legítimo de un tercero empezó a infectar a sus visitantes</td>
+          </tr>
+          <tr>
+            <th scope="row">Impersonation (ver 02.4)</th>
+            <td data-label="Qué hace el atacante">Se hace pasar por una persona</td>
+            <td data-label="Pista en el enunciado">«Soy de la mesa de ayuda», «soy el gerente»</td>
+          </tr>
+          <tr>
+            <th scope="row">Disinformation</th>
+            <td data-label="Qué hace el atacante">Difunde a propósito información falsa</td>
+            <td data-label="Pista en el enunciado">Cuentas falsas, redes sociales, temas políticos o sociales</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Los diez human vectors del objetivo</h2>
+      <p>Con esta página quedan cubiertos todos los human vectors del objetivo 2.2. Para una pregunta, <strong class="highlight">buscá primero el canal y después el engaño</strong>.</p>
+      <table class="matrix-table">
+        <caption>Human vectors/social engineering del objetivo 2.2</caption>
+        <thead>
+          <tr>
+            <th scope="col">Human vector</th>
+            <th scope="col">En una frase</th>
+            <th scope="col">Página</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Phishing</th>
+            <td data-label="En una frase">Mensaje que te hace creer que algo es real para que entregues datos</td>
+            <td data-label="Página">02.3</td>
+          </tr>
+          <tr>
+            <th scope="row">Vishing</th>
+            <td data-label="En una frase">Phishing por llamada telefónica</td>
+            <td data-label="Página">02.3</td>
+          </tr>
+          <tr>
+            <th scope="row">Smishing</th>
+            <td data-label="En una frase">Phishing por SMS</td>
+            <td data-label="Página">02.3</td>
+          </tr>
+          <tr>
+            <th scope="row">Misinformation/disinformation</th>
+            <td data-label="En una frase">Información falsa: sin intención o a propósito</td>
+            <td data-label="Página">02.6</td>
+          </tr>
+          <tr>
+            <th scope="row">Impersonation</th>
+            <td data-label="En una frase">Hacerse pasar por otra persona</td>
+            <td data-label="Página">02.4</td>
+          </tr>
+          <tr>
+            <th scope="row">Business email compromise</th>
+            <td data-label="En una frase">Usar una cuenta de correo corporativa para pedir dinero o datos</td>
+            <td data-label="Página">02.4</td>
+          </tr>
+          <tr>
+            <th scope="row">Pretexting</th>
+            <td data-label="En una frase">Una historia inventada que justifica el pedido</td>
+            <td data-label="Página">02.3</td>
+          </tr>
+          <tr>
+            <th scope="row">Watering hole</th>
+            <td data-label="En una frase">Comprometer un sitio que la víctima ya visita</td>
+            <td data-label="Página">02.5</td>
+          </tr>
+          <tr>
+            <th scope="row">Brand impersonation</th>
+            <td data-label="En una frase">Sitios falsos que copian una marca conocida</td>
+            <td data-label="Página">02.6</td>
+          </tr>
+          <tr>
+            <th scope="row">Typosquatting</th>
+            <td data-label="En una frase">Un dominio casi igual al real</td>
+            <td data-label="Página">02.3</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué diferencia a misinformation de una diferencia de opinión?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que contiene datos que son falsos, no un punto de vista distinto.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado comparte en el chat de Empleados una noticia falsa que leyó, convencido de que es cierta. ¿Misinformation o disinformation?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Misinformation: difunde información falsa sin intención de engañar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un gobierno extranjero crea cientos de cuentas falsas para difundir en redes sociales una noticia falsa sobre un tema político de otro país. ¿Qué es y cómo se llama este tipo de campaña?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Disinformation, porque la difusión es intencional, como parte de una influence campaign.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Para qué usa el atacante sus propias cuentas falsas después de publicar el contenido?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Para darle likes, compartirlo y seguirlo, de modo que el algoritmo de la red social detecte la actividad y se lo muestre a más gente.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un usuario busca una marca de gaseosas en un buscador, entra a un sitio con su logo y aparece un mensaje: «¡Ganaste! Descargá este programa». ¿Qué técnica es y qué riesgo corre si descarga el programa?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Brand impersonation. El programa probablemente sea malware que muestre publicidad, rastree su navegación o saque datos del equipo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El sitio legítimo de un proveedor empezó a infectar a sus visitantes. ¿Es brand impersonation?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. El sitio es real y fue comprometido: es un watering hole. En brand impersonation el sitio es falso y copia la marca.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué medida puede tomar la empresa cuya marca se está imitando para detectar los sitios falsos?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Brand monitoring: vigilar internet en busca de usos no autorizados de la marca, como dominios registrados y cuentas en redes sociales.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un correo llega desde soporte@techcrop.local. ¿Brand impersonation o typosquatting?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Typosquatting: la pista es el dominio casi igual a techcorp.local, con dos letras invertidas.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Misinformation</li>
+      <li>Disinformation</li>
+      <li>Influence campaign</li>
+      <li>Social media</li>
+      <li>Brand impersonation</li>
+      <li>Brand monitoring</li>
+      <li>Social engineering</li>
+      <li>Human vectors</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.5-sp-watering-hole.html">← 02.5 - Watering hole attack</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
