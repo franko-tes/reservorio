@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Memory injection</title>
+<meta name="description" content="Memory injection: por qué el malware necesita estar en memoria, cómo se inyecta en un proceso legítimo para esconderse y heredar sus permisos, y cómo funciona la DLL injection.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Memory injection">
+<meta property="og:description" content="Malware dentro de un proceso legítimo: inyección en memoria, permisos heredados y DLL injection.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Memory injection",
+  "description": "Memory injection: por qué el malware necesita estar en memoria, cómo se inyecta en un proceso legítimo para esconderse y heredar sus permisos, y cómo funciona la DLL injection.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 7
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Memory injection</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es memory injection</a></li>
+          <li><a href="#seccion-2">2. Todo corre en memoria</a></li>
+          <li><a href="#seccion-3">3. Inyectarse en un proceso existente</a></li>
+          <li><a href="#seccion-4">4. DLL injection</a></li>
+          <li><a href="#seccion-5">5. Cómo se mitiga</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es memory injection</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Dentro de las vulnerabilidades de aplicaciones (application), esta página cubre memory injection.</p>
+      <p>Una vulnerabilidad es una debilidad de un sistema que un threat actor puede aprovechar para obtener acceso no autorizado o realizar acciones no autorizadas.</p>
+      <p>Memory injection es cuando el atacante <strong class="highlight">mete código malicioso en la memoria de un proceso que ya está corriendo</strong>. En lugar de ejecutar su programa por separado, de forma visible, el proceso legítimo termina ejecutando instrucciones que no eran suyas.</p>
+      <aside class="callout">
+        <p>Relevante: es una vulnerabilidad de aplicación, no una técnica de social engineering. El foco está en meter código en memoria, no en engañar a una persona.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Todo corre en memoria</h2>
+      <p>En una computadora no se ejecuta nada si no se carga desde el disco, corre en la memoria y lo procesa la CPU. Todo el software que usás corre en memoria, así que <strong class="highlight">el malware también tiene que llegar a la memoria</strong> para poder funcionar.</p>
+      <p>En la memoria hay muchos elementos en ejecución: las DLL (Dynamic-Link Libraries) de Windows, threads, buffers, funciones de administración de memoria y otros. Cualquiera de ellos puede ser el lugar donde el malware intenta meterse.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Inyectarse en un proceso existente</h2>
+      <p>El malware tiene dos opciones para correr en un equipo:</p>
+      <ul>
+        <li>Correr como un proceso propio en memoria.</li>
+        <li>Buscar un proceso que ya existe e inyectarse dentro de él.</li>
+      </ul>
+      <p>Cada proceso que corre en memoria ocupa un espacio que va desde una dirección inicial hasta una dirección final. Para inyectar malware en ese proceso, hay que meterlo en algún lugar entre esas dos direcciones.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 228" role="img" aria-labelledby="proceso-titulo proceso-desc">
+          <title id="proceso-titulo">Malware inyectado en un proceso</title>
+          <desc id="proceso-desc">Un rectángulo representa el espacio de memoria de un proceso legítimo, desde la dirección inicial, arriba, hasta la dirección final, abajo. En el medio, un recuadro con borde punteado contiene el malware inyectado, dentro de los límites del proceso.</desc>
+          <text class="diagram__label" x="18" y="20">Dirección inicial</text>
+          <rect class="diagram__box" x="18" y="28" width="236" height="168" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="62" text-anchor="middle">Proceso legítimo</text>
+          <rect class="diagram__box diagram__box--off" x="42" y="88" width="188" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="117" text-anchor="middle">Malware inyectado</text>
+          <text class="diagram__boxlabel" x="136" y="172" text-anchor="middle">Proceso legítimo</text>
+          <text class="diagram__label" x="18" y="220">Dirección final</text>
+        </svg>
+        <figcaption>El código inyectado (borde punteado) queda entre la dirección inicial y la final del proceso, como si fuera parte de él.</figcaption>
+      </figure>
+      <p>Inyectarse le da al malware dos ventajas:</p>
+      <ul>
+        <li><strong>Evitar la detección:</strong> el anti-malware que solo busca procesos maliciosos no lo encuentra, porque no hay un proceso malicioso: está escondido dentro de uno legítimo.</li>
+        <li><strong>Heredar los permisos:</strong> el malware tiene los mismos derechos y permisos que el proceso en el que se inyectó. Si el proceso tiene más permisos de los que tiene el atacante, es una forma muy fácil de lograr privilege escalation, es decir, permisos más altos que los que tendría normalmente en ese sistema.</li>
+      </ul>
+      <p>La clave para el examen: el malware inyectado <strong class="highlight">corre con los permisos del proceso que lo aloja</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. DLL injection</h2>
+      <p>Una de las formas más comunes de memory injection es la DLL injection. Una DLL (Dynamic-Link Library) es, en la práctica, un tipo de ejecutable que muchos procesos y aplicaciones distintos pueden usar.</p>
+      <p>El atacante quiere que su DLL corra como parte de un proceso objetivo, aunque esa DLL no sea parte de la aplicación. Implementarlo es relativamente fácil:</p>
+      <ul>
+        <li><strong>Instalar la DLL maliciosa</strong> en algún almacenamiento al que el sistema tenga acceso.</li>
+        <li><strong>Apuntar el proceso a esa DLL:</strong> poner dentro del proceso objetivo la ruta, o un enlace a la ruta, donde está la DLL maliciosa.</li>
+        <li><strong>Esperar:</strong> mientras se ejecuta, el proceso llega al punto en que necesita usar esa DLL. Va al disco, toma la DLL maliciosa y la carga en memoria.</li>
+      </ul>
+      <p>Desde ese momento, <strong class="highlight">el malware corre dentro del proceso legítimo</strong>, con sus permisos y sin un proceso propio que lo delate.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Cómo se mitiga</h2>
+      <p>Memory injection aprovecha vulnerabilidades que permiten ejecutar código arbitrario, y se corrige con <strong class="highlight">prácticas de programación segura</strong>, como el input validation.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo clasifican distinto. Una incluye la buffer overflow entre los ejemplos de memory injection, junto con la code injection y la DLL injection; otra las trata como vulnerabilidades separadas. El objetivo lista memory injection y buffer overflow como ítems distintos.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué el malware tiene que llegar a la memoria para funcionar?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque en una computadora nada se ejecuta si no se carga desde el disco, corre en la memoria y lo procesa la CPU.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un anti-malware que busca procesos maliciosos no detecta nada, pero un proceso legítimo está ejecutando instrucciones que no son suyas. ¿Qué técnica usó el atacante?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Memory injection: el malware se inyectó dentro de un proceso existente en lugar de correr como un proceso propio.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El malware se inyecta en un proceso que corre con permisos de administrador. ¿Con qué permisos corre el malware?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Con los mismos del proceso: permisos de administrador. Es una forma de privilege escalation.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Entre qué límites tiene que quedar el código para estar inyectado en un proceso?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Entre la dirección inicial y la dirección final del espacio de memoria del proceso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué es una DLL y por qué es un buen blanco para un atacante?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una Dynamic-Link Library: un tipo de ejecutable que muchos procesos y aplicaciones pueden usar. Si un proceso carga una DLL maliciosa, el código corre dentro de ese proceso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En una DLL injection, ¿qué pone el atacante dentro del proceso objetivo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>La ruta, o un enlace a la ruta, donde guardó la DLL maliciosa. Cuando el proceso necesita la DLL, la busca en el disco y la carga en memoria.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Memory injection es una técnica de social engineering?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. Es una vulnerabilidad de aplicación: el foco está en meter código en la memoria, no en engañar a una persona.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué práctica de programación segura ayuda a corregir las vulnerabilidades que permiten la memory injection?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El input validation, como parte de las prácticas de programación segura.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Application</li>
+      <li>Memory injection</li>
+      <li>Proceso</li>
+      <li>Privilege escalation</li>
+      <li>DLL</li>
+      <li>DLL injection</li>
+      <li>Input validation</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.6-sp-desinformacion.html">← 02.6 - Misinformation, disinformation y brand impersonation</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
