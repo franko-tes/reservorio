@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Buffer overflow</title>
+<meta name="description" content="Buffer overflow: escribir más datos de los que un buffer admite, por qué es difícil de explotar, un ejemplo paso a paso de privilege escalation y cómo se previene con bounds checking.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Buffer overflow">
+<meta property="og:description" content="Datos que desbordan un buffer y pisan la memoria vecina: explotación, un ejemplo de privilege escalation y bounds checking.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Buffer overflow",
+  "description": "Buffer overflow: escribir más datos de los que un buffer admite, por qué es difícil de explotar, un ejemplo paso a paso de privilege escalation y cómo se previene con bounds checking.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 8
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Buffer overflow</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un buffer overflow</a></li>
+          <li><a href="#seccion-2">2. Por qué no es fácil de explotar</a></li>
+          <li><a href="#seccion-3">3. Ejemplo: privilege escalation</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. El escenario</a></li>
+              <li><a href="#seccion-3-2">3.2. El desborde</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Cómo se previene</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un buffer overflow</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Dentro de las vulnerabilidades de aplicaciones (application), esta página cubre buffer overflow.</p>
+      <p>Un buffer es un espacio de memoria reservado para guardar un dato. En un buffer overflow, el atacante logra <strong class="highlight">escribir más de lo esperado en un área de memoria</strong>, y lo que sobra se desborda hacia el área vecina.</p>
+      <p>Normalmente el desarrollador hace bounds checking: controla que quien escribe en esa sección de memoria escriba solo lo que corresponde (por ejemplo, 8 bytes) y nada más. Los atacantes recorren cada parte de una aplicación probando buffer overflows, para ver si pueden cambiar la forma en que la aplicación debería funcionar.</p>
+      <aside class="callout">
+        <p>Relevante: buffer overflow y memory injection (ver 02.7) son ítems distintos del objetivo. En memory injection el atacante mete código en un proceso que ya está corriendo; en buffer overflow, el problema es que la aplicación controla mal los límites del buffer y deja que los datos de más pisen la memoria vecina.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Por qué no es fácil de explotar</h2>
+      <p>Encontrar un buffer overflow no alcanza. Agregar información de más en la memoria puede tener efectos inesperados:</p>
+      <ul>
+        <li><strong>Que se caiga todo:</strong> el desborde puede hacer que la aplicación, o el sistema entero, deje de funcionar.</li>
+        <li><strong>Que la aplicación haga algo útil para el atacante:</strong> para eso necesita el desborde justo, en el área de memoria justa y con la información justa. En algunos casos, eso le permite ejecutar su propio código.</li>
+      </ul>
+      <p>Lo que busca el atacante es un buffer overflow <strong class="highlight">que se pueda repetir siempre</strong> y que siempre le dé la misma ventaja.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Ejemplo: privilege escalation</h2>
+      <p>En este ejemplo, el atacante usa un buffer overflow para obtener permisos de administrador en una aplicación.</p>
+
+      <h3 id="seccion-3-1">3.1. El escenario</h3>
+      <p>Hay dos variables en memoria, una al lado de la otra:</p>
+      <ul>
+        <li><strong>Variable A:</strong> tiene lugar para 8 bytes y todavía no se escribió nada (está toda en 0).</li>
+        <li><strong>Variable B:</strong> ocupa 2 bytes y ya tiene un valor: 1979 en decimal. Esa variable define qué permisos tiene el usuario en la aplicación.</li>
+      </ul>
+      <table class="matrix-table">
+        <caption>Permisos según el valor de la variable B</caption>
+        <thead>
+          <tr>
+            <th scope="col">Valor de B</th>
+            <th scope="col">Permisos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Menos de 2000</th>
+            <td data-label="Permisos">Usuario o invitado (guest)</td>
+          </tr>
+          <tr>
+            <th scope="row">Más de 24 000</th>
+            <td data-label="Permisos">Administrador</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Normalmente, la variable B no se puede cambiar desde la aplicación. Pero el atacante encontró una vulnerabilidad en la variable A que le permite hacer un buffer overflow.</p>
+
+      <h3 id="seccion-3-2">3.2. El desborde</h3>
+      <p>El atacante sabe que puede escribir 9 bytes en la variable A: los primeros 8 la llenan y el último se desborda en la variable B. Elige escribir la palabra «excessive», que tiene nueve letras:</p>
+      <ul>
+        <li>Las primeras ocho letras («excessiv») quedan en la variable A.</li>
+        <li>La novena, la «e», que en hexadecimal es 65, se guarda como el primer byte de la variable B.</li>
+      </ul>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 252" role="img" aria-labelledby="desborde-titulo desborde-desc">
+          <title id="desborde-titulo">Buffer overflow de la variable A en la variable B</title>
+          <desc id="desborde-desc">Antes: la variable A tiene 8 bytes en 00 y la variable B tiene 2 bytes, 07 y BB en hexadecimal, que equivalen a 1979: permisos de usuario. Después: la palabra excessive llena los 8 bytes de A con e, x, c, e, s, s, i, v, y la novena letra, e (65 en hexadecimal), queda en el primer byte de B. B pasa a valer 65 00 en hexadecimal, 25 856: permisos de administrador.</desc>
+          <text class="diagram__actor" x="8" y="20">Antes</text>
+          <text class="diagram__boxlabel" x="104" y="40" text-anchor="middle">Variable A (8 bytes)</text>
+          <text class="diagram__boxlabel" x="232" y="40" text-anchor="middle">B</text>
+          <rect class="diagram__box" x="8" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="20" y="67" text-anchor="middle">00</text>
+          <rect class="diagram__box" x="32" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="44" y="67" text-anchor="middle">00</text>
+          <rect class="diagram__box" x="56" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="68" y="67" text-anchor="middle">00</text>
+          <rect class="diagram__box" x="80" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="92" y="67" text-anchor="middle">00</text>
+          <rect class="diagram__box" x="104" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="116" y="67" text-anchor="middle">00</text>
+          <rect class="diagram__box" x="128" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="140" y="67" text-anchor="middle">00</text>
+          <rect class="diagram__box" x="152" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="164" y="67" text-anchor="middle">00</text>
+          <rect class="diagram__box" x="176" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="188" y="67" text-anchor="middle">00</text>
+          <rect class="diagram__box" x="208" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="220" y="67" text-anchor="middle">07</text>
+          <rect class="diagram__box" x="232" y="48" width="24" height="28"/>
+          <text class="diagram__label" x="244" y="67" text-anchor="middle">BB</text>
+          <text class="diagram__boxlabel" x="8" y="100">B = 1979: usuario</text>
+          <text class="diagram__actor" x="8" y="136">Después</text>
+          <text class="diagram__boxlabel" x="104" y="156" text-anchor="middle">Variable A (8 bytes)</text>
+          <text class="diagram__boxlabel" x="232" y="156" text-anchor="middle">B</text>
+          <rect class="diagram__box" x="8" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="20" y="183" text-anchor="middle">65</text>
+          <rect class="diagram__box" x="32" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="44" y="183" text-anchor="middle">78</text>
+          <rect class="diagram__box" x="56" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="68" y="183" text-anchor="middle">63</text>
+          <rect class="diagram__box" x="80" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="92" y="183" text-anchor="middle">65</text>
+          <rect class="diagram__box" x="104" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="116" y="183" text-anchor="middle">73</text>
+          <rect class="diagram__box" x="128" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="140" y="183" text-anchor="middle">73</text>
+          <rect class="diagram__box" x="152" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="164" y="183" text-anchor="middle">69</text>
+          <rect class="diagram__box" x="176" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="188" y="183" text-anchor="middle">76</text>
+          <rect class="diagram__box" x="208" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="220" y="183" text-anchor="middle">65</text>
+          <rect class="diagram__box" x="232" y="164" width="24" height="28"/>
+          <text class="diagram__label" x="244" y="183" text-anchor="middle">00</text>
+          <text class="diagram__label" x="20" y="212" text-anchor="middle">e</text>
+          <text class="diagram__label" x="44" y="212" text-anchor="middle">x</text>
+          <text class="diagram__label" x="68" y="212" text-anchor="middle">c</text>
+          <text class="diagram__label" x="92" y="212" text-anchor="middle">e</text>
+          <text class="diagram__label" x="116" y="212" text-anchor="middle">s</text>
+          <text class="diagram__label" x="140" y="212" text-anchor="middle">s</text>
+          <text class="diagram__label" x="164" y="212" text-anchor="middle">i</text>
+          <text class="diagram__label" x="188" y="212" text-anchor="middle">v</text>
+          <text class="diagram__label" x="220" y="212" text-anchor="middle">e</text>
+          <text class="diagram__boxlabel" x="8" y="244">B = 25 856: administrador</text>
+        </svg>
+        <figcaption>La novena letra no entra en A y pisa el primer byte de B. Los valores están en hexadecimal.</figcaption>
+      </figure>
+      <p>El desborde cambió el valor de la variable B: ahora vale 25 856. Como cualquier valor mayor a 24 000 da permisos de administrador, el atacante consiguió <strong class="highlight">permisos elevados sin tener credenciales de administrador</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: 1979 en decimal es 07 BB en hexadecimal, y 25 856 es 65 00. Para llegar a ese valor, además de la «e» en el primer byte, el segundo byte de B tiene que quedar en 00. En el ejemplo clásico eso ocurre porque la cadena de texto termina con un byte nulo (00): es un décimo byte, que también se desborda y pisa el segundo byte de B.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Cómo se previene</h2>
+      <p>La defensa principal es la que el atacante busca saltear: <strong class="highlight">el bounds checking</strong>. Antes de escribir un dato en un buffer, la aplicación tiene que controlar que su longitud no supere el espacio disponible.</p>
+      <p>Distintas fuentes agregan que esto forma parte de las buenas prácticas de programación, y que los buffer overflows se suelen detectar durante un vulnerability scan.</p>
+      <p>Por eso la idea de que <span class="error-mark">«un buffer overflow se produce por una falla de autenticación»</span> es falsa: el problema es que entran más datos de los que el buffer admite, sin que nadie controle su tamaño.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué pasa con los datos que no entran en un buffer durante un buffer overflow?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Se desbordan y sobrescriben el área de memoria vecina.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué control hace normalmente el desarrollador para evitar un buffer overflow?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Bounds checking: verificar que en esa sección de memoria se escriba solo la cantidad de datos esperada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante encuentra un buffer overflow, pero cada vez que lo prueba la aplicación se cae. ¿Por qué todavía no le sirve?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque lo que busca es un buffer overflow repetible que siempre le dé una ventaja, como cambiar el funcionamiento de la aplicación, no solo provocar una caída.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En el ejemplo, ¿cuántos bytes escribe el atacante en la variable A y qué pasa con el último?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Escribe 9 bytes en una variable de 8: los primeros 8 llenan A y el noveno se desborda en el primer byte de la variable B.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Después del desborde, la variable B pasa de 1979 a 25 856. ¿Qué consigue el atacante?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Permisos de administrador, porque cualquier valor mayor a 24 000 los otorga. Es una privilege escalation sin credenciales de administrador.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un formulario de una aplicación de techcorp.local acepta un nombre de cualquier longitud y lo guarda en un buffer de tamaño fijo. ¿Qué vulnerabilidad puede tener y qué falta?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Buffer overflow. Falta controlar la longitud del dato antes de escribirlo en el buffer (bounds checking).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál es la diferencia entre buffer overflow y memory injection?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En buffer overflow, los datos de más desbordan un buffer y pisan memoria vecina por falta de control de límites. En memory injection, el atacante mete código en la memoria de un proceso que ya está corriendo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué dos resultados puede tener un buffer overflow?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que la aplicación o el sistema se caiga, o que la aplicación haga algo que le da una ventaja al atacante, como elevar sus permisos.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Application</li>
+      <li>Buffer overflow</li>
+      <li>Buffer</li>
+      <li>Bounds checking</li>
+      <li>Privilege escalation</li>
+      <li>Vulnerability scan</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.7-sp-memory-injection.html">← 02.7 - Memory injection</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
