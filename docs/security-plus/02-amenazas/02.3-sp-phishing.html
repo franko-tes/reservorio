@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Phishing, vishing y smishing</title>
+<meta name="description" content="Phishing como social engineering: cómo funciona, cómo reconocerlo, typosquatting, pretexting, vishing, smishing y las mitigaciones principales.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Phishing, vishing y smishing">
+<meta property="og:description" content="Cómo funciona y cómo se reconoce un phishing, con typosquatting, pretexting, vishing y smishing.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Phishing, vishing y smishing",
+  "description": "Phishing como social engineering: cómo funciona, cómo reconocerlo, typosquatting, pretexting, vishing, smishing y las mitigaciones principales.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 3
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Phishing, vishing y smishing</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.2</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es phishing</a></li>
+          <li><a href="#seccion-2">2. Cómo funciona un ataque</a></li>
+          <li><a href="#seccion-3">3. Cómo reconocerlo</a></li>
+          <li><a href="#seccion-4">4. Técnicas de engaño</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Typosquatting</a></li>
+              <li><a href="#seccion-4-2">4.2. Pretexting</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Variantes por canal</a>
+            <ol>
+              <li><a href="#seccion-5-1">5.1. Vishing</a></li>
+              <li><a href="#seccion-5-2">5.2. Smishing</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-6">6. Mitigaciones</a></li>
+          <li><a href="#seccion-7">7. Cómo identificar la técnica en una pregunta</a></li>
+          <li><a href="#seccion-8">8. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es phishing</h2>
+      <p>El objetivo 2.2 pide <em>explicar los threat vectors y attack surfaces más comunes</em> («Explain common threat vectors and attack surfaces»). Dentro de los human vectors (social engineering), este contenido cubre phishing, vishing, smishing, typosquatting y pretexting.</p>
+      <p>Phishing es social engineering que usa distintos medios de comunicación para hacerte creer que algo es real cuando no lo es. Suele llegar por email, mensaje de texto u otro canal, y busca que <strong class="highlight">entregues información que normalmente sería privada</strong>: un usuario y contraseña, o datos personales.</p>
+      <p>Funciona porque tendemos a confiar en el correo y, por eso, a hacer clic en los enlaces que trae. Los objetivos más comunes de un phishing son:</p>
+      <ul>
+        <li>Robar credenciales.</li>
+        <li>Cometer fraude financiero.</li>
+        <li>Distribuir malware: el enlace lleva a un sitio que descarga malware e infecta el sistema.</li>
+        <li>Robar la identidad de la víctima.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Cómo funciona un ataque</h2>
+      <p>Un ejemplo típico, paso a paso:</p>
+      <p><strong>1. El mensaje.</strong> Llega un email que dice que tu cuenta de correo no fue confirmada para el «servicio actualizado» y que, si no la confirmás, vas a quedar sin poder enviar ni recibir correos. Hay un botón para confirmarla ahora.</p>
+      <p><strong>2. La página falsa.</strong> El botón lleva a una página de login casi idéntica a la del servicio de correo real. Hasta copia elementos de la página auténtica para parecer legítima, pero tiene diferencias: espaciados y fuentes que no coinciden.</p>
+      <p><strong>3. El robo.</strong> Si ingresás tu usuario y contraseña, quedan en manos del atacante.</p>
+      <p>Con el acceso a tu correo, el atacante puede:</p>
+      <ul>
+        <li>Enviar correos desde tu cuenta.</li>
+        <li>Buscar en los mensajes guardados información financiera o datos de acceso.</li>
+        <li>Ir a otro servicio, usar la opción para restablecer la contraseña y recibir el enlace en tu correo, que ahora controla él.</li>
+      </ul>
+      <p>Por eso <strong class="highlight">el correo es la llave de las demás cuentas</strong>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 216" role="img" aria-labelledby="cadena-titulo cadena-desc">
+          <title id="cadena-titulo">Cadena de un phishing de credenciales</title>
+          <desc id="cadena-desc">Cuatro pasos en vertical, unidos por flechas: 1, email falso con un plazo; 2, página de login falsa; 3, las credenciales llegan al atacante; 4, el atacante restablece las contraseñas de otras cuentas.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="31" text-anchor="middle">1. Email falso con un plazo</text>
+          <line class="diagram__msg" x1="136" y1="44" x2="136" y2="62"/>
+          <path class="diagram__head" d="M130 54 L136 62 L142 54"/>
+          <rect class="diagram__box" x="18" y="64" width="236" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="87" text-anchor="middle">2. Página de login falsa</text>
+          <line class="diagram__msg" x1="136" y1="100" x2="136" y2="118"/>
+          <path class="diagram__head" d="M130 110 L136 118 L142 110"/>
+          <rect class="diagram__box" x="18" y="120" width="236" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="143" text-anchor="middle">3. Credenciales al atacante</text>
+          <line class="diagram__msg" x1="136" y1="156" x2="136" y2="174"/>
+          <path class="diagram__head" d="M130 166 L136 174 L142 166"/>
+          <rect class="diagram__box" x="18" y="176" width="236" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="199" text-anchor="middle">4. Reset de otras cuentas</text>
+        </svg>
+        <figcaption>Con el correo de la víctima, el atacante puede tomar el resto de sus cuentas.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Cómo reconocerlo</h2>
+      <p>En un phishing casi siempre hay algo que no termina de cerrar. Las señales más comunes:</p>
+      <ul>
+        <li><strong>El enlace apunta a otro lado:</strong> revisá el destino real del enlace. Si es phishing, probablemente no lleve al sitio conocido que dice.</li>
+        <li><strong>El remitente no coincide:</strong> un mensaje sobre un servicio que llega desde una dirección de otro proveedor, o desde un dominio casi igual al real.</li>
+        <li><strong>Detalles que fallan:</strong> espaciados, fuentes o redacción que no son los habituales de ese servicio.</li>
+        <li><strong>Urgencia o un plazo:</strong> «si no confirmás, se bloquea tu cuenta».</li>
+        <li><strong>Un pedido inusual:</strong> credenciales, dinero, o saltearse el proceso normal, a menudo con apelaciones al miedo o a la autoridad.</li>
+      </ul>
+      <p>El remitente puede engañar de dos formas: con una dirección muy parecida a la de la empresa, o suplantando (spoofing) la dirección real. Por eso <span class="error-mark">«si el remitente es la dirección real de la empresa, el correo es legítimo»</span> es falso.</p>
+      <p>La buena práctica es <strong class="highlight">no hacer clic en los enlaces de un correo</strong>: si hace falta entrar a un servicio, se entra escribiendo la dirección conocida.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Técnicas de engaño</h2>
+      <p>Los atacantes usan distintas técnicas para confundirte y que creas que el mensaje viene de una fuente legítima. Dos de las que lista el objetivo son typosquatting y pretexting.</p>
+
+      <h3 id="seccion-4-1">4.1. Typosquatting</h3>
+      <p>Es usar un dominio casi igual al legítimo, con una letra cambiada, agregada o invertida. A simple vista parece el mismo, pero no lo es. Por ejemplo, para engañar a los empleados de techcorp.local:</p>
+      <pre class="code-block" tabindex="0"><code>techcorp.local    ← legítimo
+techcorpp.local   ← letra agregada
+techcrop.local    ← letras invertidas</code></pre>
+      <p>El engaño funciona de dos lados:</p>
+      <ul>
+        <li><strong>Lo que la víctima lee:</strong> el remitente o el destino del enlace usan el dominio parecido, y quien no mira con atención no nota la diferencia.</li>
+        <li><strong>Lo que la víctima tipea:</strong> el atacante registra los dominios con errores de tipeo frecuentes y espera a que alguien escriba mal la dirección.</li>
+      </ul>
+      <p>La clave para el examen: typosquatting es <strong class="highlight">un dominio que imita al real por un error de escritura</strong>.</p>
+
+      <h3 id="seccion-4-2">4.2. Pretexting</h3>
+      <p>Es mentir abiertamente: el atacante inventa una historia (el pretexto) y te mete en ese drama para que hagas clic en un enlace, inicies sesión en un sitio o le des tus datos.</p>
+      <p>Por ejemplo, alguien llama diciendo que es de la empresa de tu tarjeta de crédito: el débito automático de tu factura de luz no se procesó y necesita que le des los datos de la tarjeta por teléfono. No es de la tarjeta y no hay ningún problema con el pago: solo quiere la información de tu tarjeta.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agregan que el atacante suele investigar antes a la víctima, para que la historia sea lo más creíble posible y esté hecha a su medida.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Variantes por canal</h2>
+      <p>El phishing no se limita al email. Cuando cambia el canal, cambia el nombre, pero <strong class="highlight">el engaño es el mismo</strong>.</p>
+
+      <h3 id="seccion-5-1">5.1. Vishing</h3>
+      <p>Vishing (voice phishing) es el phishing por teléfono (ver 02.2). El atacante falsifica el caller ID, dice ser de tu banco y busca que entregues datos de tu cuenta, tus credenciales u otra información privada.</p>
+
+      <h3 id="seccion-5-2">5.2. Smishing</h3>
+      <p>Smishing es el phishing por mensaje de texto. El nombre viene de SMS (Short Message Service), el nombre formal de los mensajes de texto. El mensaje trae un enlace para «iniciar sesión en tu cuenta», y lo que ingreses ahí llega al atacante.</p>
+      <p>Igual que en el email, el remitente del SMS se puede falsificar para que parezca de una fuente confiable.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Mitigaciones</h2>
+      <p>La regla básica es no hacer clic en los enlaces de un correo. Se suman otras medidas:</p>
+      <dl class="term-list">
+        <div>
+          <dt>User education</dt>
+          <dd>Entrenar a las personas para reconocer las señales y desconfiar de los mensajes y llamadas que no esperaban.</dd>
+        </div>
+        <div>
+          <dt>Email filtering</dt>
+          <dd>Filtrar los correos antes de que lleguen a la bandeja de entrada.</dd>
+        </div>
+        <div>
+          <dt>MFA</dt>
+          <dd>Si el atacante consigue la contraseña, todavía le falta otro factor para entrar.</dd>
+        </div>
+        <div>
+          <dt>Verificación por un canal oficial</dt>
+          <dd>Ante un llamado o un SMS sospechoso, cortar y contactar a la organización por un número o un sitio que ya conocés.</dd>
+        </div>
+        <div>
+          <dt>Reportar</dt>
+          <dd>Avisar del mensaje sospechoso para que se pueda bloquear al remitente.</dd>
+        </div>
+      </dl>
+      <p>Ninguna alcanza sola: el filtrado no frena una llamada, y la educación falla si la víctima está apurada. Por eso <strong class="highlight">se combinan controles técnicos y personas entrenadas</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Cómo identificar la técnica en una pregunta</h2>
+      <p>Primero mirá el canal; después, qué hace el atacante para que le creas. <strong class="highlight">Phishing es el término general</strong>; las demás son formas o variantes.</p>
+      <table class="matrix-table">
+        <caption>Pistas frecuentes en el enunciado</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pista</th>
+            <th scope="col">Técnica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Email con un enlace a una página de login falsa</th>
+            <td data-label="Técnica">Phishing</td>
+          </tr>
+          <tr>
+            <th scope="row">Llamada telefónica, caller ID falsificado</th>
+            <td data-label="Técnica">Vishing</td>
+          </tr>
+          <tr>
+            <th scope="row">Mensaje de texto con un enlace</th>
+            <td data-label="Técnica">Smishing</td>
+          </tr>
+          <tr>
+            <th scope="row">Dominio con una letra de más, de menos o cambiada</th>
+            <td data-label="Técnica">Typosquatting</td>
+          </tr>
+          <tr>
+            <th scope="row">Una historia inventada para justificar el pedido</th>
+            <td data-label="Técnica">Pretexting</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-8">8. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado recibe un email que dice que su cuenta de correo se va a bloquear si no la confirma hoy, con un botón que lleva a una página de login con fuentes y espaciados raros. ¿Qué ataque es y qué dos señales aparecen?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Phishing. Las señales son la urgencia (el plazo para confirmar) y los detalles que no coinciden con la página real.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante consiguió la contraseña del correo de una víctima. ¿Cómo puede usarlo para entrar a otros servicios?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Usando la opción para restablecer la contraseña de esos servicios: el enlace llega al correo, que ahora controla el atacante.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Llega un correo de soporte@techcrop.local pidiendo que se actualice la contraseña. ¿Qué técnica usa el atacante?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Typosquatting: el dominio imita a techcorp.local con dos letras invertidas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un usuario escribe mal la dirección de la intranet y llega a un sitio que copia su aspecto y le pide iniciar sesión. ¿Qué técnica aprovechó el atacante?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Typosquatting: registró un dominio con un error de tipeo frecuente y esperó a que alguien lo escribiera.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Alguien llama a Finanzas, dice ser auditor externo, cuenta que hay una revisión urgente en curso y pide los accesos al sistema contable. ¿Qué técnica de engaño usa?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Pretexting: inventa una historia para justificar el pedido. Como llega por teléfono, también es vishing.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En el celular aparece una llamada con el número de tu banco, y quien habla te pide el código de acceso de tu cuenta. ¿Qué ataque es y por qué el número no prueba nada?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Vishing. El atacante puede falsificar el caller ID para que muestre el número del banco.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un mensaje de texto avisa de un problema con tu cuenta y trae un enlace para iniciar sesión. ¿Cómo se llama este phishing?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Smishing, por SMS (Short Message Service).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un correo llega desde la dirección exacta del área de Sistemas de techcorp.local y pide la contraseña. ¿Se puede confiar porque la dirección es la real?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. El remitente se puede suplantar (spoofing), y además Sistemas no debería pedir contraseñas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado recibe una llamada sospechosa de alguien que dice ser del banco. ¿Qué conviene hacer?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Cortar y llamar al banco por un número oficial que ya conoce, para verificar si el pedido es real.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante obtiene por phishing la contraseña de un empleado, pero no puede iniciar sesión. ¿Qué control lo detuvo con más probabilidad?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>MFA: con la contraseña sola no alcanza, porque falta el otro factor de autenticación.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Phishing</li>
+      <li>Social engineering</li>
+      <li>Spoofing</li>
+      <li>Typosquatting</li>
+      <li>Pretexting</li>
+      <li>Vishing</li>
+      <li>Smishing</li>
+      <li>Caller ID</li>
+      <li>MFA</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.2-sp-vectores.html">← 02.2 - Threat vectors y attack surface</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+
+</body>
+</html>
