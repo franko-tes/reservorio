@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Cross-site scripting (XSS)</title>
+<meta name="description" content="Cross-site scripting (XSS): cómo un script malicioso se ejecuta en el navegador de la víctima, XSS non-persistent (reflected) y persistent (stored), el caso de Subaru (2017) y cómo se previene.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Cross-site scripting (XSS)">
+<meta property="og:description" content="Script malicioso en el navegador de la víctima: reflected, stored, el caso de Subaru y la prevención.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Cross-site scripting (XSS)",
+  "description": "Cross-site scripting (XSS): cómo un script malicioso se ejecuta en el navegador de la víctima, XSS non-persistent (reflected) y persistent (stored), el caso de Subaru (2017) y cómo se previene.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 13
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Cross-site scripting (XSS)</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es cross-site scripting</a></li>
+          <li><a href="#seccion-2">2. Cómo funciona un ataque</a></li>
+          <li><a href="#seccion-3">3. Tipos de XSS</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Non-persistent (reflected)</a></li>
+              <li><a href="#seccion-3-2">3.2. Persistent (stored)</a></li>
+              <li><a href="#seccion-3-3">3.3. Comparación</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. El caso de Subaru (2017)</a></li>
+          <li><a href="#seccion-5">5. Cómo se previene</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es cross-site scripting</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Dentro de las vulnerabilidades web (web-based), este contenido cubre el cross-site scripting (XSS).</p>
+      <p>Se abrevia XSS y no CSS porque esa sigla ya la usan las cascading style sheets. El nombre viene de las vulnerabilidades de los navegadores que permitían que la información de un sitio se compartiera con otro.</p>
+      <p>Es una de las vulnerabilidades más comunes de las aplicaciones web, y <strong class="highlight">aprovecha la confianza que el navegador tiene en los sitios web</strong>. Crear un exploit de XSS tiene sus dificultades, pero una vez que existe, hay muchas formas de aprovecharlo.</p>
+      <p>La mayoría de los ataques de XSS usan JavaScript, un lenguaje de scripting muy popular en los navegadores que prácticamente todo el mundo tiene habilitado.</p>
+      <aside class="callout">
+        <p>Relevante: XSS y SQL injection (ver 02.12) son vulnerabilidades web, pero apuntan a lugares distintos. En la SQL injection, el código inyectado altera una consulta a la base de datos; en el XSS, el script inyectado lo ejecuta el navegador de la víctima, como si viniera del sitio legítimo.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Cómo funciona un ataque</h2>
+      <p>En el caso más común (non-persistent, ver 3.1), hay tres partes: la víctima, un sitio web en el que la víctima confía y el atacante.</p>
+      <ul>
+        <li>El atacante le envía a la víctima un enlace con un script malicioso adentro, por email, por mensaje de texto o por cualquier otro medio.</li>
+        <li>La víctima hace clic y llega a un sitio legítimo, en el que confía.</li>
+        <li>Pero, como el enlace lo armó el atacante, la conexión incluye información adicional: el script malicioso, que corre junto con la conexión al sitio confiable y que la víctima normalmente no ve.</li>
+        <li>Por detrás, se envían datos directamente al atacante: información de las cookies, detalles de la sesión y cualquier otro dato privado de ese sitio.</li>
+      </ul>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 200" role="img" aria-labelledby="xss-titulo xss-desc">
+          <title id="xss-titulo">Flujo de un ataque de XSS</title>
+          <desc id="xss-desc">Tres participantes con líneas de vida verticales: el atacante a la izquierda, la víctima en el centro y el sitio confiable a la derecha. Paso 1: el atacante envía un enlace a la víctima. Paso 2: la víctima hace clic y se conecta al sitio confiable, y el script malicioso corre junto con esa conexión. Paso 3, con flecha punteada: los datos de la sesión vuelven al atacante.</desc>
+          <text class="diagram__actor" x="40" y="20" text-anchor="middle">Atacante</text>
+          <text class="diagram__actor" x="136" y="20" text-anchor="middle">Víctima</text>
+          <text class="diagram__actor" x="232" y="20" text-anchor="middle">Sitio</text>
+          <text class="diagram__actor" x="232" y="38" text-anchor="middle">confiable</text>
+          <line class="diagram__lifeline" x1="40" y1="48" x2="40" y2="192"/>
+          <line class="diagram__lifeline" x1="136" y1="48" x2="136" y2="192"/>
+          <line class="diagram__lifeline" x1="232" y1="48" x2="232" y2="192"/>
+          <text class="diagram__label" x="88" y="74" text-anchor="middle">1. Enlace</text>
+          <line class="diagram__msg" x1="40" y1="84" x2="134" y2="84"/>
+          <path class="diagram__head" d="M126 78 L134 84 L126 90"/>
+          <text class="diagram__label" x="184" y="114" text-anchor="middle">2. Clic</text>
+          <line class="diagram__msg" x1="136" y1="124" x2="230" y2="124"/>
+          <path class="diagram__head" d="M222 118 L230 124 L222 130"/>
+          <text class="diagram__label" x="88" y="154" text-anchor="middle">3. Sesión</text>
+          <line class="diagram__msg diagram__msg--reply" x1="136" y1="164" x2="42" y2="164"/>
+          <path class="diagram__head" d="M50 158 L42 164 L50 170"/>
+        </svg>
+        <figcaption>El atacante no ataca el sitio directamente: usa el navegador de la víctima. Los datos vuelven por detrás (flecha punteada).</figcaption>
+      </figure>
+      <p>La clave: <strong class="highlight">el atacante envía el código, pero es la víctima quien lo ejecuta</strong> contra el sitio de terceros.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Tipos de XSS</h2>
+      <p>Hay dos tipos de XSS, según dónde vive el script malicioso. La diferencia está en si el atacante tiene que <strong class="highlight">mandarle el enlace a cada víctima o dejarlo guardado en el sitio</strong>.</p>
+
+      <h3 id="seccion-3-1">3.1. Non-persistent (reflected)</h3>
+      <p>Un sitio de terceros está configurado de forma que permite ejecutar scripts en los campos de entrada del usuario. Por ejemplo, un sitio con un buscador no debería dejar que alguien ejecute su propio JavaScript en la caja de búsqueda, pero el atacante descubre que sí lo permite.</p>
+      <p>El atacante envía por email un enlace que aprovecha esa vulnerabilidad. La víctima ejecuta el código malicioso contra el sitio de terceros y, por detrás, el script le envía al atacante los datos privados. Si el script le envía al atacante el session ID, el atacante tiene el mismo acceso al sitio que el equipo de la víctima.</p>
+      <p>Un ejemplo: un sitio con carrito de compras en el que el campo del número de tarjeta de crédito no controla si se ingresan scripts. Ahí se puede pegar, junto con los datos de la tarjeta, un pequeño JavaScript que muestra en pantalla la información de la sesión y el session ID guardado en la cookie del sitio. Al hacer clic en Purchase, aparece ese mensaje.</p>
+      <p>Un atacante real no mostraría el session ID en pantalla: lo enviaría directamente a su equipo, por detrás, sin que la víctima se entere.</p>
+
+      <h3 id="seccion-3-2">3.2. Persistent (stored)</h3>
+      <p>En lugar de buscar la forma de enviarle un enlace a cada usuario, el atacante publica el mensaje en un sitio como Facebook. El mensaje incluye el payload malicioso, probablemente JavaScript. Se llama persistent porque el atacante dejó esa información guardada en el sitio de terceros.</p>
+      <ul>
+        <li>Todos los que visitan la página con el código malicioso lo ejecutan en su navegador: el atacante ataca a todos los que ven esa publicación.</li>
+        <li>Como es una red social, el atacante puede agregar código para que el mensaje se comparta solo: quien lo ve lo publica en su propio feed, y la persona siguiente que lo ve en ese feed repite el proceso, una y otra vez.</li>
+      </ul>
+
+      <h3 id="seccion-3-3">3.3. Comparación</h3>
+      <table class="matrix-table">
+        <caption>Non-persistent vs. persistent XSS</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tipo</th>
+            <th scope="col">Dónde está el script</th>
+            <th scope="col">Cómo llega a la víctima</th>
+            <th scope="col">Alcance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Non-persistent (reflected)</th>
+            <td data-label="Dónde está el script">En el enlace que arma el atacante</td>
+            <td data-label="Cómo llega a la víctima">El atacante le envía el enlace</td>
+            <td data-label="Alcance">Cada víctima que hace clic</td>
+          </tr>
+          <tr>
+            <th scope="row">Persistent (stored)</th>
+            <td data-label="Dónde está el script">Guardado en el sitio de terceros</td>
+            <td data-label="Cómo llega a la víctima">La víctima visita la página</td>
+            <td data-label="Alcance">Todos los que ven la página, y puede propagarse</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. El caso de Subaru (2017)</h2>
+      <p>En junio de 2017, el investigador de seguridad Aaron Guzman encontró una vulnerabilidad de XSS en Starlink, el sitio web de Subaru que permite administrar distintas funciones de los vehículos.</p>
+      <ul>
+        <li>Al iniciar sesión en el sitio de Subaru se recibía un token que nunca vencía. Lo habitual es que tenga un vencimiento; por ejemplo, que venza en un día y obligue a iniciar sesión otra vez a las 24 horas.</li>
+        <li>Además, el token permitía hacer cualquier solicitud de servicio sobre el vehículo.</li>
+        <li>Se podía agregar una dirección de email a la cuenta de otra persona, y el mismo token daba acceso para administrar también ese vehículo.</li>
+        <li>El sitio de Subaru tenía una vulnerabilidad de XSS: un atacante podía enviar un enlace con código malicioso y recibir el token de la víctima.</li>
+      </ul>
+      <p>Con una copia del token, el atacante podía usarlo para siempre, porque no vencía. Y si agregaba su email a otra cuenta de Subaru, el mismo token le daba acceso también a esa cuenta: <strong class="highlight">un solo token daba acceso total a cualquier vehículo</strong> registrado en el sitio. Por suerte, lo encontró un investigador, que avisó a Subaru.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Cómo se previene</h2>
+      <ul>
+        <li><strong>No hacer clic en enlaces que no son de confianza:</strong> ni en emails, ni en mensajes, ni en nada que venga de un tercero. Es mejor abrir el navegador por separado y escribir solo dominios en los que se confía.</li>
+        <li><strong>Deshabilitar o limitar JavaScript:</strong> a veces con un plugin del navegador. Ofrece una protección limitada y puede restringir los sitios que se pueden visitar.</li>
+        <li><strong>Mantener actualizados el navegador y las aplicaciones:</strong> probablemente lo más importante. A medida que los fabricantes encuentran vulnerabilidades de XSS, publican parches para que el navegador deje de ser vulnerable.</li>
+        <li><strong>Si sos desarrollador:</strong> controlar todas las entradas de la aplicación, para que ningún usuario pueda agregar su propio script en los campos de entrada.</li>
+      </ul>
+      <p>Por eso <span class="error-mark">«deshabilitar JavaScript protege por completo contra el XSS»</span> es falso: es una protección limitada. <strong class="highlight">Para el usuario, lo más importante es mantener todo actualizado.</strong></p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes explican que la vulnerabilidad aparece cuando una aplicación web muestra en una página la entrada del usuario sin validarla ni codificarla, y que se corrige con prácticas de programación segura, como el input validation.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué cross-site scripting se abrevia XSS y no CSS?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque la sigla CSS ya la usan las cascading style sheets.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En un ataque de XSS, ¿quién ejecuta el código malicioso contra el sitio de terceros?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>La víctima, desde su navegador. El atacante solo le hace llegar el código.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado de techcorp.local hace clic en un enlace que lo lleva a un sitio legítimo, pero un script oculto le envía al atacante su session ID. ¿Qué consigue el atacante?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El mismo acceso al sitio que tiene el equipo de la víctima.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">El buscador de un sitio permite ejecutar JavaScript en la caja de búsqueda, y el atacante manda por email un enlace que lo aprovecha. ¿Qué tipo de XSS es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Non-persistent (reflected): el script viaja en el enlace y la víctima lo ejecuta al hacer clic.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante deja un comentario con JavaScript malicioso en un foro, y todos los que lo leen ejecutan el script. ¿Qué tipo de XSS es y por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Persistent (stored): el script queda guardado en el sitio y se ejecuta en el navegador de cada persona que visita la página.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿En qué se diferencia el XSS de la SQL injection?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En la SQL injection, el código inyectado altera una consulta a la base de datos. En el XSS, el script inyectado lo ejecuta el navegador de la víctima.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué un token de sesión que nunca vence agrava un XSS?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque si el atacante roba el token con el XSS, puede usarlo para siempre. Con un vencimiento, el token robado deja de servir pasado ese plazo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Como usuario, ¿cuál es probablemente la medida MÁS importante contra el XSS?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Mantener el navegador y las aplicaciones actualizados, porque los fabricantes publican parches a medida que encuentran vulnerabilidades de XSS.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Web-based</li>
+      <li>Cross-site scripting</li>
+      <li>XSS</li>
+      <li>JavaScript</li>
+      <li>Non-persistent</li>
+      <li>Reflected</li>
+      <li>Persistent</li>
+      <li>Stored</li>
+      <li>Session ID</li>
+      <li>Input validation</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.12-sp-sql-injection.html">← 02.12 - SQL injection (SQLi)</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
