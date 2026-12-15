@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: SQL injection (SQLi)</title>
+<meta name="description" content="Code injection y SQL injection (SQLi): cómo una entrada sin controlar cambia la consulta a la base de datos, el truco de 1=1, por qué es tan fácil de explotar y peligrosa, la demo en WebGoat y cómo se previene.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: SQL injection (SQLi)">
+<meta property="og:description" content="Entrada sin controlar, consulta alterada: SQLi, el truco de 1=1, su impacto y la prevención con input validation.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: SQL injection (SQLi)",
+  "description": "Code injection y SQL injection (SQLi): cómo una entrada sin controlar cambia la consulta a la base de datos, el truco de 1=1, por qué es tan fácil de explotar y peligrosa, la demo en WebGoat y cómo se previene.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 12
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>SQL injection (SQLi)</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Code injection y SQL injection</a></li>
+          <li><a href="#seccion-2">2. Cómo funciona</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. La consulta normal</a></li>
+              <li><a href="#seccion-2-2">2.2. La consulta inyectada</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Por qué es tan peligrosa</a></li>
+          <li><a href="#seccion-4">4. Demostración en WebGoat</a></li>
+          <li><a href="#seccion-5">5. Cómo se previene</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Code injection y SQL injection</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Dentro de las vulnerabilidades web (web-based), este contenido cubre la SQL injection (SQLi).</p>
+      <p>Un ataque de code injection es un ataque de aplicación muy común: el atacante mete su propio código en la información que se ingresa en la aplicación. La aplicación no debería permitirlo, así que los desarrolladores tienen que agregar controles en su código para evitar que se inyecten datos indebidos durante el ingreso normal. Hay muchos tipos: HTML injection, SQL injection, XML injection y otros.</p>
+      <p>SQL (Structured Query Language) es probablemente la forma más usada para que una aplicación interactúe con una base de datos. La aplicación toma lo que el usuario ingresa y lo usa para armar las consultas (queries) a la base de datos.</p>
+      <p>En una SQL injection, el atacante logra <strong class="highlight">meter sus propias instrucciones dentro de la consulta</strong> que la aplicación le hace a la base de datos. Si la aplicación no tiene los controles adecuados, se le puede enviar a la base de datos cualquier cosa.</p>
+      <aside class="callout">
+        <p>Relevante: el foco está en una consulta a la base de datos mal construida. No es un problema de límites de memoria, como el buffer overflow (ver 02.8), ni de meter código en un proceso, como la memory injection (ver 02.7).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Cómo funciona</h2>
+
+      <h3 id="seccion-2-1">2.1. La consulta normal</h3>
+      <p>Una aplicación busca usuarios por nombre. Detrás de escena, el código que se comunica entre el navegador, el servidor web y la base de datos arma una consulta como esta, en la que el nombre lo agrega la aplicación con lo que escribió el usuario:</p>
+      <pre class="code-block" tabindex="0"><code>SELECT * FROM users WHERE name = 'Ana'</code></pre>
+      <p>La consulta le pide a la base de datos toda la información del usuario cuyo nombre es Ana. Normalmente, ahí termina la transacción.</p>
+
+      <h3 id="seccion-2-2">2.2. La consulta inyectada</h3>
+      <p>Si la aplicación es vulnerable, el atacante puede agregar su propio código SQL a la consulta. En lugar de pedir solo un usuario, la consulta queda así:</p>
+      <pre class="code-block" tabindex="0"><code>SELECT * FROM users WHERE name = 'Ana' OR 1=1</code></pre>
+      <p>Es una forma común de pedir todo lo que hay en la base de datos: la condición agregada se cumple siempre, porque 1 es igual a 1, así que la base de datos devuelve todos los registros.</p>
+      <p>Por eso, si en una consulta a una base de datos aparece algo como <code>1=1</code>, <strong class="highlight">muy probablemente sea una SQL injection</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Por qué es tan peligrosa</h2>
+      <p>Muchas veces no es una vulnerabilidad difícil de explotar:</p>
+      <ul>
+        <li>Se puede hacer desde el mismo navegador que funciona como front end de la aplicación, inyectando datos en los campos de entrada que ya tiene.</li>
+        <li>Solo hay que agregar código en la línea de entrada. No hace falta escribir otro software ni lograr que un usuario haga clic en algo.</li>
+      </ul>
+      <p>Por eso <span class="error-mark">«para explotar una SQL injection hace falta desarrollar malware o engañar a un usuario»</span> es falso.</p>
+      <p>Además, como se esquiva la seguridad de la base de datos, el atacante obtiene <strong class="highlight">control total de los datos</strong>. Puede:</p>
+      <ul>
+        <li>Ver todo lo que hay en la base de datos.</li>
+        <li>Borrar todo.</li>
+        <li>Hacer cambios.</li>
+        <li>Dejar la base de datos fuera de servicio, para que nadie pueda acceder a los datos.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Demostración en WebGoat</h2>
+      <p>WebGoat, un proyecto de OWASP, es una serie de aplicaciones escritas a propósito para ser vulnerables. En la demostración, un formulario pide dos datos:</p>
+      <ul>
+        <li>Un nombre de empleado: Smith.</li>
+        <li>Un transaction authentication number (TAN), que funciona como una contraseña: <code>3SL99A</code>.</li>
+      </ul>
+      <p>Con esos datos, el botón Get Department muestra la información del departamento de ese empleado. La consulta queda limitada al nombre Smith y a ese TAN.</p>
+      <p>Para ver toda la información de la base de datos, se usan el mismo nombre y el mismo TAN, pero en el campo del TAN se agrega código inyectado:</p>
+      <pre class="code-block" tabindex="0"><code>3SL99A' or '1'='1</code></pre>
+      <p>La consulta pasa a buscar todo lo que tenga ese TAN <strong class="highlight">o cualquier registro donde 1 sea igual a 1</strong>. Como 1 siempre es igual a 1, Get Department devuelve todo lo que hay en la base de datos.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Cómo se previene</h2>
+      <p>La defensa está en el código de la aplicación: los desarrolladores tienen que <strong class="highlight">controlar lo que el usuario ingresa</strong> antes de usarlo en una consulta, para que no se puedan inyectar datos indebidos.</p>
+      <p>Distintas fuentes lo ubican dentro de las prácticas de programación segura, como el input validation: validar y sanitizar la entrada del usuario para que la base de datos no la interprete como instrucciones SQL.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué es un ataque de code injection?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un ataque en el que el atacante mete su propio código en la información que se ingresa en una aplicación. Hay varios tipos, como HTML, SQL y XML injection.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿En qué se diferencia una SQL injection de una memory injection?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En la SQL injection, la entrada sin controlar cambia la consulta a la base de datos. En la memory injection, el código se mete en la memoria de un proceso en ejecución.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué agregar <code>OR 1=1</code> a una consulta devuelve todos los registros?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque 1 siempre es igual a 1: la condición se cumple para todos los registros, sin importar el resto de la consulta.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué necesita un atacante para explotar una SQL injection en una aplicación web vulnerable?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Solo un navegador: alcanza con agregar código SQL en los campos de entrada de la aplicación. No hace falta escribir software ni que un usuario haga clic en algo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un atacante explotó una SQL injection en una aplicación de techcorp.local. ¿Qué puede hacer con los datos?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Verlos todos, borrarlos, modificarlos o dejar la base de datos fuera de servicio: tiene control total de los datos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál es la MEJOR forma de evitar una SQL injection?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que la aplicación controle lo que ingresa el usuario antes de usarlo en una consulta (input validation), como parte de las prácticas de programación segura.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Dentro de qué categoría de vulnerabilidades del objetivo 2.3 está la SQL injection?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Web-based: es una vulnerabilidad de aplicaciones web que se comunican con una base de datos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿En qué se diferencia una SQL injection de un buffer overflow?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En la SQL injection, la entrada sin controlar cambia la consulta a la base de datos. En el buffer overflow, los datos de más pisan la memoria vecina por falta de control de límites.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Web-based</li>
+      <li>Code injection</li>
+      <li>SQL</li>
+      <li>SQL injection</li>
+      <li>SQLi</li>
+      <li>WebGoat</li>
+      <li>Input validation</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.11-sp-sistema-operativo.html">← 02.11 - Vulnerabilidades del sistema operativo</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
