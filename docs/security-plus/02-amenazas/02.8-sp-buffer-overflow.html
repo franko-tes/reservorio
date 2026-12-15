@@ -62,7 +62,7 @@
 
     <section>
       <h2 id="seccion-1">1. Qué es un buffer overflow</h2>
-      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Dentro de las vulnerabilidades de aplicaciones (application), esta página cubre buffer overflow.</p>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Dentro de las vulnerabilidades de aplicaciones (application), este contenido cubre buffer overflow.</p>
       <p>Un buffer es un espacio de memoria reservado para guardar un dato. En un buffer overflow, el atacante logra <strong class="highlight">escribir más de lo esperado en un área de memoria</strong>, y lo que sobra se desborda hacia el área vecina.</p>
       <p>Normalmente el desarrollador hace bounds checking: controla que quien escribe en esa sección de memoria escriba solo lo que corresponde (por ejemplo, 8 bytes) y nada más. Los atacantes recorren cada parte de una aplicación probando buffer overflows, para ver si pueden cambiar la forma en que la aplicación debería funcionar.</p>
       <aside class="callout">
