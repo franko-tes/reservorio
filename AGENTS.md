@@ -212,6 +212,9 @@ BEM: `.ficha__header`, `.topic__summary`).
   antes.
 - **Referencias a otros contenidos:** como texto, "(ver 02.5)". El enlace lo
   decide el autor en cada caso. No se citan contenidos que todavía no existen.
+- **Preguntas de repaso:** preguntan por la teoría del contenido. Los casos y
+  ejemplos reales se cuentan en el texto, pero no se pregunta por sus detalles
+  (quién, cuándo, qué ganó).
 - Idioma `es`; archivos en UTF-8 con `<meta charset>`. Las tildes y la ñ se
   escriben directamente; las entidades se reservan para `&`, `<` y `>`.
 
