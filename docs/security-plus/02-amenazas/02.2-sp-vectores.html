@@ -97,7 +97,7 @@
       <ul>
         <li>Una factura por email que pide el pago de un servicio que nunca se prestó.</li>
         <li>Una estafa con criptomonedas, para entrar a la billetera de la víctima o venderle criptomonedas que no existen.</li>
-        <li>Un SMS que avisa que un paquete quedó retenido por una dirección incorrecta y pide entrar a un enlace para resolverlo.</li>
+        <li>Un SMS enviado desde una dirección de onmicrosoft.com, que dice ser del United States Postal Service (USPS), avisa que un paquete quedó retenido por una dirección incorrecta y pide entrar a un enlace para resolverlo.</li>
       </ul>
       <aside class="callout">
         <p>Relevante: no todos los ataques por mensajería buscan información. Un atacante también puede usarla para un denial of service contra los sistemas de la organización.</p>
@@ -119,9 +119,9 @@
       <h3 id="seccion-3-2">3.2. File-based</h3>
       <p>Los ejecutables son el vector más obvio, porque son software que corre en la memoria del sistema. Pero hay otros formatos de archivo que sirven igual:</p>
       <ul>
-        <li><strong>PDF:</strong> funciona como un contenedor de otros objetos, como texto, imágenes y, a veces, scripts. Es un buen lugar para iniciar un ataque.</li>
+        <li><strong>Adobe PDF:</strong> funciona como un contenedor de otros objetos, como texto, imágenes y, a veces, scripts. Es un buen lugar para iniciar un ataque.</li>
         <li><strong>Archivos comprimidos</strong> (zip, rar u otros): esconden la amenaza. Solo se ve el archivo comprimido, pero adentro puede haber cientos o miles de archivos, y uno de ellos ser malicioso.</li>
-        <li><strong>Documentos y planillas con macros:</strong> la mayoría de las macros son útiles e inofensivas, pero un atacante puede escribir una que junte información personal del equipo y se la envíe.</li>
+        <li><strong>Documentos y planillas con macros:</strong> Microsoft Office permite incluir macros en los documentos. La mayoría de las macros son útiles e inofensivas, pero un atacante puede escribir una que junte información personal del equipo y se la envíe.</li>
         <li><strong>Extensiones y complementos del navegador:</strong> si la extensión es maliciosa, con solo agregarla se pone en riesgo todo el sistema.</li>
       </ul>
       <p>Lo que tienen en común: <strong class="highlight">el ataque se activa cuando el archivo se abre o se ejecuta</strong>.</p>
@@ -154,7 +154,7 @@
       <h2 id="seccion-6">6. Software</h2>
 
       <h3 id="seccion-6-1">6.1. Vulnerable software: client-based vs. agentless</h3>
-      <p>El software suele traer problemas de seguridad que se corrigen con una versión nueva. Si un atacante encuentra primero una vulnerabilidad desconocida, tiene ventaja para entrar. Por eso hay que mantener actualizado todo el software y aplicar cada parche de seguridad que se publica.</p>
+      <p>El software suele traer problemas de seguridad que se corrigen con una versión nueva. Si un atacante encuentra primero una vulnerabilidad desconocida, tiene ventaja para entrar. Por eso hay que mantener actualizado todo el software: además de las actualizaciones mensuales de Microsoft, hay que aplicar cada parche de seguridad que se publica para el resto del software.</p>
       <p>El objetivo distingue dos casos, según dónde corre el software vulnerable:</p>
       <table class="matrix-table">
         <caption>Client-based vs. agentless</caption>
@@ -238,7 +238,7 @@
       </figure>
 
       <h3 id="seccion-7-3">7.3. Default credentials</h3>
-      <p>Muchos access points, routers y cable modems vienen con credenciales de fábrica, como usuario <code>admin</code> y contraseña <code>admin</code>. Encontrarlas es muy fácil: hay sitios que las publican para miles de dispositivos. Si nadie las cambió, quien las conoce tiene acceso total al equipo.</p>
+      <p>Muchos access points, routers y cable modems vienen con credenciales de fábrica, como usuario <code>admin</code> y contraseña <code>admin</code>. Encontrarlas es muy fácil: hay sitios, como routerpasswords.com, que las publican para miles de dispositivos. Si nadie las cambió, quien las conoce tiene acceso total al equipo.</p>
       <p>Por suerte, muchos dispositivos actuales obligan a cambiar la contraseña la primera vez que se inicia sesión. Desde ese momento, las credenciales por defecto ya no sirven.</p>
     </section>
 
@@ -266,8 +266,8 @@
       </ul>
       <p>Dos casos reales ilustran el riesgo:</p>
       <ul>
-        <li>Unos atacantes entraron a los sistemas de un contratista de climatización (HVAC) de una gran cadena minorista. Desde esa red saltaron a la red de la cadena y de ahí a todas sus tiendas, donde instalaron malware en los puntos de venta para robar números de tarjetas de crédito.</li>
-        <li>Se documentó la instalación de switches falsificados, que se detectaron porque no podían actualizar su software correctamente. Un equipo así podría traer software malicioso que le permita a un atacante tomar el control.</li>
+        <li>En 2013, unos atacantes entraron a los sistemas de un contratista de climatización (HVAC) contratado por Target. Desde esa red saltaron a la red de Target y de ahí a todas sus tiendas, donde instalaron malware en los puntos de venta para robar números de tarjetas de crédito.</li>
+        <li>En 2020 se documentó la instalación de switches Cisco Catalyst falsificados, que se detectaron porque no podían actualizar su software correctamente. Un equipo así podría traer software malicioso que le permita a un atacante tomar el control.</li>
       </ul>
     </section>
 

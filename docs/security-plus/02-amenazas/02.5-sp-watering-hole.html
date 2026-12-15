@@ -104,7 +104,7 @@
 
     <section>
       <h2 id="seccion-3">3. Envenenar solo una parte del agua</h2>
-      <p>Un caso real, de enero de 2017: los atacantes lograron envenenar los sitios web de organismos financieros de varios países, entre ellos un regulador financiero, una comisión bancaria y de valores, y un banco estatal.</p>
+      <p>Un caso real, de enero de 2017: los atacantes lograron envenenar los sitios web de la Polish Financial Supervision Authority (Polonia), de la National Banking and Stock Commission de México y del banco estatal de Uruguay.</p>
       <p>Una vez comprometidos los sitios, agregaron archivos JavaScript maliciosos en los servidores web. Pero fueron muy precisos sobre a quién infectar: no envenenaron toda el agua, solo una parte. <strong class="highlight">Solo las direcciones IP de ciertas organizaciones financieras</strong> recibían los archivos maliciosos; el resto de los visitantes veía el sitio normal, sin código malicioso.</p>
       <p>Los resultados nunca se hicieron públicos, así que no se sabe si los atacantes lograron el acceso que buscaban. Sí se sabe que infectaron una cantidad considerable de sitios.</p>
     </section>
@@ -145,7 +145,7 @@
       <h2 id="seccion-5">5. Defensa: defense in depth</h2>
       <p>No hay una sola medida que prevenga un watering hole attack. Hace falta una defensa en capas, lo que se conoce como <strong class="highlight">defense in depth</strong>: antivirus, firewall, intrusion prevention system (IPS) y otras capas de seguridad, para que si un dispositivo no reconoce algo malicioso, otra capa sí lo haga.</p>
       <p>Por eso suelen venir juntos el firewall y el IPS. El firewall puede dejar pasar el tráfico, pero cuando ese tráfico llega al IPS, este reconoce que el contenido es malicioso. Por eso la idea de que <span class="error-mark">«con un buen firewall alcanza para frenar un watering hole»</span> es falsa: el tráfico hacia un sitio legítimo y conocido es justamente el que el firewall deja pasar.</p>
-      <p>En el caso de 2017, los visitantes con las direcciones IP elegidas que tenían un antivirus actualizado recibieron un aviso de que se había detectado código malicioso, y el antivirus evitó que se ejecutara en su equipo. Cuantas más capas, más probabilidades de reconocer y bloquear el software malicioso.</p>
+      <p>En el caso de 2017, los visitantes del sitio de la Polish Financial Supervision Authority con las direcciones IP elegidas que usaban el antivirus de Symantec recibieron un aviso de que se había detectado código malicioso, y el antivirus evitó que se ejecutara en su equipo. Cuantas más capas, más probabilidades de reconocer y bloquear el software malicioso.</p>
       <p>Distintas fuentes suman otras medidas:</p>
       <ul>
         <li>Mantener los sistemas y el software al día con los parches de seguridad y las definiciones del antivirus.</li>
