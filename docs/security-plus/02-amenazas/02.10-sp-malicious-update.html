@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Malicious update</title>
+<meta name="description" content="Malicious update: por qué una actualización puede traer malware, buenas prácticas antes de actualizar, cómo verificar la fuente y la firma digital, y el caso de SolarWinds Orion (2020).">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Malicious update">
+<meta property="og:description" content="Actualizaciones comprometidas: backups, fuentes confiables, firma digital y el caso de SolarWinds Orion.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Malicious update",
+  "description": "Malicious update: por qué una actualización puede traer malware, buenas prácticas antes de actualizar, cómo verificar la fuente y la firma digital, y el caso de SolarWinds Orion (2020).",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 10
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Malicious update</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un malicious update</a></li>
+          <li><a href="#seccion-2">2. Buenas prácticas antes de actualizar</a></li>
+          <li><a href="#seccion-3">3. Cómo verificar una actualización</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. De dónde viene el aviso</a></li>
+              <li><a href="#seccion-3-2">3.2. La firma digital</a></li>
+              <li><a href="#seccion-3-3">3.3. Las actualizaciones automáticas</a></li>
+              <li><a href="#seccion-3-4">3.4. Cuánto confiar en cada fuente</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. El caso de SolarWinds Orion (2020)</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un malicious update</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Dentro de las vulnerabilidades de aplicaciones (application), este contenido cubre malicious update.</p>
+      <p>Los profesionales de seguridad repiten siempre lo mismo: mantener el sistema operativo al día, parchear todas las aplicaciones e instalar cada actualización lo antes posible, para evitar las vulnerabilidades del código viejo.</p>
+      <p>Pero al instalar una aplicación siempre existe el riesgo de que traiga software malicioso adentro, y con las actualizaciones pasa lo mismo: <strong class="highlight">cada actualización es, en la práctica, instalar una aplicación nueva</strong>. Un atacante puede encontrar la forma de meter su código malicioso dentro de la actualización misma.</p>
+      <p>Un malicious update es eso: una actualización que parece legítima pero trae contenido malicioso. La víctima cree que instala un parche y termina instalando software comprometido, a través de un mecanismo en el que confía.</p>
+      <aside class="callout">
+        <p>Relevante: no es lo mismo que vulnerable software (ver 02.2). En vulnerable software, el software tiene una falla que se puede explotar; en un malicious update, el problema es que la actualización misma está comprometida.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Buenas prácticas antes de actualizar</h2>
+      <p>Que haya que actualizar rápido no quiere decir que haya que hacerlo sin cuidado. Hay dos prácticas básicas:</p>
+      <ul>
+        <li><strong>Tener un backup:</strong> antes de hacer cualquier cambio en un sistema. Si algo sale mal durante la actualización, se puede volver a la configuración anterior y seguir funcionando.</li>
+        <li><strong>Usar fuentes confiables:</strong> que el software de la actualización venga de una fuente que se usa habitualmente, o que está asociada normalmente a ese proceso de actualización.</li>
+      </ul>
+      <p>Vale la pena repetirlo: <strong class="highlight">el backup resuelve muchos problemas</strong> si algo sale mal al actualizar.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Cómo verificar una actualización</h2>
+      <p>Muchas veces las actualizaciones se instalan desde un archivo descargado de un sitio de terceros. Por eso hay que mirar <strong class="highlight">de dónde se descarga el archivo</strong> y entender qué puede pasar si se instala.</p>
+
+      <h3 id="seccion-3-1">3.1. De dónde viene el aviso</h3>
+      <p>Un ejemplo de aviso de actualización es el del navegador Chrome: «Estás usando una versión antigua. Actualizá ahora para que tu navegador Chrome siga funcionando de forma fluida y segura. La descarga empieza automáticamente; si no, hacé clic aquí», con un botón Update Chrome.</p>
+      <ul>
+        <li>Si el aviso aparece al abrir el navegador, antes de visitar cualquier sitio, se le puede tener una confianza razonable.</li>
+        <li>Si aparece después de entrar a un enlace de una búsqueda en Google, hay dudas sobre si es legítimo, y conviene revisar más antes de hacer clic en Update Chrome.</li>
+        <li>Un pop-up cualquiera durante la navegación que dice «hacé clic aquí para actualizar» puede no ser un aviso legítimo.</li>
+      </ul>
+      <p>Para tener mucha confianza en un parche, lo mejor es descargarlo directamente del sitio del desarrollador de la aplicación, o de un sitio que habitualmente aloja ese tipo de parches.</p>
+
+      <h3 id="seccion-3-2">3.2. La firma digital</h3>
+      <p>Muchos sistemas operativos solo instalan aplicaciones que estén firmadas digitalmente. Durante la actualización aparece un mensaje que indica que la aplicación es de Microsoft, de Adobe o de Google, y se puede ver la firma digital de esa actualización.</p>
+      <p>Como la firma la pone el desarrollador de la aplicación y el sistema operativo la valida, se puede tener un alto nivel de confianza en que la actualización es legítima.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo describen como code signing del fabricante del sistema operativo, que protege contra el intento de instalar una actualización falsa que en realidad debilita la seguridad del sistema operativo.</p>
+      </aside>
+
+      <h3 id="seccion-3-3">3.3. Las actualizaciones automáticas</h3>
+      <p>Algunas aplicaciones traen su propio proceso de actualización. Ese proceso suele incluir controles de seguridad y firmas digitales: aunque no se vea la firma, la aplicación hace la verificación automáticamente.</p>
+      <p>Es un proceso de mucha confianza, porque la actualiza la propia aplicación, no hay que descargar archivos a mano y se verifica que la actualización venga del fabricante del software. Aun así, no es una garantía del 100 % de que el código sea legítimo.</p>
+
+      <h3 id="seccion-3-4">3.4. Cuánto confiar en cada fuente</h3>
+      <table class="matrix-table">
+        <caption>Confianza según el origen de la actualización</caption>
+        <thead>
+          <tr>
+            <th scope="col">Origen</th>
+            <th scope="col">Confianza</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Pop-up durante la navegación o después de entrar desde una búsqueda</th>
+            <td data-label="Confianza">Dudosa: revisar antes de hacer clic</td>
+          </tr>
+          <tr>
+            <th scope="row">Aviso al abrir la aplicación, antes de visitar otros sitios</th>
+            <td data-label="Confianza">Razonable</td>
+          </tr>
+          <tr>
+            <th scope="row">Descarga directa del sitio del desarrollador</th>
+            <td data-label="Confianza">Alta</td>
+          </tr>
+          <tr>
+            <th scope="row">Actualización firmada digitalmente y validada por el sistema operativo</th>
+            <td data-label="Confianza">Alta</td>
+          </tr>
+          <tr>
+            <th scope="row">Proceso de actualización propio de la aplicación</th>
+            <td data-label="Confianza">Alta, pero no es una garantía del 100 %</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. El caso de SolarWinds Orion (2020)</h2>
+      <p>En diciembre de 2020, la empresa SolarWinds informó que su aplicación Orion distribuía a los usuarios actualizaciones que contenían software malicioso.</p>
+      <ul>
+        <li>Meses antes, los atacantes habían logrado acceso al sistema de desarrollo de SolarWinds y habían metido su propio código en el software.</li>
+        <li>Ese código malicioso se sumó a las actualizaciones normales que preparaban los demás desarrolladores de la empresa.</li>
+        <li>El paquete completo se firmó digitalmente y se distribuyó automáticamente a los usuarios, siguiendo el proceso interno de actualización de Orion.</li>
+        <li>Para cualquiera, era una actualización normal de un desarrollador legítimo.</li>
+      </ul>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 240" role="img" aria-labelledby="orion-titulo orion-desc">
+          <title id="orion-titulo">Cómo se distribuyó el malicious update de Orion</title>
+          <desc id="orion-desc">Cinco pasos en vertical, unidos por flechas: 1, los atacantes entran al sistema de desarrollo de SolarWinds; 2, meten su código en Orion; 3, la actualización se firma digitalmente; 4, se distribuye automáticamente; 5, los atacantes obtienen acceso a los clientes.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="29" text-anchor="middle">1. Entran al desarrollo</text>
+          <line class="diagram__msg" x1="136" y1="40" x2="136" y2="55"/>
+          <path class="diagram__head" d="M130 49 L136 55 L142 49"/>
+          <rect class="diagram__box" x="18" y="56" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="77" text-anchor="middle">2. Su código en Orion</text>
+          <line class="diagram__msg" x1="136" y1="88" x2="136" y2="103"/>
+          <path class="diagram__head" d="M130 97 L136 103 L142 97"/>
+          <rect class="diagram__box" x="18" y="104" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="125" text-anchor="middle">3. Update firmado</text>
+          <line class="diagram__msg" x1="136" y1="136" x2="136" y2="151"/>
+          <path class="diagram__head" d="M130 145 L136 151 L142 145"/>
+          <rect class="diagram__box" x="18" y="152" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="173" text-anchor="middle">4. Distribución automática</text>
+          <line class="diagram__msg" x1="136" y1="184" x2="136" y2="199"/>
+          <path class="diagram__head" d="M130 193 L136 199 L142 193"/>
+          <rect class="diagram__box" x="18" y="200" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="221" text-anchor="middle">5. Acceso a los clientes</text>
+        </svg>
+        <figcaption>El código malicioso viajó por el proceso de actualización legítimo, firmado por la propia empresa.</figcaption>
+      </figure>
+      <p>Orion es un software de administración de alto nivel, y lo usaban algunas de las organizaciones más grandes del mundo. Hasta unos 18 000 clientes pudieron haber instalado la actualización comprometida, con control total para el atacante del sistema donde corría Orion. En febrero de 2021, el gobierno de Estados Unidos confirmó que los atacantes habían entrado a nueve organismos federales y a unas cien empresas privadas. Desde Orion, saltaron a otros sistemas no protegidos de esas organizaciones.</p>
+      <p>Por eso <span class="error-mark">«si la actualización está firmada digitalmente por el fabricante, es segura»</span> es falso: la de Orion estaba firmada. Este tipo de ataque es relativamente raro, pero muestra que un atacante puede usar <strong class="highlight">un proceso de confianza</strong> para distribuir su código automáticamente a cientos o miles de sistemas.</p>
+      <aside class="callout">
+        <p>Relevante: un malicious update puede venir de un compromiso de supply chain (ver 02.2), como en este caso, en el que los atacantes entraron por el fabricante del software. Pero supply chain es más amplio: incluye proveedores, fabricantes y otros terceros.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué una actualización puede ser un riesgo, si actualizar es una medida de seguridad?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque instalar una actualización es instalar una aplicación nueva, y un atacante puede meter su código malicioso dentro de la actualización.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Sistemas va a actualizar un servidor de techcorp.local. ¿Qué debería tener antes de empezar y por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un backup, para poder volver a la configuración anterior si algo sale mal durante la actualización.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un empleado entra a un sitio desde una búsqueda en Google y aparece un aviso para actualizar Chrome. ¿Qué debería hacer?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Desconfiar y no hacer clic: puede no ser legítimo. Si necesita actualizar, conviene hacerlo desde el propio navegador o desde el sitio del desarrollador.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál es la forma de obtener un parche que da más confianza al descargarlo a mano?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Descargarlo directamente del sitio del desarrollador de la aplicación.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué una actualización firmada digitalmente da un alto nivel de confianza?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque la firma la pone el desarrollador de la aplicación y el sistema operativo la valida antes de instalar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una aplicación se actualiza sola con su propio proceso. ¿Es una garantía absoluta de que el código es legítimo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>No. Es un proceso de mucha confianza, porque verifica que la actualización venga del fabricante, pero no es una garantía del 100 %.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En el caso de SolarWinds Orion, ¿por qué los clientes no detectaron la actualización maliciosa?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque llegó por el proceso de actualización normal de Orion, firmada digitalmente por SolarWinds: parecía una actualización legítima.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál es la diferencia entre vulnerable software y un malicious update?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En vulnerable software, el software tiene una falla explotable. En un malicious update, la actualización misma está comprometida y trae contenido malicioso.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Application</li>
+      <li>Malicious update</li>
+      <li>Patching</li>
+      <li>Backup</li>
+      <li>Digital signature</li>
+      <li>Code signing</li>
+      <li>SolarWinds</li>
+      <li>Orion</li>
+      <li>Supply chain</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.9-sp-race-conditions.html">← 02.9 - Race conditions</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>

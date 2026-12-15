@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Race conditions</title>
+<meta name="description" content="Race conditions: dos eventos casi simultáneos que la aplicación no tiene en cuenta, el ataque TOCTOU (time-of-check y time-of-use), un ejemplo bancario paso a paso y los casos del Mars rover Spirit y Pwn2Own 2023.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Race conditions">
+<meta property="og:description" content="TOCTOU, un ejemplo bancario paso a paso y dos casos reales de race conditions.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Race conditions",
+  "description": "Race conditions: dos eventos casi simultáneos que la aplicación no tiene en cuenta, el ataque TOCTOU (time-of-check y time-of-use), un ejemplo bancario paso a paso y los casos del Mars rover Spirit y Pwn2Own 2023.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 9
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Race conditions</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es una race condition</a></li>
+          <li><a href="#seccion-2">2. TOCTOU: time-of-check to time-of-use</a></li>
+          <li><a href="#seccion-3">3. Ejemplo: transferencias entre cuentas</a></li>
+          <li><a href="#seccion-4">4. Casos reales</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Mars rover Spirit (2004)</a></li>
+              <li><a href="#seccion-4-2">4.2. Tesla Model 3 en Pwn2Own (2023)</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es una race condition</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Dentro de las vulnerabilidades de aplicaciones (application), este contenido cubre race conditions, con sus dos momentos: time-of-check (TOC) y time-of-use (TOU).</p>
+      <p>Una race condition ocurre cuando dos eventos suceden casi al mismo tiempo en una aplicación, y la aplicación <strong class="highlight">no tiene en cuenta que pueden ocurrir en simultáneo</strong>.</p>
+      <p>Los desarrolladores suelen controlar esto al construir una aplicación. Pero a veces una combinación de eventos dentro de la aplicación produce un resultado inesperado: ese es el caso de manual de una race condition.</p>
+      <aside class="callout">
+        <p>Relevante: es un problema de timing y de sincronización. No es un engaño al usuario, como el social engineering, ni un problema de límites de memoria, como el buffer overflow (ver 02.8).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. TOCTOU: time-of-check to time-of-use</h2>
+      <p>Un tipo común de race condition es el ataque TOCTOU (time-of-check to time-of-use). La aplicación consulta el sistema para obtener un valor guardado y, después, hace algo con ese valor. Hay dos momentos:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Time-of-check (TOC)</dt>
+          <dd>El momento en que la aplicación verifica o lee el valor.</dd>
+        </div>
+        <div>
+          <dt>Time-of-use (TOU)</dt>
+          <dd>El momento en que la aplicación usa ese valor para hacer algo.</dd>
+        </div>
+      </dl>
+      <p>A veces, entre esos dos momentos, otro proceso cambia el valor sin que la aplicación se entere. Si la aplicación no tiene en cuenta que el valor pudo cambiar, <strong class="highlight">actúa sobre un dato que ya no es válido</strong>, y ahí está la race condition.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 172" role="img" aria-labelledby="toctou-titulo toctou-desc">
+          <title id="toctou-titulo">La ventana entre time-of-check y time-of-use</title>
+          <desc id="toctou-desc">Tres pasos en vertical, unidos por flechas. Primero, time-of-check: la aplicación lee el valor. En el medio, con borde punteado, otro proceso cambia el valor. Último, time-of-use: la aplicación usa el valor viejo.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="44" rx="4"/>
+          <text class="diagram__actor" x="136" y="27" text-anchor="middle">Time-of-check</text>
+          <text class="diagram__boxlabel" x="136" y="45" text-anchor="middle">Lee el valor</text>
+          <line class="diagram__msg" x1="136" y1="52" x2="136" y2="67"/>
+          <path class="diagram__head" d="M130 61 L136 67 L142 61"/>
+          <rect class="diagram__box diagram__box--off" x="18" y="68" width="236" height="36" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="91" text-anchor="middle">Otro proceso cambia el valor</text>
+          <line class="diagram__msg" x1="136" y1="104" x2="136" y2="119"/>
+          <path class="diagram__head" d="M130 113 L136 119 L142 113"/>
+          <rect class="diagram__box" x="18" y="120" width="236" height="44" rx="4"/>
+          <text class="diagram__actor" x="136" y="139" text-anchor="middle">Time-of-use</text>
+          <text class="diagram__boxlabel" x="136" y="157" text-anchor="middle">Usa el valor viejo</text>
+        </svg>
+        <figcaption>El riesgo está en la ventana entre la verificación y el uso (borde punteado).</figcaption>
+      </figure>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes dan un ejemplo clásico con archivos. Un programa verifica que tiene permiso para escribir un archivo y después lo abre. Entre la verificación y la apertura, el atacante reemplaza el archivo por un enlace simbólico (symlink) a un archivo sensible, y el programa termina escribiendo en ese archivo.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Ejemplo: transferencias entre cuentas</h2>
+      <p>Dos usuarios mueven dinero entre dos cuentas, A y B, que empiezan con 100 dólares cada una. Los dos quieren transferir 50 dólares de la cuenta A a la cuenta B.</p>
+      <p>La race condition existe por una decisión del desarrollador: <strong class="highlight">los depósitos se actualizan al instante, pero los retiros no</strong>. Cuando alguien saca dinero de una cuenta, el registro (ledger) puede no actualizarse enseguida para los demás usuarios.</p>
+      <table class="matrix-table">
+        <caption>Saldos que ve cada usuario en cada paso</caption>
+        <thead>
+          <tr>
+            <th scope="col">Paso</th>
+            <th scope="col">Cuenta A</th>
+            <th scope="col">Cuenta B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. El usuario 1 consulta los saldos</th>
+            <td data-label="Cuenta A">100</td>
+            <td data-label="Cuenta B">100</td>
+          </tr>
+          <tr>
+            <th scope="row">2. El usuario 2 consulta los saldos</th>
+            <td data-label="Cuenta A">100</td>
+            <td data-label="Cuenta B">100</td>
+          </tr>
+          <tr>
+            <th scope="row">3. El usuario 1 deposita 50 en B</th>
+            <td data-label="Cuenta A">100</td>
+            <td data-label="Cuenta B">150</td>
+          </tr>
+          <tr>
+            <th scope="row">4. El usuario 2 deposita 50 en B</th>
+            <td data-label="Cuenta A">100</td>
+            <td data-label="Cuenta B">200</td>
+          </tr>
+          <tr>
+            <th scope="row">5. El usuario 1 retira 50 de A</th>
+            <td data-label="Cuenta A">50</td>
+            <td data-label="Cuenta B">200</td>
+          </tr>
+          <tr>
+            <th scope="row">6. El usuario 2 retira 50 de A</th>
+            <td data-label="Cuenta A">50 (debería ser 0)</td>
+            <td data-label="Cuenta B">200</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Hasta el paso 4 todo funciona como se espera, porque los depósitos se ven al instante. En el paso 6 ocurre la race condition: el usuario 2 no ve el retiro que hizo el usuario 1, así que su resultado final es 50 dólares en A y 200 en B. En realidad, la cuenta A debería quedar en 0.</p>
+      <p>Este tipo de race condition puede aparecer en cualquier lugar donde la aplicación no tenga en cuenta alguno de los muchos eventos que pueden ocurrir.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Casos reales</h2>
+      <p>Las race conditions aparecen en sistemas muy distintos, de un vehículo en otro planeta a un auto.</p>
+
+      <h3 id="seccion-4-1">4.1. Mars rover Spirit (2004)</h3>
+      <p>En 2004 hubo una race condition en Marte, con el rover Spirit. El rover tenía un mecanismo de seguridad: si detectaba un error fatal, se reiniciaba solo.</p>
+      <p>El problema estaba en el sistema de archivos. Durante el reinicio, el rover detectaba un error en el sistema de archivos y, como estaba programado para reiniciarse ante ese error, se reiniciaba. Al volver, se encontraba exactamente con el mismo error y se reiniciaba otra vez: un reboot loop.</p>
+      <p>Los desarrolladores lograron enviarle al rover código adicional para saltear ese error y volver a ponerlo en funcionamiento.</p>
+
+      <h3 id="seccion-4-2">4.2. Tesla Model 3 en Pwn2Own (2023)</h3>
+      <p>En la competencia Pwn2Own de Vancouver 2023, el equipo Synacktiv atacó el Gateway de un Tesla Model 3 con un ataque TOCTOU. Con eso ganaron un premio de 100 000 dólares, y se quedaron con el Tesla.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué falla en una race condition: la memoria, el usuario o el timing?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>El timing: dos eventos ocurren casi al mismo tiempo y la aplicación no tiene en cuenta que pueden ser simultáneos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué significan TOC y TOU?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Time-of-check: el momento en que la aplicación verifica o lee un valor. Time-of-use: el momento en que usa ese valor.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué es peligroso que pase tiempo entre el check y el use?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque otro proceso puede cambiar el valor en ese intervalo, y la aplicación termina actuando sobre un dato que ya no es válido.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">En el ejemplo bancario, ¿qué decisión del desarrollador generó la race condition?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Que los depósitos se actualicen al instante pero los retiros no: un usuario no ve el retiro que hizo el otro.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Dos usuarios retiran 50 dólares de una cuenta con 100. Al final, el sistema muestra 50 en lugar de 0. ¿Qué vulnerabilidad es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una race condition: el segundo retiro se hizo sobre un saldo que no reflejaba el primero.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un programa de techcorp.local verifica que tiene permiso para escribir un archivo y, un instante después, lo abre. Entre las dos acciones, el atacante reemplaza el archivo por un symlink a un archivo sensible. ¿Qué ataque es?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un TOCTOU (time-of-check to time-of-use): el atacante cambia el recurso entre la verificación y el uso.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué le pasó al Mars rover Spirit en 2004?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Entró en un reboot loop: al reiniciarse por un error del sistema de archivos, volvía a encontrar el mismo error y se reiniciaba otra vez. Los desarrolladores le enviaron código para saltearlo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Contra qué parte del Tesla Model 3 fue el TOCTOU de Pwn2Own 2023 y qué ganaron?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Contra el Gateway. Ganaron 100 000 dólares y el auto.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Application</li>
+      <li>Race condition</li>
+      <li>TOCTOU</li>
+      <li>Time-of-check</li>
+      <li>Time-of-use</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.8-sp-buffer-overflow.html">← 02.8 - Buffer overflow</a>
+      <a href="02.10-sp-malicious-update.html">02.10 - Malicious update →</a>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
