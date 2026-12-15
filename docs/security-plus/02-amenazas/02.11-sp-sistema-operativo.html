@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Vulnerabilidades del sistema operativo</title>
+<meta name="description" content="OS-based vulnerabilities: por qué el sistema operativo es un blanco atractivo, cómo se descubren y se corrigen, el Patch Tuesday de Microsoft y las buenas prácticas para actualizar.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Vulnerabilidades del sistema operativo">
+<meta property="og:description" content="El sistema operativo como blanco, el ciclo del parche, Patch Tuesday y buenas prácticas de actualización.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Vulnerabilidades del sistema operativo",
+  "description": "OS-based vulnerabilities: por qué el sistema operativo es un blanco atractivo, cómo se descubren y se corrigen, el Patch Tuesday de Microsoft y las buenas prácticas para actualizar.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 11
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Vulnerabilidades del sistema operativo</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es una OS-based vulnerability</a></li>
+          <li><a href="#seccion-2">2. De la falla al parche</a></li>
+          <li><a href="#seccion-3">3. Patch Tuesday</a></li>
+          <li><a href="#seccion-4">4. Buenas prácticas para actualizar</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es una OS-based vulnerability</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Este contenido cubre las vulnerabilidades del sistema operativo (operating system-based).</p>
+      <p>Una OS-based vulnerability es una debilidad del propio sistema operativo, no de una aplicación puntual. Los sistemas operativos son plataformas de base y todos usamos uno, así que, para un atacante, <strong class="highlight">son un lugar muy atractivo para buscar vulnerabilidades</strong>.</p>
+      <p>Además, son muy complejos: se estima que Windows 11 tiene decenas de millones de líneas de código. Cuanto más código tiene un sistema operativo, más oportunidades hay de que aparezcan vulnerabilidades. El sistema operativo que estás usando ahora seguramente tiene vulnerabilidades que todavía nadie conoce.</p>
+      <aside class="callout">
+        <p>Relevante: la clave es en qué capa está la falla. Si está en una aplicación concreta (un navegador, un lector de PDF), es una application vulnerability (ver 02.7 a 02.10). Si está en el sistema operativo o en sus funciones de base, es una OS-based vulnerability, y su impacto puede ser mayor, porque afecta a todo lo que corre encima.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. De la falla al parche</h2>
+      <p>Mantener el sistema operativo actualizado <strong class="highlight">cierra las vulnerabilidades conocidas</strong>. El ciclo es así:</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 192" role="img" aria-labelledby="ciclo-titulo ciclo-desc">
+          <title id="ciclo-titulo">De la vulnerabilidad al parche</title>
+          <desc id="ciclo-desc">Cuatro pasos en vertical, unidos por flechas: 1, investigadores o atacantes encuentran la falla; 2, se reporta al fabricante del software; 3, el fabricante crea un parche y una actualización; 4, la instalamos en nuestros sistemas.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="29" text-anchor="middle">1. Alguien encuentra la falla</text>
+          <line class="diagram__msg" x1="136" y1="40" x2="136" y2="55"/>
+          <path class="diagram__head" d="M130 49 L136 55 L142 49"/>
+          <rect class="diagram__box" x="18" y="56" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="77" text-anchor="middle">2. Se reporta al fabricante</text>
+          <line class="diagram__msg" x1="136" y1="88" x2="136" y2="103"/>
+          <path class="diagram__head" d="M130 97 L136 103 L142 97"/>
+          <rect class="diagram__box" x="18" y="104" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="125" text-anchor="middle">3. El fabricante crea el parche</text>
+          <line class="diagram__msg" x1="136" y1="136" x2="136" y2="151"/>
+          <path class="diagram__head" d="M130 145 L136 151 L142 145"/>
+          <rect class="diagram__box" x="18" y="152" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="173" text-anchor="middle">4. Lo instalamos</text>
+        </svg>
+        <figcaption>Quien encuentra la falla puede ser un investigador o un atacante.</figcaption>
+      </figure>
+      <p>Investigadores y atacantes encuentran las vulnerabilidades, se reportan al fabricante del software, el fabricante crea un parche y una actualización, y la instalamos en nuestros sistemas.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Patch Tuesday</h2>
+      <p>En el caso de Microsoft Windows, las actualizaciones del sistema operativo llegan todos los meses, en el llamado Patch Tuesday: <strong class="highlight">el segundo martes de cada mes</strong>. Ese día, Microsoft publica conjuntos completos de parches, y los profesionales de seguridad empiezan a probarlos e implementarlos en sus sistemas.</p>
+      <p>Un ejemplo es el Patch Tuesday del 9 de mayo de 2023, en el que Microsoft publicó casi 50 parches de seguridad para los sistemas operativos Windows y otras aplicaciones. Entre las vulnerabilidades que resolvió había:</p>
+      <div class="stats-row">
+        <div class="stats-row__item">
+          <span class="stats-row__number">8</span>
+          <span class="stats-row__label">Elevation of Privilege</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">4</span>
+          <span class="stats-row__label">Security Feature Bypass</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">12</span>
+          <span class="stats-row__label">Remote Code Execution</span>
+        </div>
+      </div>
+      <p>Además había otras categorías. Aunque es una cantidad grande, el Patch Tuesday anterior, de abril de 2023, había corregido casi 100 vulnerabilidades.</p>
+      <p>Para ver los últimos parches disponibles para Windows, se puede consultar el Microsoft Security Response Center en <code>MSRC.microsoft.com</code>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Buenas prácticas para actualizar</h2>
+      <ul>
+        <li><strong>Planificar siempre la actualización:</strong> cuando llega la actualización mensual, o una a pedido en otro momento, hay que parchear lo antes posible. Apenas se anuncia una vulnerabilidad desconocida hasta entonces, los atacantes empiezan a hacerle ingeniería inversa para usarla contra otros sistemas. Si el sistema se parchea antes de que tengan el código de ataque, queda protegido.</li>
+        <li><strong>Probar antes de producción:</strong> en casa puede alcanzar con tener un backup y aplicar el parche. En entornos grandes y complejos, con cientos o miles de dispositivos, conviene probarlo antes de implementarlo en producción, para asegurarse de que no rompa otra cosa del sistema operativo.</li>
+        <li><strong>Prever el reinicio:</strong> algunos parches se instalan solos, en segundo plano, sin más trabajo. Otros, sobre todo los de las partes centrales del sistema operativo, requieren reiniciar el equipo para quedar aplicados. En ese caso, hay que guardar todos los datos antes de reiniciar.</li>
+        <li><strong>Tener un backup:</strong> aun con todas las precauciones y pruebas, pueden aparecer problemas después de poner el parche en producción. Con un backup conocido y en buen estado (known good backup), se puede volver a la configuración anterior a la instalación.</li>
+      </ul>
+      <p>Por eso <span class="error-mark">«si el parche se probó antes de producción, el backup ya no hace falta»</span> es falso: <strong class="highlight">las pruebas no garantizan que no aparezcan problemas</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes señalan que estas vulnerabilidades se suelen resolver actualizando el sistema operativo, y que muchas empresas siguen usando sistemas sin soporte, como Windows XP y Windows 7, para los que ya no hay actualizaciones (ver 02.2).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué los sistemas operativos son un blanco atractivo para los atacantes?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque son plataformas de base que usa todo el mundo, y porque son muy complejos: cuanto más código tienen, más oportunidades hay de que aparezcan vulnerabilidades.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una falla permite elevar privilegios a través de un servicio propio del sistema operativo. ¿Es una application vulnerability o una OS-based vulnerability?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una OS-based vulnerability: la falla está en el sistema operativo, no en una aplicación concreta.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué es el Patch Tuesday y cuándo ocurre?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Es el día en que Microsoft publica sus conjuntos de parches mensuales para Windows: el segundo martes de cada mes.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué conviene parchear lo antes posible cuando se anuncia una vulnerabilidad?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque los atacantes empiezan a hacerle ingeniería inversa para crear código de ataque. Si el sistema se parchea antes, queda protegido.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Sistemas administra miles de equipos en techcorp.local. ¿Qué debería hacer antes de implementar un parche en producción?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Probarlo, para asegurarse de que no rompa otra cosa del sistema operativo, y tener un backup.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un parche de una parte central del sistema operativo pide reiniciar. ¿Qué hay que hacer antes?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Guardar todos los datos y después reiniciar el equipo para que el parche quede aplicado.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Después de instalar un parche probado, un servidor empieza a fallar. ¿Qué permite volver atrás?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Un backup conocido y en buen estado (known good backup), para restaurar la configuración anterior al parche.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Dónde se pueden consultar los últimos parches de seguridad para Windows?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>En el Microsoft Security Response Center (MSRC.microsoft.com).</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Operating system (OS)-based</li>
+      <li>Patching</li>
+      <li>Patch Tuesday</li>
+      <li>Microsoft Windows</li>
+      <li>MSRC</li>
+      <li>Backup</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.10-sp-malicious-update.html">← 02.10 - Malicious update</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
