@@ -217,17 +217,17 @@
           </details>
         </li>
         <li class="quiz__item">
-          <p class="quiz__question">¿Qué le pasó al Mars rover Spirit en 2004?</p>
+          <p class="quiz__question">¿Qué es un ataque TOCTOU y en qué momento actúa el atacante?</p>
           <details class="quiz__answer">
             <summary class="quiz__summary">Ver respuesta</summary>
-            <p>Entró en un reboot loop: al reiniciarse por un error del sistema de archivos, volvía a encontrar el mismo error y se reiniciaba otra vez. Los desarrolladores le enviaron código para saltearlo.</p>
+            <p>Es un tipo común de race condition. El atacante cambia el valor o el recurso entre el momento en que la aplicación lo verifica (time-of-check) y el momento en que lo usa (time-of-use).</p>
           </details>
         </li>
         <li class="quiz__item">
-          <p class="quiz__question">¿Contra qué parte del Tesla Model 3 fue el TOCTOU de Pwn2Own 2023 y qué ganaron?</p>
+          <p class="quiz__question">¿En qué partes de una aplicación puede aparecer una race condition?</p>
           <details class="quiz__answer">
             <summary class="quiz__summary">Ver respuesta</summary>
-            <p>Contra el Gateway. Ganaron 100 000 dólares y el auto.</p>
+            <p>En cualquier lugar donde la aplicación no tenga en cuenta alguno de los muchos eventos que pueden ocurrir, en especial si pueden pasar al mismo tiempo.</p>
           </details>
         </li>
       </ol>
