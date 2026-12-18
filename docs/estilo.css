@@ -981,3 +981,24 @@ figure.diagram figcaption {
     content-visibility: visible;
   }
 }
+
+/* ---------- 22. Opciones de las preguntas tipo examen ----------
+   Lista de opciones A, B, C, D de una pregunta de repaso (sección 21).
+   Estructura: li.quiz__item > p.quiz__question + ol.quiz__options
+   + details.quiz__answer. La letra la pone la lista (upper-alpha), así
+   la respuesta puede citarla («B. …»). Si la pregunta está en otro
+   idioma, el p y el ol llevan su atributo lang. */
+.quiz__options {
+  list-style: upper-alpha;
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.quiz__options li {
+  margin-bottom: var(--space-1);
+}
+
+.quiz__options li::marker {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}

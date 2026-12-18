@@ -212,9 +212,14 @@ BEM: `.ficha__header`, `.topic__summary`).
   antes.
 - **Referencias a otros contenidos:** como texto, "(ver 02.5)". El enlace lo
   decide el autor en cada caso. No se citan contenidos que todavía no existen.
-- **Preguntas de repaso:** preguntan por la teoría del contenido. Los casos y
-  ejemplos reales se cuentan en el texto, pero no se pregunta por sus detalles
-  (quién, cuándo, qué ganó).
+- **Preguntas de repaso:** tipo examen, en inglés. Cada una tiene un escenario
+  o una pregunta (con BEST, MOST o similar), cuatro opciones en
+  `ol.quiz__options` (las letras A a D las pone el CSS) y la explicación en
+  español. La explicación empieza con la letra y la opción correcta en
+  `strong` («B. VM escape.») y dice por qué fallan las demás. La pregunta y
+  las opciones llevan `lang="en"`. Preguntan por la teoría del contenido: los
+  casos y ejemplos reales se cuentan en el texto, pero no se pregunta por sus
+  detalles (quién, cuándo, qué ganó).
 - Idioma `es`; archivos en UTF-8 con `<meta charset>`. Las tildes y la ñ se
   escriben directamente; las entidades se reservan para `&`, `<` y `>`.
 

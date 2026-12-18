@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Vulnerabilidades de virtualización</title>
+<meta name="description" content="Virtualization vulnerabilities: por qué las máquinas virtuales necesitan la misma seguridad que los equipos físicos, VM escape, el caso de Pwn2Own 2017 y resource reuse en un hypervisor.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Vulnerabilidades de virtualización">
+<meta property="og:description" content="VM escape y resource reuse: cuando falla el aislamiento entre máquinas virtuales de un mismo hypervisor.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Vulnerabilidades de virtualización",
+  "description": "Virtualization vulnerabilities: por qué las máquinas virtuales necesitan la misma seguridad que los equipos físicos, VM escape, el caso de Pwn2Own 2017 y resource reuse en un hypervisor.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 15
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Vulnerabilidades de virtualización</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Seguridad en entornos virtuales</a></li>
+          <li><a href="#seccion-2">2. VM escape</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Qué es</a></li>
+              <li><a href="#seccion-2-2">2.2. El caso de Pwn2Own (2017)</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Resource reuse</a></li>
+          <li><a href="#seccion-4">4. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Seguridad en entornos virtuales</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Este contenido cubre las vulnerabilidades de virtualización, con sus dos ítems: virtual machine (VM) escape y resource reuse.</p>
+      <p>Con la infraestructura cloud se pueden crear máquinas virtuales en un instante, y muchas a la vez. En una nube, las VMs se crean y se destruyen constantemente durante un día normal de trabajo, lo que hace más difícil administrar su postura de seguridad. Además, pueden tener configuraciones distintas: otra cantidad de CPUs, con capacidades diferentes, otra cantidad de memoria o de almacenamiento.</p>
+      <p>Una VM corre un sistema operativo, como Windows o Linux, así que hay que aplicarle <strong class="highlight">las mismas buenas prácticas de seguridad que a un equipo físico</strong>. En los entornos virtuales también aparecen vulnerabilidades como la local privilege escalation, la command injection o la information disclosure. Pero además hay vulnerabilidades propias del mundo virtual.</p>
+      <aside class="callout">
+        <p>Relevante: la clave es en qué capa está la falla. Si está en la capa que separa y administra las máquinas virtuales (el hypervisor), es una virtualization vulnerability; si está en el sistema operativo invitado, es una OS-based vulnerability (ver 02.11).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. VM escape</h2>
+
+      <h3 id="seccion-2-1">2.1. Qué es</h3>
+      <p>Una VM es un sistema independiente, con su propia CPU, memoria, almacenamiento y demás recursos. En teoría, desde una máquina virtual no se puede pasar a lo que hay en otra VM del mismo hypervisor.</p>
+      <p>Sin embargo, hubo casos en los que investigadores encontraron formas de saltar entre VMs. Eso es un VM escape: el atacante <strong class="highlight">obtiene acceso a una máquina virtual y desde ahí llega al host o a otras VMs del mismo hypervisor</strong>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 176" role="img" aria-labelledby="escape-titulo escape-desc">
+          <title id="escape-titulo">VM escape entre máquinas virtuales de un mismo hypervisor</title>
+          <desc id="escape-desc">Tres máquinas virtuales, VM 1, VM 2 y VM 3, apoyadas sobre un mismo hypervisor. Una flecha sale de la VM 1, pasa por encima de la VM 2 y llega a la VM 3: es el VM escape.</desc>
+          <text class="diagram__label" x="136" y="24" text-anchor="middle">VM escape</text>
+          <path class="diagram__msg" d="M52 64 V36 H220 V62"/>
+          <path class="diagram__head" d="M214 54 L220 62 L226 54"/>
+          <rect class="diagram__box" x="16" y="64" width="72" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="52" y="93" text-anchor="middle">VM 1</text>
+          <rect class="diagram__box" x="100" y="64" width="72" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="93" text-anchor="middle">VM 2</text>
+          <rect class="diagram__box" x="184" y="64" width="72" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="220" y="93" text-anchor="middle">VM 3</text>
+          <rect class="diagram__box" x="16" y="128" width="240" height="40" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="153" text-anchor="middle">Hypervisor</text>
+        </svg>
+        <figcaption>El atacante entra a una VM y salta a otra del mismo hypervisor, rompiendo el aislamiento.</figcaption>
+      </figure>
+      <p>Algunos hypervisors administran decenas o incluso cientos de máquinas virtuales. Si se puede escapar de una VM y pasar a otra, se accede a muchísimos datos: sería un exploit enorme, que daría acceso a muchos sistemas a la vez y a todos sus datos.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes ponen el foco en el host: el atacante rompe el aislamiento de la VM para interactuar con el sistema host.</p>
+      </aside>
+
+      <h3 id="seccion-2-2">2.2. El caso de Pwn2Own (2017)</h3>
+      <p>Un ejemplo práctico de VM escape ocurrió en marzo de 2017, en la competencia Pwn2Own: un concurso de hacking en el que, si lográs vulnerar (pwn) el dispositivo, te lo llevás al terminar el concurso. Los atacantes encadenaron varias fallas:</p>
+      <ul>
+        <li>Usaron un bug en el motor de JavaScript de Microsoft Edge para acceder al sandbox que trae el navegador.</li>
+        <li>Desde ese sandbox, explotaron una vulnerabilidad del kernel de Windows 10, que les dio acceso total al sistema operativo invitado.</li>
+        <li>Desde ahí, aprovecharon un bug de simulación de hardware de VMware para saltar de una VM a otra del mismo hypervisor.</li>
+      </ul>
+      <p>Por suerte, la vulnerabilidad se mostró por primera vez en esa competencia, lo que le dio tiempo a VMware para crear y distribuir un parche antes de que alguien más pudiera aprovechar ese VM escape.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Resource reuse</h2>
+      <p>El hypervisor administra la relación entre el mundo físico y el virtual: le asigna a cada VM una cantidad de memoria, de almacenamiento, de red y de acceso a la CPU. Pero que un recurso esté asignado a una VM no significa que esa VM tenga acceso exclusivo a él.</p>
+      <p>Por ejemplo, un host con 4 GB de RAM física administra tres máquinas virtuales, con 2 GB asignados a cada una:</p>
+      <div class="stats-row">
+        <div class="stats-row__item">
+          <span class="stats-row__number">4 GB</span>
+          <span class="stats-row__label">RAM física del host</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">3 × 2 GB</span>
+          <span class="stats-row__label">RAM asignada a las VMs</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">6 GB</span>
+          <span class="stats-row__label">Total asignado</span>
+        </div>
+      </div>
+      <p>Las VMs tienen asignados 6 GB, pero solo hay 4 GB físicos. Se confía en que el hypervisor asigne memoria solo donde hace falta, y eso permite asignar 6 GB en un equipo que tiene 4. Por eso, en ciertos momentos, algunas áreas de memoria se comparten entre distintas máquinas virtuales.</p>
+      <p>El problema está en ese uso compartido. Normalmente, el hypervisor es el componente que impide que las VMs compartan información. Pero si tiene un bug en la administración de memoria, <strong class="highlight">una VM puede escribir en un área de memoria que otra VM después puede leer</strong>. Una vez que se actualiza el código del hypervisor, se corrige ese bug y ese uso compartido deja de ocurrir.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo explican también como datos sensibles que quedan en recursos del sistema y que otros procesos pueden leer. Por ejemplo, el almacenamiento de una VM eliminada que se reutiliza para una VM nueva sin limpiarlo antes.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A security analyst discovers that an attacker who compromised a guest VM was able to access data stored in other VMs running on the same hypervisor, even though there is no network connection between them. Which of the following BEST describes this vulnerability?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Resource reuse</li>
+            <li>VM escape</li>
+            <li>Local privilege escalation</li>
+            <li>SQL injection</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. VM escape.</strong> El atacante salió de la VM comprometida y llegó a otras VMs del mismo hypervisor, sin pasar por la red. Resource reuse es la lectura de datos que quedan en recursos compartidos o reutilizados, no el salto activo entre VMs. Una local privilege escalation sube permisos dentro del mismo sistema, y la SQL injection ataca una base de datos a través de una aplicación.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A hypervisor host has 4 GB of physical RAM and runs three VMs, each allocated 2 GB. Due to a memory management bug in the hypervisor, data written by one VM can be read by another VM. Which of the following vulnerabilities does this describe?</p>
+          <ol class="quiz__options" lang="en">
+            <li>VM escape</li>
+            <li>Buffer overflow</li>
+            <li>Resource reuse</li>
+            <li>Race condition</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Resource reuse.</strong> El hypervisor reparte más memoria de la que existe físicamente, así que algunas áreas se comparten, y el bug deja que una VM lea lo que escribió otra. En un VM escape el atacante salta de una VM a otra; el buffer overflow desborda un buffer dentro de una aplicación, y la race condition es un problema de timing.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following components is normally responsible for preventing one virtual machine from accessing the resources assigned to another virtual machine on the same host?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The guest operating system</li>
+            <li>The hypervisor</li>
+            <li>The host-based firewall</li>
+            <li>The virtual network adapter</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. The hypervisor.</strong> Administra la relación entre el hardware físico y las VMs, y es quien restringe que compartan información. El sistema operativo invitado solo controla lo que pasa dentro de su VM; el firewall y el adaptador de red virtual actúan sobre el tráfico de red, no sobre la memoria compartida.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the MOST likely reason a VM escape is considered a high-impact vulnerability?</p>
+          <ol class="quiz__options" lang="en">
+            <li>It only affects the guest operating system of the compromised VM.</li>
+            <li>It requires physical access to the hypervisor host.</li>
+            <li>A single hypervisor may run tens or hundreds of VMs, exposing many systems and their data at once.</li>
+            <li>It can be fully remediated by reinstalling the guest operating system.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C.</strong> Si el atacante escapa de una VM, puede llegar a muchas otras del mismo hypervisor y a todos sus datos. No se limita al sistema invitado comprometido (esa es justamente la diferencia), no requiere acceso físico y reinstalar el sistema invitado no corrige una falla del hypervisor.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An infrastructure team deletes a VM that belonged to an external vendor and immediately reuses its storage to create a new VM for the Finance department. Weeks later, fragments of the vendor's data are found in the Finance VM. Which of the following BEST describes this issue?</p>
+          <ol class="quiz__options" lang="en">
+            <li>VM escape</li>
+            <li>Resource reuse</li>
+            <li>Cross-site scripting</li>
+            <li>Misconfigured backups</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Resource reuse.</strong> El almacenamiento se reutilizó sin limpiarlo, y la VM nueva heredó datos de la anterior. No hay un atacante saltando entre VMs (VM escape), no es una vulnerabilidad web (XSS) y el problema no está en los backups, sino en el recurso reutilizado.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A vendor confirms that a memory management bug in its hypervisor allows data to be shared between VMs. Which of the following is the BEST way to address this vulnerability?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Install antivirus software on every guest VM.</li>
+            <li>Apply the vendor's update to the hypervisor.</li>
+            <li>Increase the amount of physical RAM on the host.</li>
+            <li>Disable the firewall on each guest VM.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B.</strong> La falla está en el código del hypervisor: una vez actualizado, ese uso compartido deja de ocurrir. El antivirus en las VMs no corrige el hypervisor, más RAM no elimina el bug y deshabilitar el firewall solo empeora la seguridad.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company runs dozens of Windows and Linux virtual machines in its cloud environment. Which of the following statements about securing these VMs is MOST accurate?</p>
+          <ol class="quiz__options" lang="en">
+            <li>VMs do not need patching because the hypervisor isolates them.</li>
+            <li>Only the hypervisor needs to be updated, not the guest operating systems.</li>
+            <li>VMs should follow the same security best practices as physical devices.</li>
+            <li>Vulnerabilities such as privilege escalation cannot occur inside a VM.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C.</strong> Cada VM corre un sistema operativo, así que necesita las mismas buenas prácticas que un equipo físico. El aislamiento del hypervisor no reemplaza el patching de los sistemas invitados, y dentro de una VM siguen pudiendo aparecer vulnerabilidades como la privilege escalation.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Virtualization</li>
+      <li>Virtual machine</li>
+      <li>Hypervisor</li>
+      <li>VM escape</li>
+      <li>Resource reuse</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.14-sp-hardware.html">← 02.14 - Vulnerabilidades de hardware</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
