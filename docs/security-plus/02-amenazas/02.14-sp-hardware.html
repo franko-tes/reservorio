@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Vulnerabilidades de hardware</title>
+<meta name="description" content="Hardware vulnerabilities: firmware de dispositivos IoT que solo actualiza el fabricante, el caso de los termostatos Trane ComfortLink II, end-of-life (EOL) frente a end of service life (EOSL) y cómo proteger las plataformas legacy.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Vulnerabilidades de hardware">
+<meta property="og:description" content="Firmware, end-of-life y legacy: por qué los dispositivos de hardware son un riesgo y cómo se mitiga.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Vulnerabilidades de hardware",
+  "description": "Hardware vulnerabilities: firmware de dispositivos IoT que solo actualiza el fabricante, el caso de los termostatos Trane ComfortLink II, end-of-life (EOL) frente a end of service life (EOSL) y cómo proteger las plataformas legacy.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 14
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Vulnerabilidades de hardware</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué son las hardware vulnerabilities</a></li>
+          <li><a href="#seccion-2">2. Firmware</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Solo el fabricante puede actualizarlo</a></li>
+              <li><a href="#seccion-2-2">2.2. El caso de Trane ComfortLink II</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. End-of-life y end of service life</a></li>
+          <li><a href="#seccion-4">4. Legacy</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué son las hardware vulnerabilities</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Este contenido cubre las vulnerabilidades de hardware, con sus tres ítems: firmware, end-of-life y legacy.</p>
+      <p>En la red de casa o de la oficina hay muchos dispositivos de hardware que no nos dan acceso al sistema operativo que corre adentro: un dispositivo que controla el aire acondicionado, el reloj para fichar la entrada y la salida del trabajo. Tienen un sistema operativo, pero no lo podemos tocar. Y como están conectados a la red, <strong class="highlight">son un riesgo de seguridad potencial</strong>.</p>
+      <p>En casa pasa lo mismo con la cocina, la heladera, el portón del garaje o la puerta de entrada: todos estos dispositivos IoT (Internet of Things) embebidos pueden ser un problema de seguridad. Antes del IoT, la seguridad se concentraba en sistemas operativos que controlábamos: la laptop con Windows, una tablet o el celular. Con cientos de dispositivos distintos conectados a la red, cada uno es una preocupación de seguridad.</p>
+      <aside class="callout">
+        <p>Relevante: la clave es en qué capa está la falla. Si está en el dispositivo físico, en su firmware (el software de bajo nivel embebido en el dispositivo) o en su ciclo de vida, es una hardware vulnerability; si está en el sistema operativo de uso general de una computadora (Windows, macOS, Linux), es una OS-based vulnerability (ver 02.11); si está en una aplicación, es una application vulnerability (ver 02.7 a 02.10).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Firmware</h2>
+
+      <h3 id="seccion-2-1">2.1. Solo el fabricante puede actualizarlo</h3>
+      <p>Al sistema operativo que corre dentro de un hardware se lo suele llamar firmware: es lo que hace funcionar todo dentro del dispositivo. Muchas veces ni siquiera sabemos qué sistema operativo es.</p>
+      <p>Por eso, los únicos que pueden actualizarlo o administrarlo de verdad son los fabricantes: crearon el dispositivo, desarrollaron su software y son los únicos que pueden decir cómo actualizar el firmware. Hay que mantener siempre actualizado el firmware o el software de estos dispositivos, pero dependemos del fabricante, y los fabricantes de hardware no siempre tienen el mismo foco en la seguridad informática.</p>
+
+      <h3 id="seccion-2-2">2.2. El caso de Trane ComfortLink II</h3>
+      <p>Los termostatos Trane ComfortLink II son termostatos automatizados que se pueden controlar desde un celular o una tablet. Trane recibió el aviso de que tenían vulnerabilidades de seguridad en abril de 2014.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 180" role="img" aria-labelledby="trane-titulo trane-desc">
+          <title id="trane-titulo">Cronología de los parches de Trane ComfortLink II</title>
+          <desc id="trane-desc">Tres fechas en vertical, unidas por flechas: abril de 2014, Trane recibe el aviso de las vulnerabilidades; abril de 2015, primer parche; enero de 2016, segundo parche.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="44" rx="4"/>
+          <text class="diagram__actor" x="136" y="27" text-anchor="middle">Abril de 2014</text>
+          <text class="diagram__boxlabel" x="136" y="45" text-anchor="middle">Trane recibe el aviso</text>
+          <line class="diagram__msg" x1="136" y1="52" x2="136" y2="67"/>
+          <path class="diagram__head" d="M130 61 L136 67 L142 61"/>
+          <rect class="diagram__box" x="18" y="68" width="236" height="44" rx="4"/>
+          <text class="diagram__actor" x="136" y="87" text-anchor="middle">Abril de 2015</text>
+          <text class="diagram__boxlabel" x="136" y="105" text-anchor="middle">Primer parche</text>
+          <line class="diagram__msg" x1="136" y1="112" x2="136" y2="127"/>
+          <path class="diagram__head" d="M130 121 L136 127 L142 121"/>
+          <rect class="diagram__box" x="18" y="128" width="236" height="44" rx="4"/>
+          <text class="diagram__actor" x="136" y="147" text-anchor="middle">Enero de 2016</text>
+          <text class="diagram__boxlabel" x="136" y="165" text-anchor="middle">Segundo parche</text>
+        </svg>
+        <figcaption>Pasó al menos un año entre el aviso y el primer parche.</figcaption>
+      </figure>
+      <p>En Windows, macOS y Linux, los parches suelen salir en un mes o menos. En este caso, el fabricante tardó al menos un año en publicar el primer parche y, en algunos casos, casi otro año más para el siguiente. Durante todo ese tiempo, <strong class="highlight">la vulnerabilidad era conocida pero no había parche</strong>, lo que generó un problema de seguridad para quienes usaban esos termostatos.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. End-of-life y end of service life</h2>
+      <p>A veces el fabricante avisa cuándo un dispositivo deja de poder actualizarse. Hay dos momentos:</p>
+      <dl class="term-list">
+        <div>
+          <dt>End-of-life (EOL)</dt>
+          <dd>El fabricante avisa que, en el futuro, va a dejar de vender el producto. Todavía se pueden recibir parches y actualizaciones de seguridad aunque ya no se venda. Puede ser la primera señal de que conviene reemplazar el dispositivo.</dd>
+        </div>
+        <div>
+          <dt>End of service life (EOSL)</dt>
+          <dd>El dispositivo ya pasó su EOL y el fabricante decidió no darle más soporte: no va a publicar más parches de seguridad. Puede ofrecer una opción de soporte muy cara, pero la mayoría de los clientes no puede pagarla y reemplaza el dispositivo por uno más nuevo.</dd>
+        </div>
+      </dl>
+      <table class="matrix-table">
+        <caption>EOL frente a EOSL</caption>
+        <thead>
+          <tr>
+            <th scope="col">Momento</th>
+            <th scope="col">Se vende</th>
+            <th scope="col">Recibe parches</th>
+            <th scope="col">Qué hacer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">EOL</th>
+            <td data-label="Se vende">Deja de venderse</td>
+            <td data-label="Recibe parches">Sí, por un tiempo</td>
+            <td data-label="Qué hacer">Planificar el reemplazo</td>
+          </tr>
+          <tr>
+            <th scope="row">EOSL</th>
+            <td data-label="Se vende">No</td>
+            <td data-label="Recibe parches">No (salvo un soporte pago muy caro)</td>
+            <td data-label="Qué hacer">Reemplazar lo antes posible</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>El EOL es una advertencia, pero <strong class="highlight">la fecha realmente importante es la EOSL</strong>: un equipo que llegó a su end of service life conviene reemplazarlo cuanto antes, para tener siempre los últimos parches.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes definen el hardware end-of-life directamente como el que el fabricante ya no soporta y queda sin parches. Lo que importa para el examen es que un equipo sin parches es una vulnerabilidad.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Legacy</h2>
+      <p>Una organización con mucha infraestructura, con data centers y sitios remotos en distintas partes del mundo, probablemente tenga equipos instalados hace muchos años. Son dispositivos legacy:</p>
+      <ul>
+        <li>Pueden correr un sistema operativo viejo.</li>
+        <li>La aplicación puede ser muy antigua y no haberse actualizado en mucho tiempo.</li>
+        <li>El middleware que usa la aplicación puede estar muy desactualizado.</li>
+      </ul>
+      <p>En todos estos casos, el software puede estar en su end-of-life o incluso en su end of service life. Entonces conviene comparar el riesgo de seguir usando el dispositivo o la aplicación con los riesgos de seguridad de mantenerlo en la red.</p>
+      <p>El desafío real aparece cuando el dispositivo o el software es crítico para los objetivos de la organización: no alcanza con apagarlo o cambiarlo por otro. Puede que haya que mantenerlo funcionando un tiempo, pero <strong class="highlight">con mitigaciones que impidan aprovechar sus vulnerabilidades conocidas</strong>:</p>
+      <ul>
+        <li>Reglas de firewall adicionales que limiten quién se puede conectar directamente al dispositivo.</li>
+        <li>Signatures de IPS adicionales, sobre todo las creadas para sistemas operativos viejos.</li>
+      </ul>
+      <p>Así, aunque no se pueda sacar de la red fácilmente, se puede armar un plan para reemplazarlo mientras se le da la seguridad que necesita.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agregan que el hardware legacy puede no ser compatible con las medidas de seguridad actuales.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question">¿Por qué un dispositivo IoT conectado a la red es un riesgo, aunque no tengamos acceso a su sistema operativo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque igual tiene un sistema operativo (el firmware) y está en la red: si ese firmware tiene vulnerabilidades, se pueden aprovechar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Qué es el firmware y quién puede actualizarlo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Es el sistema operativo que corre dentro de un dispositivo de hardware. En la práctica, solo puede actualizarlo el fabricante, que es quien lo desarrolló.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Se publica una vulnerabilidad en el firmware de los relojes de fichaje de techcorp.local, pero el fabricante todavía no sacó un parche. ¿Por qué es una situación de riesgo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Porque la vulnerabilidad es conocida y no hay forma de corregirla: dependemos del fabricante para actualizar el firmware.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un fabricante anuncia que dejará de vender un modelo de switch. ¿Qué etapa es y sigue recibiendo parches?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>End-of-life (EOL). Todavía puede recibir parches y actualizaciones por un tiempo; es una señal para planificar el reemplazo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">¿Cuál de las dos fechas es la realmente importante para la seguridad: EOL o EOSL? ¿Por qué?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>La EOSL (end of service life), porque desde ahí el fabricante ya no publica parches de seguridad.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un equipo llegó a su EOSL y el fabricante ofrece un soporte extendido muy caro. ¿Qué suele hacer la mayoría de las organizaciones?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Reemplazar el equipo por uno más nuevo, porque la mayoría no puede pagar ese soporte.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Un servidor legacy con un sistema operativo sin soporte es crítico para Finanzas y no se puede apagar todavía. ¿Qué mitigaciones se pueden aplicar mientras se planifica su reemplazo?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Reglas de firewall que limiten quién se puede conectar directamente al servidor y signatures de IPS adicionales, sobre todo las pensadas para sistemas operativos viejos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question">Una falla está en el firmware de una cámara IP. ¿Es una hardware vulnerability o una OS-based vulnerability?</p>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p>Una hardware vulnerability: la falla está en el firmware del dispositivo.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Hardware</li>
+      <li>Firmware</li>
+      <li>IoT</li>
+      <li>End-of-life</li>
+      <li>EOL</li>
+      <li>EOSL</li>
+      <li>Legacy</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.13-sp-xss.html">← 02.13 - Cross-site scripting (XSS)</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
