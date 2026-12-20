@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Vulnerabilidades específicas de la nube</title>
+<meta name="description" content="Cloud-specific vulnerabilities: falta de MFA y código sin parches en la nube, DoS y DDoS, autenticación débil, directory traversal, remote code execution y vulnerabilidades de aplicación como Log4j, XSS, out-of-bounds write y SQL injection.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Vulnerabilidades específicas de la nube">
+<meta property="og:description" content="Aplicaciones y datos expuestos en la nube pública: DoS, autenticación, directory traversal, parches y vulnerabilidades de aplicación.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Vulnerabilidades específicas de la nube",
+  "description": "Cloud-specific vulnerabilities: falta de MFA y código sin parches en la nube, DoS y DDoS, autenticación débil, directory traversal, remote code execution y vulnerabilidades de aplicación como Log4j, XSS, out-of-bounds write y SQL injection.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 16
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Vulnerabilidades específicas de la nube</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué son las cloud-specific vulnerabilities</a></li>
+          <li><a href="#seccion-2">2. Los ataques más comunes</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Denial of service</a></li>
+              <li><a href="#seccion-2-2">2.2. Autenticación débil o mal configurada</a></li>
+              <li><a href="#seccion-2-3">2.3. Directory traversal</a></li>
+              <li><a href="#seccion-2-4">2.4. Sistemas sin parches</a></li>
+              <li><a href="#seccion-2-5">2.5. Vulnerabilidades de la aplicación</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Resumen</a></li>
+          <li><a href="#seccion-4">4. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué son las cloud-specific vulnerabilities</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Este contenido cubre las vulnerabilidades específicas de la nube (cloud-specific).</p>
+      <p>En poco tiempo, las empresas adoptaron la nube: hoy prácticamente todas las organizaciones tienen una o más aplicaciones en una nube pública. Con esas aplicaciones también subieron muchos datos, y las aplicaciones suelen acceder a datos sensibles. Por eso hay que mantener la seguridad de las aplicaciones cloud y de sus datos, pero <strong class="highlight">no siempre se aplican las buenas prácticas de seguridad</strong>. Según el Cloud Threat Report 2023 de Unit 42, de Palo Alto Networks:</p>
+      <div class="stats-row">
+        <div class="stats-row__item">
+          <span class="stats-row__number">76 %</span>
+          <span class="stats-row__label">de las organizaciones no exige MFA a los usuarios de la consola de su nube</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">63 %</span>
+          <span class="stats-row__label">de las bases de código en producción tiene vulnerabilidades sin parchear de severidad alta o crítica (CVSS de 7 o más, sobre 10)</span>
+        </div>
+      </div>
+      <p>No son parches menores: son problemas de seguridad importantes, medidos con el Common Vulnerability Scoring System (CVSS).</p>
+      <aside class="callout">
+        <p>Relevante: no hay que confundirlas con las vulnerabilidades de virtualización (ver 02.15), que afectan el aislamiento entre máquinas virtuales, ni con el supply chain (ver 02.2), donde el riesgo entra por un tercero de confianza. Las cloud-specific están en cómo funciona, se expone, se autentica o se configura el servicio en la nube.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Los ataques más comunes</h2>
+      <p>Si una aplicación está en una nube pública, <strong class="highlight">cualquier persona del mundo puede al menos intentar conectarse</strong>. Ese es el objetivo de publicarla ahí, pero también abre la puerta a varios ataques.</p>
+
+      <h3 id="seccion-2-1">2.1. Denial of service</h3>
+      <p>Cualquiera puede intentar dejar la aplicación fuera de servicio con un denial of service (DoS). También puede ser un distributed denial of service (DDoS), porque lo pueden hacer muchos dispositivos distintos al mismo tiempo, desde cualquier parte del mundo.</p>
+
+      <h3 id="seccion-2-2">2.2. Autenticación débil o mal configurada</h3>
+      <p>Hay que pensar en el método de autenticación que da acceso a la aplicación y a sus datos. Si el proceso de autenticación es débil, o está mal configurado y deja entrar a gente sin las credenciales correctas, puede producirse una filtración de datos importante. Cuando cualquiera puede conectarse, hay que asegurarse de que la configuración de la aplicación y de la seguridad que la rodea sea la correcta.</p>
+
+      <h3 id="seccion-2-3">2.3. Directory traversal</h3>
+      <p>Una configuración equivocada que se ve mucho en los servidores web es que permitan moverse a mano por su estructura de carpetas y subdirectorios. Se llama directory traversal, y normalmente no debería estar permitido.</p>
+
+      <h3 id="seccion-2-4">2.4. Sistemas sin parches</h3>
+      <p>Si un sistema no tiene los parches al día, el atacante puede aprovechar las vulnerabilidades de la aplicación o del sistema operativo. Puede resultarle muy fácil hacer una remote code execution (RCE) y ejecutar cualquier aplicación que quiera en el sistema cloud. Hay que mantener actualizados tanto los sistemas operativos y demás componentes de la nube como las aplicaciones.</p>
+
+      <h3 id="seccion-2-5">2.5. Vulnerabilidades de la aplicación</h3>
+      <p>Hubo casos en los que un atacante aprovechó una vulnerabilidad de una aplicación para llegar al sistema que la sostiene y, desde ahí, a otros sistemas de la misma nube. Un buen ejemplo son las vulnerabilidades que se encontraron en los últimos años en Log4j y en Spring Cloud Function: son muy fáciles de explotar, no hace falta saber mucho de seguridad informática y, como después se tiene control total del sistema, la recompensa para el atacante es enorme.</p>
+      <ul>
+        <li><strong>Cross-site scripting (ver 02.13):</strong> si el desarrollador no aplicó input validation en los campos de la aplicación, un atacante puede usar XSS para robar la sesión de los usuarios de la aplicación.</li>
+        <li><strong>Out-of-bounds write:</strong> el atacante logra escribir información en una sección de memoria que no está autorizado a usar. Eso puede permitirle una remote code execution, o simplemente tirar el sistema para que nadie más pueda usarlo.</li>
+        <li><strong>SQL injection (ver 02.12):</strong> si la aplicación está en la nube, los datos también. El atacante puede usar code injection, como la SQL injection, para acceder a los datos de la base de datos.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Resumen</h2>
+      <p>Lo que tienen en común: <strong class="highlight">una aplicación expuesta a todo el mundo amplifica cualquier falla</strong> de configuración, autenticación o parches.</p>
+      <table class="matrix-table">
+        <caption>Cloud-specific vulnerabilities</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ataque</th>
+            <th scope="col">Qué aprovecha</th>
+            <th scope="col">Qué consigue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">DoS / DDoS</th>
+            <td data-label="Qué aprovecha">Que cualquiera puede conectarse</td>
+            <td data-label="Qué consigue">Dejar la aplicación fuera de servicio</td>
+          </tr>
+          <tr>
+            <th scope="row">Authentication bypass</th>
+            <td data-label="Qué aprovecha">Autenticación débil o mal configurada</td>
+            <td data-label="Qué consigue">Acceso sin credenciales y filtración de datos</td>
+          </tr>
+          <tr>
+            <th scope="row">Directory traversal</th>
+            <td data-label="Qué aprovecha">Un servidor web que deja moverse por sus carpetas</td>
+            <td data-label="Qué consigue">Acceso a archivos fuera de lo publicado</td>
+          </tr>
+          <tr>
+            <th scope="row">Remote code execution</th>
+            <td data-label="Qué aprovecha">Sistemas y aplicaciones sin parches</td>
+            <td data-label="Qué consigue">Ejecutar cualquier aplicación en el sistema</td>
+          </tr>
+          <tr>
+            <th scope="row">Out-of-bounds write</th>
+            <td data-label="Qué aprovecha">Escritura en memoria no autorizada</td>
+            <td data-label="Qué consigue">Remote code execution o caída del sistema</td>
+          </tr>
+          <tr>
+            <th scope="row">XSS y SQL injection</th>
+            <td data-label="Qué aprovecha">Falta de input validation</td>
+            <td data-label="Qué consigue">La sesión de los usuarios (XSS) o los datos de la base de datos (SQL injection)</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agrupan estas vulnerabilidades de otra forma: data breaches, gestión insuficiente de identidades, credenciales y accesos, interfaces y APIs inseguras, vulnerabilidades del sistema y account hijacking (que un atacante tome la cuenta cloud de un usuario).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A cloud administrator's password was stolen through a phishing email, and the attacker used it to sign in to the organization's cloud management console. Which of the following would have BEST prevented this access?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Multifactor authentication on the console</li>
+            <li>Input validation on the application</li>
+            <li>DDoS protection for the public application</li>
+            <li>Regular vulnerability scans of the cloud servers</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Multifactor authentication on the console.</strong> Con MFA, la contraseña robada sola no alcanza para entrar. La input validation protege los campos de una aplicación, la protección contra DDoS cuida la disponibilidad y los escaneos de vulnerabilidades encuentran fallas de software, pero ninguna frena el uso de una credencial robada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Users report that a public web application hosted in the cloud is unavailable. The logs show a flood of requests coming from thousands of devices in different countries at the same time. Which of the following attacks is MOST likely occurring?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Directory traversal</li>
+            <li>Distributed denial of service</li>
+            <li>Remote code execution</li>
+            <li>SQL injection</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Distributed denial of service.</strong> Muchos dispositivos de distintos lugares saturan la aplicación para que nadie pueda usarla. Directory traversal recorre carpetas del servidor, la remote code execution ejecuta código en el sistema y la SQL injection apunta a los datos; ninguna se reconoce por una avalancha de pedidos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A penetration tester modifies the path in a URL and is able to browse folders on a cloud web server that are outside the folders the application is supposed to publish. Which of the following vulnerabilities did the tester find?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Cross-site scripting</li>
+            <li>Resource reuse</li>
+            <li>Directory traversal</li>
+            <li>Out-of-bounds write</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Directory traversal.</strong> El servidor deja moverse por su estructura de carpetas y subdirectorios, algo que no debería permitir. El XSS ejecuta scripts en el navegador de la víctima, el resource reuse es un problema de recursos compartidos entre VMs y el out-of-bounds write escribe en memoria no autorizada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker exploits a flaw that lets them write data into a section of memory they are not authorized to use, causing the cloud application to crash. Which of the following BEST describes this vulnerability?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Out-of-bounds write</li>
+            <li>Race condition</li>
+            <li>Directory traversal</li>
+            <li>Authentication bypass</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Out-of-bounds write.</strong> El atacante escribe en una zona de memoria que no le corresponde, lo que puede tirar el sistema o permitir una remote code execution. La race condition es un problema de timing, el directory traversal recorre carpetas y el authentication bypass evita el inicio de sesión.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A cloud server has not been patched for several months. An attacker exploits a known vulnerability in its operating system and runs arbitrary applications on it. Which of the following did the attacker achieve?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Denial of service</li>
+            <li>Remote code execution</li>
+            <li>Directory traversal</li>
+            <li>Resource reuse</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Remote code execution.</strong> Aprovechar una vulnerabilidad conocida de un sistema sin parchear le permite ejecutar cualquier aplicación en el sistema cloud. El denial of service busca dejarlo fuera de servicio, no ejecutar código; directory traversal y resource reuse son otras vulnerabilidades.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the MOST likely reason that applications in a public cloud are frequent targets of denial-of-service attacks?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Cloud providers do not allow firewalls.</li>
+            <li>Anyone in the world can attempt to connect to them.</li>
+            <li>Cloud applications cannot be patched.</li>
+            <li>Public cloud applications do not use authentication.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Anyone in the world can attempt to connect to them.</strong> Ese es el objetivo de publicarlas en una nube pública, pero también significa que cualquiera puede intentar dejarlas fuera de servicio. Las otras opciones son falsas: en la nube se usan firewalls, las aplicaciones se pueden parchear y pueden tener autenticación.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Because of a misconfigured authentication process, users without valid credentials can access sensitive data in an application running in the public cloud. In the categories of vulnerabilities, this is BEST classified as:</p>
+          <ol class="quiz__options" lang="en">
+            <li>A virtualization vulnerability</li>
+            <li>A hardware vulnerability</li>
+            <li>A cloud-specific vulnerability</li>
+            <li>A supply chain vulnerability</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. A cloud-specific vulnerability.</strong> El problema está en cómo se expone y se autentica una aplicación en la nube. Una virtualization vulnerability afecta el aislamiento entre VMs, una hardware vulnerability está en el dispositivo o su firmware y una supply chain vulnerability entra por un tercero de confianza.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Cloud-specific</li>
+      <li>MFA</li>
+      <li>CVSS</li>
+      <li>DoS</li>
+      <li>DDoS</li>
+      <li>Directory traversal</li>
+      <li>Remote code execution</li>
+      <li>Out-of-bounds write</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.15-sp-virtualizacion.html">← 02.15 - Vulnerabilidades de virtualización</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
