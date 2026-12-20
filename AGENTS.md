@@ -219,7 +219,9 @@ BEM: `.ficha__header`, `.topic__summary`).
   `strong` («B. VM escape.») y dice por qué fallan las demás. La pregunta y
   las opciones llevan `lang="en"`. Preguntan por la teoría del contenido: los
   casos y ejemplos reales se cuentan en el texto, pero no se pregunta por sus
-  detalles (quién, cuándo, qué ganó).
+  detalles (quién, cuándo, qué ganó). La última pregunta repasa un contenido
+  anterior y lleva al final de su enunciado
+  `<span lang="es">(Repaso de la 0N.N)</span>`.
 - Idioma `es`; archivos en UTF-8 con `<meta charset>`. Las tildes y la ñ se
   escriben directamente; las entidades se reservan para `&`, `<` y `>`.
 
