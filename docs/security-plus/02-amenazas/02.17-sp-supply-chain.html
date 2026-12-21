@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Vulnerabilidades de la cadena de suministro</title>
+<meta name="description" content="Supply chain vulnerabilities: service provider, hardware provider y software provider, con los casos de Target (2013), los Cisco falsificados (2022) y SolarWinds Orion (2020), y cómo reducir el riesgo.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Vulnerabilidades de la cadena de suministro">
+<meta property="og:description" content="Service, hardware y software providers: el ataque que entra por algo o alguien en quien ya confiamos.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Vulnerabilidades de la cadena de suministro",
+  "description": "Supply chain vulnerabilities: service provider, hardware provider y software provider, con los casos de Target (2013), los Cisco falsificados (2022) y SolarWinds Orion (2020), y cómo reducir el riesgo.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 17
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Vulnerabilidades de la cadena de suministro</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es la supply chain</a></li>
+          <li><a href="#seccion-2">2. Service provider</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. El riesgo de tercerizar</a></li>
+              <li><a href="#seccion-2-2">2.2. El caso de Target (2013)</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Hardware provider</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. ¿Se puede confiar en el equipo nuevo?</a></li>
+              <li><a href="#seccion-3-2">3.2. Los Cisco falsificados (2022)</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Software provider</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Confiar en el origen del software</a></li>
+              <li><a href="#seccion-4-2">4.2. El caso de SolarWinds Orion (2020)</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Resumen</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es la supply chain</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Este contenido cubre las vulnerabilidades de la cadena de suministro (supply chain), con sus tres ítems: service provider, hardware provider y software provider.</p>
+      <p>La supply chain es todo el proceso que lleva un producto desde las materias primas hasta el consumidor. Desde el punto de vista de la seguridad, importa cada paso del camino:</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 244" role="img" aria-labelledby="cadena-titulo cadena-desc">
+          <title id="cadena-titulo">Los pasos de la cadena de suministro</title>
+          <desc id="cadena-desc">Seis pasos en vertical, unidos por flechas: materias primas, proveedores, fabricantes, distribuidores, clientes y consumidores.</desc>
+          <rect class="diagram__box" x="58" y="8" width="156" height="28" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="27" text-anchor="middle">Materias primas</text>
+          <line class="diagram__msg" x1="136" y1="36" x2="136" y2="47"/>
+          <path class="diagram__head" d="M131 42 L136 47 L141 42"/>
+          <rect class="diagram__box" x="58" y="48" width="156" height="28" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="67" text-anchor="middle">Proveedores</text>
+          <line class="diagram__msg" x1="136" y1="76" x2="136" y2="87"/>
+          <path class="diagram__head" d="M131 82 L136 87 L141 82"/>
+          <rect class="diagram__box" x="58" y="88" width="156" height="28" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="107" text-anchor="middle">Fabricantes</text>
+          <line class="diagram__msg" x1="136" y1="116" x2="136" y2="127"/>
+          <path class="diagram__head" d="M131 122 L136 127 L141 122"/>
+          <rect class="diagram__box" x="58" y="128" width="156" height="28" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="147" text-anchor="middle">Distribuidores</text>
+          <line class="diagram__msg" x1="136" y1="156" x2="136" y2="167"/>
+          <path class="diagram__head" d="M131 162 L136 167 L141 162"/>
+          <rect class="diagram__box" x="58" y="168" width="156" height="28" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="187" text-anchor="middle">Clientes</text>
+          <line class="diagram__msg" x1="136" y1="196" x2="136" y2="207"/>
+          <path class="diagram__head" d="M131 202 L136 207 L141 202"/>
+          <rect class="diagram__box" x="58" y="208" width="156" height="28" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="227" text-anchor="middle">Consumidores</text>
+        </svg>
+        <figcaption>Un atacante puede intentar meterse en cualquiera de estos pasos.</figcaption>
+      </figure>
+      <p>En cualquier punto de ese camino, un atacante puede inyectar código malicioso o encontrar una forma de entrar. Es algo que casi nunca consideramos cuando nos entregan equipos nuevos: confiamos en nuestros proveedores y, por eso, en los equipos que conectamos. El ataque entra <strong class="highlight">por algo o alguien en quien la organización ya confía</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: el supply chain también aparece como threat vector en el objetivo 2.2 (ver 02.2), con MSPs, vendors y suppliers; acá el objetivo 2.3 lo trata como tipo de vulnerabilidad. Y es más amplio que un malicious update (ver 02.10): una actualización maliciosa puede ser un caso de compromiso de la cadena de suministro, pero la supply chain incluye además proveedores de servicios y de hardware.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Service provider</h2>
+
+      <h3 id="seccion-2-1">2.1. El riesgo de tercerizar</h3>
+      <p>Cuando una organización administra sus propios sistemas, sabe exactamente qué software se actualiza y cuál es su postura de seguridad. Si terceriza ese trabajo en un proveedor de servicios, el proveedor pasa a ser responsable de toda la seguridad de esos sistemas. Eso importa sobre todo si el proveedor tiene acceso a sistemas con datos sensibles: <strong class="highlight">si un atacante entra al proveedor, también llega a nuestros datos</strong>.</p>
+      <p>Además, se suele trabajar con muchos proveedores: la red, los servicios públicos, la limpieza de las oficinas, la liquidación de sueldos y la contabilidad, la infraestructura cloud y mucho más. Por eso es común tener una auditoría de seguridad continua de los proveedores, incluida en el contrato, que garantiza el acceso para auditar y conocer sus procesos de seguridad.</p>
+
+      <h3 id="seccion-2-2">2.2. El caso de Target (2013)</h3>
+      <p>Una de las filtraciones de tarjetas de crédito más grandes de la historia ocurrió en Target Corporation, en noviembre de 2013: robaron más de 40 millones de tarjetas. Todo empezó con la filtración de un proveedor de servicios.</p>
+      <ul>
+        <li>Fazio Mechanical Services, una empresa de calefacción y aire acondicionado (HVAC) de Pennsylvania, recibió un email con malware adjunto. Alguien de la empresa lo abrió, y los atacantes obtuvieron acceso a la firma de HVAC.</li>
+        <li>Esa empresa era proveedora de Target y tenía acceso a los sistemas de HVAC que estaban en la red de Target.</li>
+        <li>La red de HVAC y la red de las cajas registradoras de Target eran la misma, sin nada que impidiera pasar de una a otra.</li>
+        <li>Al entrar a los sistemas de HVAC, los atacantes llegaron a todas las cajas registradoras de todas las tiendas, instalaron malware en cada una y empezaron a juntar tarjetas de crédito, hasta que, unas semanas después, los descubrieron y los sacaron de la red.</li>
+      </ul>
+      <p>Solemos pensar que los proveedores de servicios son solo de IT, pero otros proveedores también pueden dar un acceso no previsto a la red.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Hardware provider</h2>
+
+      <h3 id="seccion-3-1">3.1. ¿Se puede confiar en el equipo nuevo?</h3>
+      <p>Al comprar un firewall, un switch o un router nuevo, se lo saca de la caja, se lo conecta, se lo configura y queda funcionando en producción. La pregunta es si se puede confiar en ese equipo y cómo verificar que corre software legítimo. Algunas prácticas:</p>
+      <ul>
+        <li>Tener una relación de confianza con los proveedores y usar una lista corta de vendors, en lugar de comprarle a cualquiera que aparezca en internet.</li>
+        <li>Tener políticas y procedimientos para la adquisición y la implementación del hardware.</li>
+        <li>Aplicar todas las buenas prácticas de seguridad y <strong class="highlight">tratar el hardware nuevo como no confiable al sacarlo de la caja</strong>, aunque confiemos en el proveedor y en el fabricante.</li>
+      </ul>
+      <p>Por eso <span class="error-mark">«si el equipo viene con el logo de un fabricante conocido, se puede instalar directamente en producción»</span> es falso. Esto pesa especialmente en la infraestructura de red: todos los datos de la organización pasan por un router o un switch, así que es un lugar perfecto para que un atacante entre y junte información.</p>
+
+      <h3 id="seccion-3-2">3.2. Los Cisco falsificados (2022)</h3>
+      <p>El problema se hizo muy público en 2022, cuando el Department of Homeland Security arrestó a un revendedor de productos Cisco.</p>
+      <ul>
+        <li>La empresa había vendido productos Cisco falsificados por un valor estimado de más de mil millones de dólares: no eran Cisco, pero llevaban el logo de Cisco al frente.</li>
+        <li>El CEO arrestado había creado decenas de empresas y tiendas online, agrupadas bajo el nombre Pro Network, para venderlos con otros nombres, y los vendía desde 2013. En ese tiempo se instalaron cientos o incluso miles de switches y routers en redes de todo el mundo, y cada uno podía ser un riesgo de seguridad.</li>
+        <li>El Department of Homeland Security encontró que la mayoría se fabricaba en China y se distribuía a empresas de todo el mundo.</li>
+        <li>Parecían y funcionaban como productos Cisco, pero enseguida empezaron a fallar y, en algunos casos, a prenderse fuego.</li>
+      </ul>
+      <p>No es el único caso documentado de hardware falsificado instalado en una red, así que hay que revisar todo el hardware antes de ponerlo en producción.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Software provider</h2>
+
+      <h3 id="seccion-4-1">4.1. Confiar en el origen del software</h3>
+      <p>Cada vez que se instala o se actualiza software, hay que preguntarse si de verdad se confía en esa actualización o instalación. La confianza es la base de todo en seguridad, y <strong class="highlight">hay que confiar realmente en el origen del software</strong>.</p>
+      <ul>
+        <li><strong>Firma digital:</strong> la mayoría de los sistemas operativos validan la firma digital de un archivo de instalación o actualización, y avisan si no se puede validar.</li>
+        <li><strong>Actualizaciones automáticas:</strong> cuando el software se actualiza solo, no participamos del proceso, así que hay que confiar mucho en ese software, porque durante la actualización se podría instalar cualquier cosa.</li>
+        <li><strong>Código abierto:</strong> se suele decir que, para confiar en un software, hay que mirar su código fuente. Pero el open source también tiene sus problemas: quien tiene acceso al código también puede cambiarlo, y algunos cambios pueden ser maliciosos.</li>
+      </ul>
+
+      <h3 id="seccion-4-2">4.2. El caso de SolarWinds Orion (2020)</h3>
+      <p>Un buen ejemplo de problemas en la cadena de suministro de software es SolarWinds Orion (ver 02.10), un software que usaban muchas empresas del Fortune 500 y del gobierno federal de Estados Unidos. Hasta unos 18 000 clientes instalaron la actualización comprometida.</p>
+      <ul>
+        <li>Los atacantes accedieron a los sistemas de SolarWinds y metieron su propio código en el software, dentro de la infraestructura de la empresa.</li>
+        <li>Cuando ese software se empaquetó con el resto de las actualizaciones, se firmó digitalmente y se envió a todos los usuarios entre marzo y junio de 2020, como actualizaciones de las instalaciones existentes. Seguramente, la mayoría de quienes usaban Orion ni siquiera pensó que no debía confiar en ese software.</li>
+        <li>El compromiso ocurrió entre marzo y junio de 2020, pero no se detectó hasta diciembre de 2020. Esa demora no es inusual.</li>
+        <li>Con el código distribuido automáticamente, los atacantes entraron a muchas organizaciones, entre ellas Microsoft, Cisco, Intel, el Pentágono, Homeland Security y el Department of the Treasury: redes enormes con datos muy sensibles.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Resumen</h2>
+      <p>En los tres casos, la defensa empieza por <strong class="highlight">no dar por segura la confianza</strong>: hay que verificarla.</p>
+      <table class="matrix-table">
+        <caption>Los tres tipos de supply chain vulnerability</caption>
+        <thead>
+          <tr>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Por dónde entra el riesgo</th>
+            <th scope="col">Cómo se reduce</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Service provider</th>
+            <td data-label="Por dónde entra el riesgo">Un tercero con acceso a sistemas o datos sensibles</td>
+            <td data-label="Cómo se reduce">Auditorías de seguridad continuas incluidas en el contrato</td>
+          </tr>
+          <tr>
+            <th scope="row">Hardware provider</th>
+            <td data-label="Por dónde entra el riesgo">Equipos alterados o falsificados</td>
+            <td data-label="Cómo se reduce">Vendors de confianza, procedimientos de adquisición y tratar el equipo nuevo como no confiable</td>
+          </tr>
+          <tr>
+            <th scope="row">Software provider</th>
+            <td data-label="Por dónde entra el riesgo">Código malicioso en instalaciones o actualizaciones</td>
+            <td data-label="Cómo se reduce">Confiar en el origen y validar la firma digital</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agregan comprar hardware a proveedores reconocidos y verificar su integridad al recibirlo, y para el software, mantener las actualizaciones, la gestión de parches y las auditorías de seguridad. El riesgo es mayor cuando el software se usa en muchas organizaciones.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company outsources its payroll processing to a third party that has access to employee personal and banking data. An attacker compromises the third party and steals that data. Which of the following BEST describes this vulnerability?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A hardware provider supply chain vulnerability</li>
+            <li>A service provider supply chain vulnerability</li>
+            <li>A cloud-specific vulnerability</li>
+            <li>An OS-based vulnerability</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. A service provider supply chain vulnerability.</strong> El riesgo entró por un tercero que presta un servicio y tiene acceso a datos sensibles: si lo comprometen, el atacante llega a esos datos. No hay un equipo comprometido (hardware provider), y el problema no está en cómo se expone una aplicación en la nube ni en el sistema operativo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following BEST allows an organization to verify the security processes of its service providers on an ongoing basis?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Selecting the provider with the lowest price</li>
+            <li>Granting the provider administrative access to all systems</li>
+            <li>Including ongoing security audits in the contract with the provider</li>
+            <li>Relying on the provider's marketing materials</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Including ongoing security audits in the contract with the provider.</strong> Si el contrato lo incluye, la organización garantiza que va a poder auditar y conocer los procesos de seguridad del proveedor. El precio y el material comercial no dicen nada de su seguridad, y darle acceso administrativo a todo amplía el riesgo en lugar de controlarlo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A building maintenance contractor remotely manages the HVAC controllers in a company's stores. The HVAC controllers are on the same network as the stores' payment terminals. Which of the following would BEST reduce the risk if the contractor is compromised?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Separating the HVAC network from the payment terminal network</li>
+            <li>Giving the contractor additional privileges to troubleshoot faster</li>
+            <li>Disabling antivirus on the HVAC controllers</li>
+            <li>Increasing the password length on the payment terminals</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Separating the HVAC network from the payment terminal network.</strong> Si las redes están separadas, un atacante que entra por el contratista no llega a las terminales de pago. Más privilegios para el contratista amplían el daño posible, deshabilitar el antivirus empeora la seguridad y una contraseña más larga en las terminales no impide el acceso desde la misma red.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A network administrator finds a new switch for sale online at a price far below that of authorized resellers. The switch carries a well-known manufacturer's logo. Which of the following is the BEST course of action?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Buy it and install it directly, since it carries the manufacturer's logo</li>
+            <li>Buy from a trusted vendor list and treat any new hardware as untrusted until verified</li>
+            <li>Buy it and connect it to the production network to test it</li>
+            <li>Buy it only if the seller offers free shipping</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Buy from a trusted vendor list and treat any new hardware as untrusted until verified.</strong> Conviene comprar a proveedores de confianza, con políticas de adquisición e implementación, y tratar el equipo nuevo como no confiable hasta verificarlo. El logo no prueba que el equipo sea auténtico, conectarlo a producción para probarlo es justamente el riesgo y el envío gratis no tiene nada que ver con la seguridad.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the MOST likely reason that routers and switches are attractive targets for hardware supply chain attacks?</p>
+          <ol class="quiz__options" lang="en">
+            <li>They are the cheapest devices on the network.</li>
+            <li>All of the organization's data passes through them.</li>
+            <li>They cannot be configured by administrators.</li>
+            <li>They never receive software updates.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. All of the organization's data passes through them.</strong> Todo el tráfico de la organización pasa por la infraestructura de red, así que un equipo comprometido es un lugar perfecto para entrar y juntar información. Las otras opciones son falsas: no son necesariamente los más baratos, se configuran y reciben actualizaciones.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">During a software installation, the operating system warns that the digital signature of the installation file could not be validated. Which of the following is the BEST action?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Continue the installation, since the warning is common</li>
+            <li>Stop the installation, because the source of the software cannot be verified</li>
+            <li>Disable signature validation in the operating system</li>
+            <li>Install the software in a production server first to test it</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Stop the installation, because the source of the software cannot be verified.</strong> La firma digital es lo que permite confiar en el origen del software; si no valida, no hay forma de saber si es legítimo. Seguir igual, deshabilitar la validación o probarlo en producción ignoran justamente esa señal.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A developer argues that open source software is always trustworthy because anyone can review the source code. Which of the following BEST explains why this is not necessarily true?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Open source software cannot be digitally signed.</li>
+            <li>Open source software is never updated.</li>
+            <li>Anyone with access to the code can also change it, and some changes could be malicious.</li>
+            <li>Open source software only runs on Linux.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Anyone with access to the code can also change it, and some changes could be malicious.</strong> Tener acceso al código también da la posibilidad de modificarlo. Las demás opciones son falsas: el software open source se puede firmar, se actualiza y no corre solo en Linux.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A Finance employee receives an email from the CFO's real corporate account requesting an urgent wire transfer to a supplier's new bank account. The CFO's account had been taken over by an attacker. Which of the following attacks is this? <span lang="es">(Repaso de la 02.4)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>Watering hole</li>
+            <li>Business email compromise</li>
+            <li>Typosquatting</li>
+            <li>Smishing</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Business email compromise.</strong> El atacante usa una cuenta de correo corporativa real para hacerse pasar por su dueño y pedir una transferencia (ver 02.4). El watering hole compromete un sitio que la víctima visita, el typosquatting usa un dominio parecido y el smishing llega por SMS.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Supply chain</li>
+      <li>Service provider</li>
+      <li>Hardware provider</li>
+      <li>Software provider</li>
+      <li>Digital signature</li>
+      <li>Target</li>
+      <li>SolarWinds</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.16-sp-cloud.html">← 02.16 - Vulnerabilidades específicas de la nube</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
