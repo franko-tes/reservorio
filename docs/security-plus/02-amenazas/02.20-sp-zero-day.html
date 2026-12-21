@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Vulnerabilidades zero-day</title>
+<meta name="description" content="Zero-day: vulnerabilidades que el fabricante desconoce y no tienen parche, por qué son tan difíciles de defender, cómo seguirlas en el sitio de CVE y los zero-days de Chrome, Microsoft y Apple en 2023.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Vulnerabilidades zero-day">
+<meta property="og:description" content="Una falla sin parche que el atacante encuentra primero: zero-day, CVE y ejemplos de 2023.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Vulnerabilidades zero-day",
+  "description": "Zero-day: vulnerabilidades que el fabricante desconoce y no tienen parche, por qué son tan difíciles de defender, cómo seguirlas en el sitio de CVE y los zero-days de Chrome, Microsoft y Apple en 2023.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 20
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Vulnerabilidades zero-day</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un zero-day</a></li>
+          <li><a href="#seccion-2">2. Cuando se descubre el ataque</a></li>
+          <li><a href="#seccion-3">3. Cómo seguir las vulnerabilidades</a></li>
+          <li><a href="#seccion-4">4. Zero-days de 2023</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un zero-day</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Este contenido cubre el último ítem de la lista: zero-day.</p>
+      <p>Las aplicaciones y los sistemas operativos que estás usando ahora muy probablemente tienen vulnerabilidades que todavía nadie identificó. Tarde o temprano alguien las va a descubrir, y va a hacer falta un parche para cerrarlas.</p>
+      <p>En todo el mundo hay gente buscando vulnerabilidades todos los días. Pueden ser investigadores, que las comparten con los desarrolladores, pero también atacantes, que quieren encontrarlas primero para aprovecharlas antes de que exista un parche:</p>
+      <ul>
+        <li>Los atacantes las identifican y las documentan para crear código de ataque que apunte justo a esa vulnerabilidad.</li>
+        <li>No le avisan al fabricante del software, que no sabe que la vulnerabilidad existe.</li>
+        <li>Por eso tampoco hay un parche: para el fabricante, la vulnerabilidad todavía no se descubrió.</li>
+      </ul>
+      <p>Cuando los atacantes empiezan a explotar una vulnerabilidad así, sin un parche que la mitigue, se trata de un <strong class="highlight">zero-day attack</strong>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 184" role="img" aria-labelledby="zd-titulo zd-desc">
+          <title id="zd-titulo">La ventana de un zero-day</title>
+          <desc id="zd-desc">Cuatro pasos en vertical, unidos por flechas: 1, el atacante encuentra la falla; 2, la explota sin que haya parche; 3, se detecta el ataque; 4, el fabricante crea el parche.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="29" text-anchor="middle">1. Un atacante halla la falla</text>
+          <line class="diagram__msg" x1="136" y1="40" x2="136" y2="55"/>
+          <path class="diagram__head" d="M130 49 L136 55 L142 49"/>
+          <rect class="diagram__box" x="18" y="56" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="77" text-anchor="middle">2. La explota sin parche</text>
+          <line class="diagram__msg" x1="136" y1="88" x2="136" y2="103"/>
+          <path class="diagram__head" d="M130 97 L136 103 L142 97"/>
+          <rect class="diagram__box" x="18" y="104" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="125" text-anchor="middle">3. Se detecta el ataque</text>
+          <line class="diagram__msg" x1="136" y1="136" x2="136" y2="151"/>
+          <path class="diagram__head" d="M130 145 L136 151 L142 145"/>
+          <rect class="diagram__box" x="18" y="152" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="173" text-anchor="middle">4. El fabricante crea el parche</text>
+        </svg>
+        <figcaption>Del paso 1 al 4, el atacante puede aprovechar la vulnerabilidad sin que exista un parche.</figcaption>
+      </figure>
+      <aside class="callout">
+        <p>Relevante: zero-day no es una categoría por tecnología (web, sistema operativo, hardware, cloud), sino por estado: la falla existe y todavía no hay parche. No es lo mismo que un sistema sin soporte (ver 02.2), donde el fabricante ya no publica parches; que un malicious update (ver 02.10), donde la actualización viene comprometida; ni que una vulnerabilidad conocida que alguien no parcheó. Distintas fuentes explican el nombre: los desarrolladores tienen cero días para corregir la falla, porque ya se está explotando.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Cuando se descubre el ataque</h2>
+      <p>Si la comunidad de seguridad descubre de golpe un tipo de ataque nuevo que nadie había visto, empieza una carrera para crear un parche que lo mitigue. Hasta que el parche exista, el atacante puede seguir aprovechando la vulnerabilidad.</p>
+      <p>El problema de fondo es que <strong class="highlight">es muy difícil proteger un sistema si nadie sabe que el problema existe</strong>. Por eso <span class="error-mark">«si todos los sistemas tienen los últimos parches, no pueden ser víctimas de un zero-day»</span> es falso: para un zero-day todavía no hay parche que instalar.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Cómo seguir las vulnerabilidades</h2>
+      <p>Para seguir los zero-day attacks que aparezcan, o las vulnerabilidades en general, se puede consultar el sitio del programa Common Vulnerabilities and Exposures (CVE), en <code>cve.org</code>. Ahí se registran las vulnerabilidades publicadas, y es <strong class="highlight">la referencia para saber qué vulnerabilidades se conocen</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: el nombre oficial es Common Vulnerabilities and Exposures, pero la lista de acrónimos del examen expande CVE como Common Vulnerability Enumeration. Para el examen, alcanza con reconocer la sigla CVE.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Zero-days de 2023</h2>
+      <p>Algunos ejemplos de zero-day attacks que se pueden encontrar en el sitio de CVE:</p>
+      <table class="matrix-table">
+        <caption>Zero-days de 2023</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Qué pasó</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Abril de 2023</th>
+            <td data-label="Producto">Navegador Google Chrome</td>
+            <td data-label="Qué pasó">Se anunció un zero-day que incluía memory corruption y un sandbox escape (CVE-2023-2136).</td>
+          </tr>
+          <tr>
+            <th scope="row">Mayo de 2023</th>
+            <td data-label="Producto">Microsoft Windows (secure boot)</td>
+            <td data-label="Qué pasó">Publicó un parche para un zero-day en el que código autofirmado (self-signed) podía ejecutarse durante el arranque UEFI, algo que no debería pasar con secure boot (CVE-2023-24932).</td>
+          </tr>
+          <tr>
+            <th scope="row">Mayo de 2023</th>
+            <td data-label="Producto">Apple iOS y iPadOS 16.5</td>
+            <td data-label="Qué pasó">Hubo zero-days con tres parches distintos: un sandbox escape (CVE-2023-32409), una revelación de información sensible (CVE-2023-28204) y una ejecución de código arbitrario (CVE-2023-32373).</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Muchos de estos exploits ya se estaban usando en ataques reales (in the wild), así que era importante que Apple, Microsoft y Google crearan los parches para cerrar esas vulnerabilidades y <strong class="highlight">cortar los ataques lo antes posible</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Attackers discover a vulnerability in a widely used application and begin exploiting it. The software vendor is not aware the vulnerability exists, and no patch is available. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A zero-day attack</li>
+            <li>A malicious update</li>
+            <li>A misconfiguration</li>
+            <li>A supply chain attack</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. A zero-day attack.</strong> El atacante explota una falla que el fabricante desconoce y para la que no hay parche. En un malicious update la actualización viene comprometida, una misconfiguration es una mala configuración y el supply chain entra por un tercero de confianza.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the MOST likely reason zero-day vulnerabilities are difficult to defend against?</p>
+          <ol class="quiz__options" lang="en">
+            <li>They only affect unsupported operating systems.</li>
+            <li>No patch exists and the vendor may not know the vulnerability exists.</li>
+            <li>They can only be exploited with physical access.</li>
+            <li>They are always caused by default credentials.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. No patch exists and the vendor may not know the vulnerability exists.</strong> Es muy difícil proteger un sistema si nadie sabe que el problema existe y todavía no hay parche. Las demás opciones son falsas: un zero-day puede afectar software actualizado, no requiere acceso físico y no depende de credenciales por defecto.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company's servers have all of the latest security patches installed, yet attackers compromise them through a previously unknown flaw in the operating system. Which of the following BEST describes this vulnerability?</p>
+          <ol class="quiz__options" lang="en">
+            <li>An unsupported system</li>
+            <li>A misconfiguration</li>
+            <li>A zero-day vulnerability</li>
+            <li>A malicious update</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. A zero-day vulnerability.</strong> Los servidores estaban al día, pero la falla era desconocida y no tenía parche. No es un sistema sin soporte, no hay una mala configuración y el problema no vino en una actualización.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A vulnerability was published several months ago and the vendor released a patch, but a company never installed it. An attacker exploits the vulnerability. Which of the following BEST describes this situation?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A zero-day attack</li>
+            <li>An exploit of a known vulnerability that was left unpatched</li>
+            <li>A resource reuse vulnerability</li>
+            <li>A race condition</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. An exploit of a known vulnerability that was left unpatched.</strong> No es un zero-day: la vulnerabilidad era conocida y el parche existía, solo que no se instaló. Resource reuse y race condition son otros tipos de vulnerabilidad.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A security analyst wants to keep track of publicly known vulnerabilities, including new zero-day attacks. Which of the following resources is the BEST option?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The Common Vulnerabilities and Exposures (CVE) website</li>
+            <li>The organization's acceptable use policy</li>
+            <li>A packet capture of the local network</li>
+            <li>The firewall rule base</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. The Common Vulnerabilities and Exposures (CVE) website.</strong> El sitio de CVE registra las vulnerabilidades publicadas, entre ellas los zero-days. La AUP define el uso aceptable, una captura de paquetes muestra el tráfico y las reglas de firewall controlan el acceso, pero ninguna sirve para seguir vulnerabilidades.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A new type of attack that nobody has seen before is identified by the security community. Which of the following is MOST likely to happen next?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The attack stops immediately because it was discovered.</li>
+            <li>The vendor works quickly to create a patch, and attackers keep exploiting the vulnerability until it is available.</li>
+            <li>The vulnerability is automatically fixed by the operating system.</li>
+            <li>The attack becomes a misconfiguration.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. The vendor works quickly to create a patch, and attackers keep exploiting the vulnerability until it is available.</strong> Apenas se descubre, empieza una carrera por crear el parche, y mientras no exista el atacante puede seguir aprovechando la vulnerabilidad. Descubrirla no la frena por sí sola, no se corrige sola y no cambia de categoría.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A vendor's security bulletin states that a vulnerability is being "exploited in the wild." Which of the following does this MOST likely mean?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The vulnerability only exists in a test environment.</li>
+            <li>Attackers are already actively using the vulnerability in real attacks.</li>
+            <li>The vulnerability can only be exploited on wireless networks.</li>
+            <li>The vulnerability has been fixed and is no longer a risk.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Attackers are already actively using the vulnerability in real attacks.</strong> «In the wild» quiere decir que la vulnerabilidad ya se está explotando en ataques reales, no solo en un laboratorio. Por eso es urgente que los fabricantes publiquen el parche.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A software vendor's automatic update process delivers a digitally signed update that, unknown to the vendor's customers, contains malicious code inserted by attackers. Which of the following BEST describes this? <span lang="es">(Repaso de la 02.10)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>A zero-day vulnerability</li>
+            <li>A malicious update</li>
+            <li>Side loading</li>
+            <li>Directory traversal</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. A malicious update.</strong> La actualización llega por el proceso legítimo y firmada, pero trae código malicioso (ver 02.10). Un zero-day es una falla desconocida sin parche, el side loading es instalar apps fuera de las tiendas autorizadas y el directory traversal recorre carpetas de un servidor.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Zero-day</li>
+      <li>Patch</li>
+      <li>CVE</li>
+      <li>In the wild</li>
+      <li>Sandbox escape</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.19-sp-moviles.html">← 02.19 - Vulnerabilidades de dispositivos móviles</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
