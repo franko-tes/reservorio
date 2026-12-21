@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Vulnerabilidades por misconfiguration</title>
+<meta name="description" content="Misconfiguration vulnerabilities: open permissions (el caso de Verizon en 2017), cuentas de administrador mal protegidas, protocolos inseguros, configuraciones por defecto (Mirai) y puertos y servicios abiertos.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Vulnerabilidades por misconfiguration">
+<meta property="og:description" content="Permisos abiertos, cuentas de administrador, protocolos inseguros, configuraciones por defecto y puertos abiertos.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Vulnerabilidades por misconfiguration",
+  "description": "Misconfiguration vulnerabilities: open permissions (el caso de Verizon en 2017), cuentas de administrador mal protegidas, protocolos inseguros, configuraciones por defecto (Mirai) y puertos y servicios abiertos.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 18
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Vulnerabilidades por misconfiguration</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es una misconfiguration</a></li>
+          <li><a href="#seccion-2">2. Open permissions</a></li>
+          <li><a href="#seccion-3">3. Cuentas de administrador sin proteger</a></li>
+          <li><a href="#seccion-4">4. Protocolos inseguros</a></li>
+          <li><a href="#seccion-5">5. Configuraciones por defecto</a></li>
+          <li><a href="#seccion-6">6. Puertos y servicios abiertos</a></li>
+          <li><a href="#seccion-7">7. Resumen</a></li>
+          <li><a href="#seccion-8">8. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es una misconfiguration</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Este contenido cubre las vulnerabilidades por configuraciones incorrectas (misconfiguration).</p>
+      <p>Una misconfiguration aparece cuando un sistema, un servicio o un recurso no está configurado de forma segura. No hace falta un bug sofisticado en el software: <strong class="highlight">alguien dejó algo demasiado abierto, demasiado expuesto o con valores inseguros</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: si el problema principal no es una falla del código sino una mala decisión de configuración, es una misconfiguration. Una falla en la aplicación, como un buffer overflow (ver 02.8) o una race condition (ver 02.9), es una application vulnerability; una debilidad en la lógica web, como SQL injection o XSS, es una web-based vulnerability.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Open permissions</h2>
+      <p>Una forma muy fácil de entregarle los datos al atacante es dejar la información en un área abierta de internet. Pasa tan seguido que los atacantes lo usan como técnica de reconnaissance: buscan datos que alguien subió a un servicio cloud y se olvidó de proteger. Saben que tarde o temprano los van a encontrar, y desde ahí los descargan y los difunden.</p>
+      <p>Un ejemplo conocido ocurrió en junio de 2017, cuando se encontraron en internet hasta 14 millones de registros de clientes de Verizon, abiertos y disponibles para descargar. NICE Systems, un proveedor de Verizon, había dejado un repositorio de datos de Amazon S3 abierto, sin contraseñas ni ninguna medida de seguridad. Por suerte lo encontró un investigador de UpGuard y no un atacante: se cerró el acceso, y Verizon informó que no había indicios de que alguien hubiera robado la información.</p>
+      <p>Hay muchos otros ejemplos de información que <strong class="highlight">quedó pública sin que el dueño de los datos lo quisiera</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Cuentas de administrador sin proteger</h2>
+      <p>En Linux es la cuenta root; en Windows, la cuenta Administrator. A las dos se las llama también superuser. Los sistemas operativos suelen impedir que se cree una cuenta root o de administrador sin contraseña, pero muchas veces los administradores le ponen una contraseña muy fácil de adivinar, como «123456», «ninja» o «football», que se puede romper fácilmente con un brute force.</p>
+      <p>Las buenas prácticas:</p>
+      <ul>
+        <li><strong>Deshabilitar el inicio de sesión con la cuenta de administrador:</strong> primero se inicia sesión con la cuenta de usuario normal y, cuando hace falta, se eleva el acceso con su o sudo en Linux, o con la función de ejecutar como administrador (run as administrator) en Windows.</li>
+        <li><strong>Tener muy pocas cuentas con acceso de root o de administrador:</strong> eso limita el alcance de un ataque y le hace más difícil al atacante encontrar una cuenta de administrador para comprometer.</li>
+      </ul>
+      <p>La idea es que <strong class="highlight">nadie use el superusuario como cuenta de todos los días</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Protocolos inseguros</h2>
+      <p>El cifrado no sirve de mucho si se usan protocolos que no lo aprovechan. Telnet, FTP, HTTP, SMTP e IMAP envían todo su tráfico por la red en texto claro. Para tener cifrado y otras funciones de seguridad hay que usar sus versiones seguras, como SSH, SFTP o HTTPS.</p>
+      <p>Una forma de saber si lo que se envía está protegido es hacer una captura de paquetes. En una captura de tráfico HTTP (y no HTTPS) hecha con Wireshark se puede leer todo: la versión del navegador, las URLs de referencia, la información de las cookies y cualquier otro dato que viaje entre los dos equipos.</p>
+      <p>En DEF CON 22, una conferencia de seguridad, monitoreaban todo el tráfico de las redes inalámbricas. Si aparecían protocolos inseguros, como HTTP, IMAP o POP3, extraían los datos de esas tramas y mostraban las direcciones de email, parte de las contraseñas, las direcciones IP y otra información que había viajado en texto claro. Lo llaman el «wall of sheep».</p>
+      <p>La regla es simple: <strong class="highlight">si el protocolo no cifra, cualquiera que capture el tráfico puede leerlo</strong>.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Configuraciones por defecto</h2>
+      <p>Al conectar un dispositivo a la red por primera vez, casi siempre pide un usuario y una contraseña, y todos traen unos por defecto (ver 02.2). Algunos obligan a cambiar la contraseña la primera vez que se inicia sesión, pero muchos no tienen ninguna protección sobre ese usuario y esa contraseña.</p>
+      <p>La botnet Mirai aprovecha justamente esas cuentas por defecto:</p>
+      <ul>
+        <li>Tiene una lista de los usuarios y contraseñas por defecto de todo tipo de dispositivos IoT (Internet of Things).</li>
+        <li>Busca en la red más de 60 configuraciones por defecto, entre ellas cámaras, routers, timbres, portones de garaje y cualquier otra cosa que se conecte a la red.</li>
+        <li>Si encuentra un dispositivo con las credenciales por defecto, obtiene acceso y le indica al atacante dónde más puede conectarse.</li>
+        <li>Se publicó como open source, así que cualquiera puede ejecutarla: investigadores y atacantes la usan para encontrar lugares donde todavía se usan las credenciales por defecto.</li>
+      </ul>
+      <p>Por eso <span class="error-mark">«un dispositivo nuevo es seguro mientras no se cambie su configuración de fábrica»</span> es falso: <strong class="highlight">la configuración de fábrica es justamente lo que buscan los atacantes</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agrupan las misconfigurations en tres casos: configuraciones por defecto, servicios innecesarios habilitados y controles de seguridad insuficientes.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Puertos y servicios abiertos</h2>
+      <p>Cada servicio entrante que se habilita en un servidor abre un número de puerto, que alguien de afuera usa para acceder a esa aplicación (ver 02.2). Abrir un puerto es dar un poco de acceso a una parte del servidor, así que hay que limitar la cantidad de puertos abiertos.</p>
+      <p>Ese acceso se suele administrar con un firewall, que permite habilitar o bloquear el acceso a un puerto en una dirección IP determinada. Pero eso también suma complejidad: los conjuntos de reglas de firewall suelen ser grandes, y es muy fácil habilitar por error el acceso a una IP o a un puerto que no debería estar accesible. Y si está abierto, los atacantes lo van a encontrar.</p>
+      <p>Por eso hay que <strong class="highlight">programar auditorías periódicas de las reglas del firewall</strong>, para mantenerlas en buen estado y limitar los puertos abiertos en la red.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-7">7. Resumen</h2>
+      <table class="matrix-table">
+        <caption>Misconfigurations y cómo se corrigen</caption>
+        <thead>
+          <tr>
+            <th scope="col">Misconfiguration</th>
+            <th scope="col">Riesgo</th>
+            <th scope="col">Cómo se corrige</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Open permissions</th>
+            <td data-label="Riesgo">Datos expuestos en internet sin protección</td>
+            <td data-label="Cómo se corrige">Proteger los repositorios con autenticación y permisos</td>
+          </tr>
+          <tr>
+            <th scope="row">Cuentas de administrador sin proteger</th>
+            <td data-label="Riesgo">Brute force sobre root o Administrator</td>
+            <td data-label="Cómo se corrige">Deshabilitar el inicio de sesión directo, usar su, sudo o run as administrator, y tener pocas cuentas</td>
+          </tr>
+          <tr>
+            <th scope="row">Protocolos inseguros</th>
+            <td data-label="Riesgo">Tráfico legible en una captura de paquetes</td>
+            <td data-label="Cómo se corrige">Usar versiones seguras, como SSH, SFTP y HTTPS</td>
+          </tr>
+          <tr>
+            <th scope="row">Configuraciones por defecto</th>
+            <td data-label="Riesgo">Acceso con credenciales de fábrica conocidas</td>
+            <td data-label="Cómo se corrige">Cambiar las credenciales por defecto</td>
+          </tr>
+          <tr>
+            <th scope="row">Puertos y servicios abiertos</th>
+            <td data-label="Riesgo">Accesos habilitados por error en el firewall</td>
+            <td data-label="Cómo se corrige">Limitar los puertos abiertos y auditar las reglas periódicamente</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-8">8. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An external auditor finds that a cloud storage bucket containing internal documents can be accessed by anyone on the internet without authentication. No software flaw was exploited. Which of the following BEST describes this vulnerability?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A misconfiguration with open permissions</li>
+            <li>A supply chain vulnerability</li>
+            <li>A zero-day vulnerability</li>
+            <li>A cross-site scripting vulnerability</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. A misconfiguration with open permissions.</strong> Nadie explotó una falla de código: alguien dejó el recurso abierto. Supply chain implica un tercero comprometido, un zero-day es una falla de software desconocida y el XSS es una vulnerabilidad web.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the BEST practice for the root account on a Linux server?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Allow direct remote login to root, protected by a short password</li>
+            <li>Disable direct login as root and require users to log in with their own account and use sudo</li>
+            <li>Share the root password among all administrators</li>
+            <li>Create several root accounts so each administrator has one</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Disable direct login as root and require users to log in with their own account and use sudo.</strong> Así nadie entra directamente como superusuario: primero se inicia sesión con la cuenta normal y después se eleva el acceso con su o sudo. Compartir la contraseña o crear más cuentas root amplía el alcance de un ataque, y una contraseña corta facilita un brute force.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A packet capture shows usernames and passwords in readable text during file transfers between two servers. Which of the following protocols is MOST likely in use, and what should replace it?</p>
+          <ol class="quiz__options" lang="en">
+            <li>FTP, which should be replaced with SFTP</li>
+            <li>SSH, which should be replaced with Telnet</li>
+            <li>HTTPS, which should be replaced with HTTP</li>
+            <li>SFTP, which should be replaced with FTP</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. FTP, which should be replaced with SFTP.</strong> FTP envía todo el tráfico en texto claro; SFTP es su alternativa segura. Las otras opciones van al revés: reemplazan un protocolo seguro (SSH, HTTPS, SFTP) por uno inseguro.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A piece of malware scans networks for IoT cameras, doorbells and routers that still use their factory usernames and passwords, and takes control of any it finds. Which of the following would BEST prevent this?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Changing the default credentials on every device</li>
+            <li>Allowing HTTP access to the devices</li>
+            <li>Opening additional ports on the firewall</li>
+            <li>Disabling logging on the devices</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Changing the default credentials on every device.</strong> El malware solo entra donde siguen las credenciales de fábrica. HTTP, más puertos abiertos o deshabilitar los logs solo empeoran la seguridad.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A firewall administrator accidentally created a rule that allows inbound access from the internet to an internal database server. Which of the following would BEST help identify this kind of mistake?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Periodic audits of the firewall rule base</li>
+            <li>Opening more ports for testing</li>
+            <li>Disabling the firewall during maintenance</li>
+            <li>Using Telnet to manage the firewall</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Periodic audits of the firewall rule base.</strong> Las reglas de firewall suelen ser muchas y es fácil abrir un acceso por error; auditarlas periódicamente permite encontrarlo y limitar los puertos abiertos. Las demás opciones agregan riesgo en lugar de detectarlo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is an application vulnerability rather than a misconfiguration?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A buffer overflow in the application's code</li>
+            <li>An administrator account with a weak password</li>
+            <li>An unencrypted protocol used for remote management</li>
+            <li>An unnecessary port left open on a server</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. A buffer overflow in the application's code.</strong> El buffer overflow es una falla del código (ver 02.8). Las otras tres son decisiones de configuración inseguras: una cuenta de administrador mal protegida, un protocolo inseguro y un puerto innecesario abierto.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An administrator manages Linux servers remotely using Telnet. Which of the following is the BEST replacement?</p>
+          <ol class="quiz__options" lang="en">
+            <li>SSH</li>
+            <li>FTP</li>
+            <li>HTTP</li>
+            <li>IMAP</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. SSH.</strong> Telnet envía todo en texto claro, incluidas las credenciales; SSH es la alternativa segura para administrar en forma remota. FTP, HTTP e IMAP también envían el tráfico sin cifrar y además sirven para otras cosas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A manufacturer announces that it will no longer release security patches for a router model that a company still uses. Which of the following has the router reached? <span lang="es">(Repaso de la 02.14)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>End-of-life (EOL)</li>
+            <li>End of service life (EOSL)</li>
+            <li>Patch Tuesday</li>
+            <li>Legacy status only</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. End of service life (EOSL).</strong> En la EOSL el fabricante deja de publicar parches de seguridad (ver 02.14). En el EOL solo anuncia que deja de vender el producto, y todavía puede haber parches. Patch Tuesday es el día de parches mensuales de Microsoft, y legacy describe un equipo viejo, no el fin del soporte.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Misconfiguration</li>
+      <li>Open permissions</li>
+      <li>Root</li>
+      <li>Administrator</li>
+      <li>Insecure protocols</li>
+      <li>Default settings</li>
+      <li>Open ports</li>
+      <li>Firewall</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.17-sp-supply-chain.html">← 02.17 - Vulnerabilidades de la cadena de suministro</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
