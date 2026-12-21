@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Vulnerabilidades de dispositivos móviles</title>
+<meta name="description" content="Mobile device vulnerabilities: por qué los móviles son difíciles de asegurar, jailbreaking (iOS) y rooting (Android), side loading, el rol del MDM y la prohibición en la AUP.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Vulnerabilidades de dispositivos móviles">
+<meta property="og:description" content="Jailbreaking, rooting y side loading: cómo se saltea la seguridad de un móvil y cómo se controla.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Vulnerabilidades de dispositivos móviles",
+  "description": "Mobile device vulnerabilities: por qué los móviles son difíciles de asegurar, jailbreaking (iOS) y rooting (Android), side loading, el rol del MDM y la prohibición en la AUP.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 19
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Vulnerabilidades de dispositivos móviles</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.3</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Por qué los móviles son difíciles de asegurar</a></li>
+          <li><a href="#seccion-2">2. Jailbreaking y rooting</a></li>
+          <li><a href="#seccion-3">3. Side loading</a></li>
+          <li><a href="#seccion-4">4. Las políticas de la organización</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Por qué los móviles son difíciles de asegurar</h2>
+      <p>El objetivo 2.3 pide <em>explicar distintos tipos de vulnerabilidades</em> («Explain various types of vulnerabilities»). Este contenido cubre las vulnerabilidades de los dispositivos móviles, con sus dos ítems: side loading y jailbreaking, más el rooting, su equivalente en Android.</p>
+      <p>Decir que los móviles son difíciles de asegurar es quedarse corto. Muchas veces necesitan políticas, procedimientos y tecnologías propias solo para poder protegerlos:</p>
+      <ul>
+        <li>Son chicos y se pueden esconder casi en cualquier parte del cuerpo.</li>
+        <li>Están siempre en movimiento, así que cuesta administrar algo sin saber dónde está en cada momento.</li>
+        <li>Guardan información sensible, tanto personal como de la organización.</li>
+        <li>Están siempre conectados a internet, así que cualquier persona del mundo podría intentar acceder a ellos en forma remota.</li>
+      </ul>
+      <p>Por eso suelen traer mucha seguridad incorporada en el propio dispositivo, y <strong class="highlight">las vulnerabilidades de este contenido son formas de saltearla</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: acá el riesgo está en prácticas o estados inseguros del móvil. No es lo mismo que una misconfiguration (ver 02.18), donde algo quedó mal configurado, ni que una application vulnerability, donde la falla está en el código de una app.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Jailbreaking y rooting</h2>
+      <p>Aunque normalmente no tenemos acceso al sistema operativo del móvil, por debajo corre un sistema operativo complejo. Algunas personas descubrieron cómo quitar esas restricciones para tener acceso total (root) y saltear la seguridad. Según la plataforma, el nombre cambia:</p>
+      <table class="matrix-table">
+        <caption>El mismo proceso en cada plataforma</caption>
+        <thead>
+          <tr>
+            <th scope="col">Plataforma</th>
+            <th scope="col">Nombre</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Android</th>
+            <td data-label="Nombre">Rooting</td>
+          </tr>
+          <tr>
+            <th scope="row">iOS (Apple)</th>
+            <td data-label="Nombre">Jailbreaking</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>En los dos casos se quitan las restricciones que impone el sistema operativo, muchas veces reemplazando el firmware o el sistema por uno de terceros. Se hace para habilitar funciones nuevas y para saltear la seguridad del sistema original.</p>
+      <p>Si un empleado hace jailbreaking o rooting de su dispositivo, <strong class="highlight">saltea toda la seguridad configurada con el mobile device manager (MDM)</strong>. Por eso <span class="error-mark">«si el dispositivo está administrado por un MDM, el jailbreaking no afecta su seguridad»</span> es falso.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Side loading</h2>
+      <p>Otro riesgo son los usuarios que instalan cualquier aplicación en el dispositivo: algunas pueden tener código malicioso, y <strong class="highlight">una sola app maliciosa</strong> puede dejar todos los datos del dispositivo al alcance de un atacante.</p>
+      <p>Por eso el sistema operativo o el MDM suelen restringir qué aplicaciones se pueden instalar y desde dónde. Por ejemplo, se puede definir que los móviles solo instalen apps desde la biblioteca global de aplicaciones de la empresa o desde una tienda local.</p>
+      <p>Instalar aplicaciones por fuera de esas tiendas se llama side loading. Si un usuario instala su propio firmware para hacer rooting o jailbreaking, probablemente después pueda hacer side loading de cualquier aplicación.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo describen como instalar aplicaciones desde fuentes que no son la tienda oficial, como Google Play Store en Android o Apple App Store en iOS.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Las políticas de la organización</h2>
+      <p>Normalmente, las políticas y procedimientos de la organización prohíben de forma explícita instalar sistemas operativos o software no autorizados. Esa prohibición suele estar en el manual del empleado o en la acceptable use policy (AUP).</p>
+      <p>Es un control de seguridad administrativo, y <strong class="highlight">saltearlo puede terminar en el despido</strong>.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes suman otras vulnerabilidades de los móviles: sistemas operativos desactualizados, conexiones Wi-Fi o Bluetooth sin cifrar, dispositivos desbloqueados o sin proteger al alcance de otros, fallas propias del sistema operativo o del hardware, y el comportamiento del usuario, como compartir contraseñas o hacer clic en enlaces de phishing.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An employee removes the restrictions imposed by the operating system on a company-issued iPhone to gain full access. Which of the following BEST describes this action?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Side loading</li>
+            <li>Rooting</li>
+            <li>Jailbreaking</li>
+            <li>Privilege escalation</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Jailbreaking.</strong> En iOS, quitar las restricciones del sistema operativo se llama jailbreaking. Rooting es lo mismo en Android, side loading es instalar apps por fuera de las tiendas autorizadas y privilege escalation es un concepto más general.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A security team discovers that several Android devices have had the restrictions imposed by the operating system removed, granting the user full (root) access. Which of the following terms BEST describes this?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Rooting</li>
+            <li>Side loading</li>
+            <li>Jailbreaking</li>
+            <li>Resource reuse</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Rooting.</strong> En Android, quitar las restricciones del sistema operativo para tener acceso total se llama rooting; jailbreaking es el término para iOS. Side loading es instalar apps fuera de las tiendas y resource reuse es una vulnerabilidad de virtualización.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A user installs an application on a corporate phone by downloading the installation file from a website instead of using the approved app store. Which of the following BEST describes this?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Jailbreaking</li>
+            <li>Side loading</li>
+            <li>Rooting</li>
+            <li>Typosquatting</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Side loading.</strong> Instalar aplicaciones por fuera de las tiendas autorizadas es side loading. Jailbreaking y rooting quitan las restricciones del sistema operativo, y el typosquatting usa un dominio parecido al real.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company manages all of its mobile devices with an MDM. Which of the following is the MOST significant risk if an employee jailbreaks a managed device?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The device battery will drain faster.</li>
+            <li>The security controls applied by the MDM can be circumvented.</li>
+            <li>The device will no longer connect to Wi-Fi networks.</li>
+            <li>The MDM will automatically remove the device from the network.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. The security controls applied by the MDM can be circumvented.</strong> Al quitar las restricciones del sistema operativo, el empleado puede saltear toda la seguridad configurada con el MDM y, por ejemplo, instalar cualquier app. Las otras opciones no son el riesgo de seguridad principal ni algo que ocurra por sí solo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the BEST way for an organization to restrict which applications can be installed on its mobile devices and where they can be installed from?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Allowing side loading for all users</li>
+            <li>Rooting all corporate devices</li>
+            <li>Configuring application restrictions in the MDM</li>
+            <li>Disabling operating system updates</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Configuring application restrictions in the MDM.</strong> El MDM, junto con el sistema operativo, permite limitar qué apps se instalan y desde dónde, por ejemplo solo desde la biblioteca de aplicaciones de la empresa o una tienda local. Habilitar el side loading o rootear los equipos hace lo contrario, y deshabilitar las actualizaciones agrega otro riesgo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An organization wants to formally forbid employees from installing unauthorized operating systems or software on their mobile devices. In which of the following should this rule appear?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The acceptable use policy (AUP)</li>
+            <li>The firewall rule base</li>
+            <li>The CVSS score of the device</li>
+            <li>The Patch Tuesday schedule</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. The acceptable use policy (AUP).</strong> La prohibición va en las políticas y procedimientos de la organización, como el manual del empleado o la AUP. Las reglas de firewall controlan el tráfico, el CVSS mide la gravedad de una vulnerabilidad y Patch Tuesday es el calendario de parches de Microsoft.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the MOST likely reason mobile devices are especially challenging to secure?</p>
+          <ol class="quiz__options" lang="en">
+            <li>They cannot run security software.</li>
+            <li>They are small, constantly moving, always connected and store sensitive data.</li>
+            <li>They never receive operating system updates.</li>
+            <li>They can only connect to wired networks.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. They are small, constantly moving, always connected and store sensitive data.</strong> Son fáciles de esconder, cambian de lugar todo el tiempo, están siempre conectados a internet y guardan datos personales y de la organización. Las demás opciones son falsas: tienen mucha seguridad incorporada, reciben actualizaciones y se conectan sobre todo por redes inalámbricas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A security analyst reviews a web server log and finds the following input in a login field: <code>' OR 1=1</code>. Which of the following attacks was MOST likely attempted? <span lang="es">(Repaso de la 02.12)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>Cross-site scripting</li>
+            <li>Directory traversal</li>
+            <li>SQL injection</li>
+            <li>Buffer overflow</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. SQL injection.</strong> La condición 1=1 siempre se cumple, así que el atacante intenta que la consulta a la base de datos devuelva todos los registros (ver 02.12). El XSS inyecta scripts para el navegador, el directory traversal recorre carpetas y el buffer overflow desborda un buffer de memoria.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Vulnerability</li>
+      <li>Mobile device</li>
+      <li>Jailbreaking</li>
+      <li>Rooting</li>
+      <li>Side loading</li>
+      <li>MDM</li>
+      <li>AUP</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.18-sp-misconfiguration.html">← 02.18 - Vulnerabilidades por misconfiguration</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
