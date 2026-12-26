@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Virus y worms</title>
+<meta name="description" content="Virus y worms: cómo se activa y se propaga cada uno, los tipos de virus (programa, boot sector, script, macro y fileless), cómo funciona un virus fileless, cómo frenar un worm y el caso de WannaCry.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Virus y worms">
+<meta property="og:description" content="Virus que necesitan un clic, virus fileless que viven en memoria y worms que se propagan solos.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Virus y worms",
+  "description": "Virus y worms: cómo se activa y se propaga cada uno, los tipos de virus (programa, boot sector, script, macro y fileless), cómo funciona un virus fileless, cómo frenar un worm y el caso de WannaCry.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 22
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Virus y worms</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Virus</a>
+            <ol>
+              <li><a href="#seccion-1-1">1.1. Qué es un virus</a></li>
+              <li><a href="#seccion-1-2">1.2. Tipos de virus</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-2">2. Virus fileless</a></li>
+          <li><a href="#seccion-3">3. Worms</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Qué es un worm</a></li>
+              <li><a href="#seccion-3-2">3.2. El caso de WannaCry</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Comparación</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Virus</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Dentro de los malware attacks, este contenido cubre los virus y los worms.</p>
+
+      <h3 id="seccion-1-1">1.1. Qué es un virus</h3>
+      <p>Igual que un virus en el cuerpo humano, un virus informático puede replicarse de una computadora a otra. Pero para arrancar <strong class="highlight">necesita algún tipo de intervención, casi siempre de una persona</strong>: hacer clic en un enlace o ejecutar un archivo. Una vez en ejecución, puede moverse por el sistema de archivos de la computadora o intentar llegar a otros sistemas de archivos a través de la red.</p>
+      <p>Solemos asociar los virus con una caída o una interrupción del servicio, y en la gran mayoría de los casos es así. Pero algunos se quedan en silencio, en segundo plano, y quizás ni te enterás de que estás infectado.</p>
+      <p>Para un usuario, el virus es probablemente una de las preocupaciones de seguridad más comunes. Por eso muchos sistemas operativos actuales incluyen un antivirus, o la opción de instalarlo. El antivirus está siempre corriendo y vigila los ejecutables para ver si reconoce software ya identificado como malicioso. Para eso usa su archivo de firmas (signature file), así que hay que mantenerlo siempre actualizado.</p>
+
+      <h3 id="seccion-1-2">1.2. Tipos de virus</h3>
+      <dl class="term-list">
+        <div>
+          <dt>Program virus</dt>
+          <dd>El más conocido: se ejecuta como aplicación cuando se hace clic en un enlace o en un ejecutable.</dd>
+        </div>
+        <div>
+          <dt>Boot sector virus</dt>
+          <dd>Se aloja en el sector de arranque (boot sector) del sistema y se ejecuta automáticamente mientras la computadora arranca.</dd>
+        </div>
+        <div>
+          <dt>Script virus</dt>
+          <dd>El navegador, el sistema operativo y muchas aplicaciones pueden ejecutar scripts, y esos scripts pueden contener software malicioso.</dd>
+        </div>
+        <div>
+          <dt>Macro virus</dt>
+          <dd>Las aplicaciones que ejecutan macros, como Microsoft Office, pueden correr virus escritos en ese lenguaje. Suelen llegar en un documento y necesitan que el usuario habilite las macros.</dd>
+        </div>
+        <div>
+          <dt>Fileless virus</dt>
+          <dd>No usa ningún archivo guardado en el almacenamiento: casi todo ocurre en memoria (ver la sección 2).</dd>
+        </div>
+      </dl>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes los clasifican distinto: file infector (se adjunta a ejecutables), macro y boot sector, y agregan que el antivirus detecta los virus conocidos con firmas y los nuevos con heurísticas.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Virus fileless</h2>
+      <p>Un virus fileless evita escribir código malicioso en el disco. Como la mayoría de los antivirus buscan información escrita en un disco, es una forma de evitarlos. No se instala como software ni necesita cargarse desde el almacenamiento: <strong class="highlight">casi todo ocurre en la memoria del sistema</strong>. Un ejemplo muy común de cómo infecta un sistema:</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 232" role="img" aria-labelledby="fileless-titulo fileless-desc">
+          <title id="fileless-titulo">Cómo infecta un virus fileless</title>
+          <desc id="fileless-desc">Cinco pasos en vertical, unidos por flechas: 1, el usuario hace clic en un enlace malicioso; 2, el sitio explota una vulnerabilidad de Flash, Java o Windows; 3, el virus ejecuta PowerShell y corre scripts en memoria; 4, instala aplicaciones y roba y envía datos a un tercero; 5, agrega un autostart en el registro de Windows para volver a arrancar.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="29" text-anchor="middle">1. Clic en un enlace malicioso</text>
+          <line class="diagram__msg" x1="136" y1="40" x2="136" y2="55"/>
+          <path class="diagram__head" d="M130 49 L136 55 L142 49"/>
+          <rect class="diagram__box" x="18" y="56" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="77" text-anchor="middle">2. Exploit (Flash, Java, Windows)</text>
+          <line class="diagram__msg" x1="136" y1="88" x2="136" y2="103"/>
+          <path class="diagram__head" d="M130 97 L136 103 L142 97"/>
+          <rect class="diagram__box" x="18" y="104" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="125" text-anchor="middle">3. PowerShell en memoria</text>
+          <line class="diagram__msg" x1="136" y1="136" x2="136" y2="151"/>
+          <path class="diagram__head" d="M130 145 L136 151 L142 145"/>
+          <rect class="diagram__box" x="18" y="152" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="173" text-anchor="middle">4. Roba y envía datos</text>
+          <line class="diagram__msg" x1="136" y1="184" x2="136" y2="199"/>
+          <path class="diagram__head" d="M130 193 L136 199 L142 193"/>
+          <rect class="diagram__box" x="18" y="200" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="221" text-anchor="middle">5. Autostart en el registro</text>
+        </svg>
+        <figcaption>El código malicioso corre en memoria, y el autostart en el registro le permite volver después de un reinicio.</figcaption>
+      </figure>
+      <ul>
+        <li>El usuario hace clic en un enlace malicioso, en un email o en un sitio web existente, que lo lleva a un sitio preparado para explotar una vulnerabilidad del sistema operativo o de sus aplicaciones, como Flash, Java o una vulnerabilidad conocida de Windows.</li>
+        <li>Con el virus en ejecución, puede correr otras aplicaciones, como PowerShell, que descarga más scripts de PowerShell y también los ejecuta en memoria.</li>
+        <li>A partir de ahí puede ejecutar más scripts, instalar otras aplicaciones, sacar datos del sistema e incluso enviárselos a un tercero.</li>
+        <li>Como no guarda software malicioso en el sistema de archivos, necesita una forma de volver a arrancar si se reinicia el equipo: normalmente agrega un autostart en el registro de Windows, para que todo el proceso se repita en el próximo inicio.</li>
+      </ul>
+      <p>Por eso <span class="error-mark">«si el antivirus no encuentra archivos maliciosos en el disco, el sistema está limpio»</span> es falso.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Worms</h2>
+
+      <h3 id="seccion-3-1">3.1. Qué es un worm</h3>
+      <p>Hasta acá, el virus necesitaba que el usuario hiciera clic o interactuara de alguna forma. Pero hay malware que puede ejecutarse sin ninguna intervención del usuario: el worm. <strong class="highlight">Se replica solo entre sistemas</strong>.</p>
+      <ul>
+        <li>Como hoy casi todos los sistemas están en red, le resulta muy fácil y eficiente replicarse a todos los sistemas de la red, a la velocidad de la red. Si nada lo limita, una infección con un worm ocurre muy rápido.</li>
+        <li>Como no necesita intervención del usuario, puede atacar en cualquier momento y moverse libremente por la red.</li>
+        <li>Los firewalls de red y los personales pueden bloquear los puertos que usa para propagarse, y un intrusion prevention system (IPS) puede identificarlo y frenarlo si tiene una firma para ese worm.</li>
+      </ul>
+      <p>Por suerte, los worms son relativamente poco frecuentes.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agregan que los worms suelen explotar vulnerabilidades de servicios de red, y suman como medidas la gestión de parches, el antimalware, la segmentación de red, los controles de acceso, el filtrado de tráfico, deshabilitar los servicios innecesarios y la capacitación de los usuarios.</p>
+      </aside>
+
+      <h3 id="seccion-3-2">3.2. El caso de WannaCry</h3>
+      <p>WannaCry fue un worm de mayo de 2017 que, además de propagarse solo, instalaba ransomware para cifrar los archivos de los usuarios (ver 02.21). Afectaba a los equipos Windows sin el parche MS17-010, que Microsoft había publicado en marzo de ese año:</p>
+      <ul>
+        <li>Empezaba en una computadora infectada, que buscaba otros sistemas vulnerables en la red local y en internet.</li>
+        <li>Entraba con EternalBlue, un exploit para una vulnerabilidad de SMBv1 en Windows, y usaba la backdoor DoublePulsar para cargar el malware e infectar el equipo.</li>
+        <li>Cada equipo infectado repetía el proceso, sin intervención de los usuarios.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Comparación</h2>
+      <p>La diferencia clave para el examen está en <strong class="highlight">cómo se propaga cada uno</strong>.</p>
+      <table class="matrix-table">
+        <caption>Virus, virus fileless y worm</caption>
+        <thead>
+          <tr>
+            <th scope="col">Malware</th>
+            <th scope="col">Cómo arranca</th>
+            <th scope="col">Dónde vive</th>
+            <th scope="col">Cómo se frena</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Virus</th>
+            <td data-label="Cómo arranca">Necesita intervención del usuario</td>
+            <td data-label="Dónde vive">En archivos, el boot sector, scripts o macros</td>
+            <td data-label="Cómo se frena">Antivirus con firmas actualizadas</td>
+          </tr>
+          <tr>
+            <th scope="row">Virus fileless</th>
+            <td data-label="Cómo arranca">Un clic que lleva a un exploit</td>
+            <td data-label="Dónde vive">En memoria, con un autostart en el registro</td>
+            <td data-label="Cómo se frena">Corregir las vulnerabilidades que explota; el antivirus tradicional puede no verlo</td>
+          </tr>
+          <tr>
+            <th scope="row">Worm</th>
+            <td data-label="Cómo arranca">Solo, sin intervención del usuario</td>
+            <td data-label="Dónde vive">Se mueve por la red, de sistema en sistema</td>
+            <td data-label="Cómo se frena">Parches al día, firewalls e IPS con firmas para ese worm</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Within minutes, malware spreads to dozens of servers on a company network without any user opening a file or clicking a link. Which of the following types of malware is MOST likely responsible?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Virus</li>
+            <li>Worm</li>
+            <li>Trojan horse</li>
+            <li>Logic bomb</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Worm.</strong> Se replica solo entre sistemas, sin intervención del usuario, a la velocidad de la red. Un virus necesita que alguien lo ejecute, un trojan se hace pasar por software legítimo y una logic bomb se activa ante una condición.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A user opens an email attachment, and the malicious code inside begins infecting other files on the computer and on network shares. Which of the following BEST describes this malware?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Worm</li>
+            <li>Rootkit</li>
+            <li>Bloatware</li>
+            <li>Virus</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Virus.</strong> Necesitó que el usuario lo ejecutara y después se movió por el sistema de archivos y la red. Un worm no necesita intervención del usuario, un rootkit busca esconderse y el bloatware es software innecesario.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A security analyst finds that malware is running entirely in memory using PowerShell scripts, and no malicious files can be found on the hard drive. The malware returns after every reboot. Which of the following BEST describes this malware and how it persists?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A boot sector virus that rewrites the disk on every start</li>
+            <li>A macro virus stored in a Microsoft Office document</li>
+            <li>A fileless virus that adds an autostart entry to the Windows registry</li>
+            <li>A worm that reinstalls itself from the network share</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. A fileless virus that adds an autostart entry to the Windows registry.</strong> Corre en memoria sin escribir malware en el disco, y para volver a arrancar después de un reinicio agrega un autostart en el registro de Windows. Un virus de boot sector y uno de macro sí están guardados en el almacenamiento, y nada indica que se propague por la red.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Why can a fileless virus evade many traditional antivirus products?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Most antivirus software looks for malicious code written to a storage drive.</li>
+            <li>It only infects mobile devices.</li>
+            <li>It encrypts the antivirus signature files.</li>
+            <li>It only runs when the computer is turned off.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Most antivirus software looks for malicious code written to a storage drive.</strong> El virus fileless evita escribir código malicioso en el disco: casi todo ocurre en memoria. Las demás opciones son falsas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A virus runs automatically every time a computer starts, before the operating system finishes loading. Which type of virus is this MOST likely?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Macro virus</li>
+            <li>Boot sector virus</li>
+            <li>Script virus</li>
+            <li>Fileless virus</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Boot sector virus.</strong> Se aloja en el sector de arranque y se ejecuta mientras el sistema arranca. El virus de macro corre dentro de una aplicación como Microsoft Office, el de script se ejecuta en el navegador, el sistema operativo o una aplicación, y el fileless corre en memoria sin archivos.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following would BEST help stop a worm from propagating across an internal network?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Disabling antivirus signature updates</li>
+            <li>Allowing all inbound traffic between workstations</li>
+            <li>Using Telnet for remote administration</li>
+            <li>Network and personal firewalls with an IPS that has signatures for the worm</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Network and personal firewalls with an IPS that has signatures for the worm.</strong> Los firewalls pueden bloquear los puertos que usa el worm para propagarse, y el IPS puede identificarlo y frenarlo si tiene una firma para ese worm. Las demás opciones facilitan la propagación o agregan riesgo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Malware spreads automatically by exploiting a vulnerability on each system it finds, installs a backdoor, and then encrypts users' files to demand payment. Which combination BEST describes this malware?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A virus and spyware</li>
+            <li>A trojan and bloatware</li>
+            <li>A worm and ransomware</li>
+            <li>A rootkit and a keylogger</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. A worm and ransomware.</strong> Se propaga solo aprovechando una vulnerabilidad (worm) y cifra los archivos para pedir un pago (ransomware). Las otras combinaciones no explican la propagación automática ni el cifrado.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A program checks that a file exists and that the user has permission to write to it, but before it opens the file, an attacker replaces it with a link to a sensitive system file. Which of the following attacks is this? <span lang="es">(Repaso de la 02.9)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>Time-of-check to time-of-use (TOCTOU)</li>
+            <li>Buffer overflow</li>
+            <li>Directory traversal</li>
+            <li>SQL injection</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Time-of-check to time-of-use (TOCTOU).</strong> El atacante cambia el recurso entre la verificación y el uso (ver 02.9). El buffer overflow desborda la memoria, el directory traversal recorre carpetas de un servidor y la SQL injection altera una consulta a la base de datos.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Malware</li>
+      <li>Virus</li>
+      <li>Boot sector</li>
+      <li>Macro virus</li>
+      <li>Fileless virus</li>
+      <li>PowerShell</li>
+      <li>Worm</li>
+      <li>WannaCry</li>
+      <li>EternalBlue</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.21-sp-malware.html">← 02.21 - Malware y ransomware</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
