@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Spyware y bloatware</title>
+<meta name="description" content="Spyware y bloatware: qué hace el spyware, cómo llega y cómo se quita; qué es el bloatware preinstalado, por qué es un riesgo y cómo desinstalarlo.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Spyware y bloatware">
+<meta property="og:description" content="Malware que vigila y software preinstalado de más: riesgos y cómo tratarlos.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Spyware y bloatware",
+  "description": "Spyware y bloatware: qué hace el spyware, cómo llega y cómo se quita; qué es el bloatware preinstalado, por qué es un riesgo y cómo desinstalarlo.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 23
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Spyware y bloatware</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Spyware</a>
+            <ol>
+              <li><a href="#seccion-1-1">1.1. Qué hace</a></li>
+              <li><a href="#seccion-1-2">1.2. Cómo llega</a></li>
+              <li><a href="#seccion-1-3">1.3. Cómo protegerse</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-2">2. Bloatware</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Qué es</a></li>
+              <li><a href="#seccion-2-2">2.2. Por qué es un riesgo</a></li>
+              <li><a href="#seccion-2-3">2.3. Cómo quitarlo</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Comparación</a></li>
+          <li><a href="#seccion-4">4. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Spyware</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Dentro de los malware attacks, este contenido cubre spyware y bloatware.</p>
+
+      <h3 id="seccion-1-1">1.1. Qué hace</h3>
+      <p>Si sentís que tu computadora te está mirando, puede que tengas razón: el spyware es malware que <strong class="highlight">vigila y junta información sin que el usuario lo sepa</strong>. Puede:</p>
+      <ul>
+        <li>Mostrar publicidad en la pantalla.</li>
+        <li>Robar información personal.</li>
+        <li>Cometer affiliate fraud, para ganar dinero con las compras que hacés en internet.</li>
+        <li>Monitorear tus hábitos de navegación y enviarlos a los servidores del atacante.</li>
+        <li>Instalar un keylogger que registra todo lo que escribís, incluidos usuarios y contraseñas, lo junta en un archivo y lo envía al servidor del atacante.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agregan que el spyware puede capturar imágenes de la pantalla, acceder a archivos e incluso activar la cámara y el micrófono. Suele correr oculto en segundo plano y a veces se disfraza de software legítimo.</p>
+      </aside>
+
+      <h3 id="seccion-1-2">1.2. Cómo llega</h3>
+      <p>Igual que un virus típico, el spyware necesita instalarse en el sistema. Suele llegar por:</p>
+      <ul>
+        <li>Software peer-to-peer.</li>
+        <li>Software de seguridad falso.</li>
+        <li>Enlaces maliciosos que llegan por email.</li>
+      </ul>
+
+      <h3 id="seccion-1-3">1.3. Cómo protegerse</h3>
+      <ul>
+        <li><strong>Antimalware o antivirus:</strong> la mayoría ya lo tiene, busca este tipo de spyware y, si lo reconoce, impide que se ejecute.</li>
+        <li><strong>Investigar todo lo que se instala:</strong> cada instalación es una oportunidad para que se instale malware, así que hay que usar siempre software conocido y de confianza.</li>
+        <li><strong>Tener un backup en buen estado:</strong> el spyware se esfuerza por incrustarse en el sistema operativo, y algunas versiones son muy difíciles de desinstalar. Con un known good backup, se puede recuperar el sistema fácilmente.</li>
+        <li><strong>Software especializado de terceros:</strong> herramientas como Malwarebytes están diseñadas para buscar malware en el sistema y, en muchos casos, también pueden eliminarlo.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Bloatware</h2>
+
+      <h3 id="seccion-2-1">2.1. Qué es</h3>
+      <p>Al encender por primera vez una computadora o un móvil nuevo, aparecen muchas aplicaciones conocidas ya instaladas, como el correo o el navegador, que son esperables. Pero también puede haber aplicaciones que no esperabas: herramientas de seguridad, juegos y otras apps que normalmente no vienen con una instalación básica del sistema operativo.</p>
+      <p>Esas utilidades y aplicaciones las instala el fabricante del hardware, que normalmente cobra por incluirlas en los equipos que distribuye. El usuario final termina con un montón de <strong class="highlight">aplicaciones innecesarias</strong> ya instaladas en un equipo nuevo.</p>
+      <aside class="callout">
+        <p>Relevante: el bloatware no es malicioso en sí mismo, aunque el examen lo incluye entre los malware attacks. Además de venir preinstalado, puede llegar incluido en la instalación de otro software.</p>
+      </aside>
+
+      <h3 id="seccion-2-2">2.2. Por qué es un riesgo</h3>
+      <ul>
+        <li>Ocupa espacio de almacenamiento que podría usarse para otras aplicaciones.</li>
+        <li>El sistema puede ejecutar parte de ese software automáticamente al iniciar, lo que afecta la eficiencia del sistema operativo.</li>
+        <li>Cualquiera de esas aplicaciones puede tener una vulnerabilidad conocida o desconocida: es un problema de seguridad en un equipo recién salido de la caja.</li>
+      </ul>
+      <p>Por eso <span class="error-mark">«un equipo nuevo, recién salido de la caja, no tiene vulnerabilidades»</span> es falso.</p>
+
+      <h3 id="seccion-2-3">2.3. Cómo quitarlo</h3>
+      <p>La forma de manejar el bloatware es eliminarlo a mano, aunque no siempre hay una forma evidente de desinstalarlo:</p>
+      <ul>
+        <li>Con suerte, aparece en la lista de aplicaciones instaladas del sistema operativo y alcanza con seleccionarlo y hacer clic en Uninstall.</li>
+        <li>Otras apps tienen su propio desinstalador, que hay que ejecutar desde la carpeta de programas de esa aplicación o desde el menú Inicio de Windows.</li>
+        <li>Desinstalar software se volvió tan complicado que existe software de terceros diseñado para desinstalar otro software. No debería ser la primera opción, pero puede servir cuando nada más funciona.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Comparación</h2>
+      <p>Los dos son software que no querés en el equipo, pero <strong class="highlight">el spyware busca espiar y el bloatware sobra</strong>.</p>
+      <table class="matrix-table">
+        <caption>Spyware frente a bloatware</caption>
+        <thead>
+          <tr>
+            <th scope="col">Software</th>
+            <th scope="col">Cómo llega</th>
+            <th scope="col">Qué riesgo trae</th>
+            <th scope="col">Cómo se trata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Spyware</th>
+            <td data-label="Cómo llega">Software peer-to-peer, software de seguridad falso o enlaces maliciosos</td>
+            <td data-label="Qué riesgo trae">Roba información, muestra publicidad, comete fraude</td>
+            <td data-label="Cómo se trata">Antimalware, software de confianza, backup y herramientas como Malwarebytes</td>
+          </tr>
+          <tr>
+            <th scope="row">Bloatware</th>
+            <td data-label="Cómo llega">Preinstalado por el fabricante del hardware o incluido en la instalación de otro software</td>
+            <td data-label="Qué riesgo trae">Ocupa espacio, consume recursos y puede tener vulnerabilidades</td>
+            <td data-label="Cómo se trata">Desinstalarlo a mano o, como último recurso, con un desinstalador de terceros</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A user notices unexpected advertisements on their computer, and the security team finds that the user's browsing history is being sent to an external server. Which of the following types of malware is MOST likely installed?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Ransomware</li>
+            <li>Worm</li>
+            <li>Spyware</li>
+            <li>Logic bomb</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Spyware.</strong> Vigila lo que pasa en el sistema, puede mostrar publicidad y envía los hábitos de navegación a los servidores del atacante. El ransomware cifra para pedir un pago, el worm se destaca por propagarse solo y la logic bomb se activa por una condición.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A user downloaded a free "security scanner" from a pop-up advertisement. Shortly afterward, the security team detects that data about the user's activity is being sent to an unknown server. Which of the following BEST describes how this malware was installed?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Through fake security software</li>
+            <li>Through a boot sector infection</li>
+            <li>Through a VM escape</li>
+            <li>Through a race condition</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Through fake security software.</strong> El spyware necesita instalarse, como un virus, y una de las vías es el software de seguridad falso; otras son el software peer-to-peer y los enlaces maliciosos en emails. Las demás opciones son otros tipos de ataque o vulnerabilidad.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company buys new laptops and finds several games, trial security tools and utilities that the hardware manufacturer pre-installed. Which of the following BEST describes this software?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Spyware</li>
+            <li>Rootkit</li>
+            <li>Worm</li>
+            <li>Bloatware</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Bloatware.</strong> Son aplicaciones innecesarias que instala el fabricante del hardware, que normalmente cobra por incluirlas. No espían (spyware), no se esconden en el sistema (rootkit) ni se propagan solas (worm).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is a security concern associated with bloatware on a brand-new device?</p>
+          <ol class="quiz__options" lang="en">
+            <li>It encrypts the user's files and demands payment.</li>
+            <li>Any of the pre-installed applications could have known or unknown vulnerabilities.</li>
+            <li>It prevents the operating system from receiving updates.</li>
+            <li>It always contains a keylogger.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Any of the pre-installed applications could have known or unknown vulnerabilities.</strong> Cada aplicación de más puede tener vulnerabilidades, aunque el equipo sea nuevo. Además ocupa espacio y puede arrancar sola al iniciar el sistema. Las demás opciones describen malware o son falsas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A technician tries to remove spyware from a workstation, but it is deeply embedded in the operating system and cannot be uninstalled. Which of the following is the BEST way to recover the system?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Install more trial software</li>
+            <li>Disable the anti-malware software</li>
+            <li>Restore the system from a known good backup</li>
+            <li>Increase the size of the hard drive</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Restore the system from a known good backup.</strong> Algunos spyware se incrustan en el sistema operativo y son muy difíciles de desinstalar; con un backup en buen estado se recupera el sistema fácilmente. Las demás opciones no lo eliminan o empeoran la seguridad.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the BEST practice to reduce the risk of installing spyware?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Installing any software that appears in pop-up advertisements</li>
+            <li>Disabling antivirus software to improve performance</li>
+            <li>Downloading software from peer-to-peer networks</li>
+            <li>Researching software before installing it and using only known good, trusted applications</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Researching software before installing it and using only known good, trusted applications.</strong> Cada instalación es una oportunidad para que se instale malware. Las demás opciones son justamente las vías por las que llega el spyware o quitan una defensa.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A pre-installed application does not appear in the operating system's list of installed applications and has no uninstaller. Which of the following is the BEST option to remove it?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Reformat the device immediately without a backup</li>
+            <li>Use third-party uninstaller software as a last resort</li>
+            <li>Leave it running, since it came from the manufacturer</li>
+            <li>Disable the operating system's firewall</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Use third-party uninstaller software as a last resort.</strong> Si no se puede quitar desde la lista de aplicaciones instaladas ni con su propio desinstalador, hay software de terceros pensado para desinstalar otro software. No es la primera opción, pero puede servir. Formatear sin backup, dejarla o apagar el firewall no son buenas prácticas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker exploits a flaw in a hypervisor to break out of a guest virtual machine and run commands on the host system. Which of the following BEST describes this attack? <span lang="es">(Repaso de la 02.15)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>VM escape</li>
+            <li>Resource reuse</li>
+            <li>Side loading</li>
+            <li>Directory traversal</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. VM escape.</strong> El atacante rompe el aislamiento de la VM y llega al host (ver 02.15). Resource reuse es la lectura de datos que quedan en recursos compartidos o reutilizados, side loading es instalar apps fuera de las tiendas autorizadas y directory traversal recorre carpetas de un servidor.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Malware</li>
+      <li>Spyware</li>
+      <li>Keylogger</li>
+      <li>Affiliate fraud</li>
+      <li>Malwarebytes</li>
+      <li>Bloatware</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.22-sp-virus-worms.html">← 02.22 - Virus y worms</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
