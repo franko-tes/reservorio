@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Keyloggers, logic bombs y rootkits</title>
+<meta name="description" content="Keyloggers, logic bombs y rootkits: qué captura un keylogger (y el RAT DarkComet), cómo funciona una logic bomb (el caso de Corea del Sur en 2013), cómo se esconde un rootkit y cómo lo frena secure boot.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Keyloggers, logic bombs y rootkits">
+<meta property="og:description" content="Malware que captura lo que escribís, que espera una condición o que se esconde en el kernel.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Keyloggers, logic bombs y rootkits",
+  "description": "Keyloggers, logic bombs y rootkits: qué captura un keylogger (y el RAT DarkComet), cómo funciona una logic bomb (el caso de Corea del Sur en 2013), cómo se esconde un rootkit y cómo lo frena secure boot.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 24
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Keyloggers, logic bombs y rootkits</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Keyloggers</a>
+            <ol>
+              <li><a href="#seccion-1-1">1.1. Qué capturan</a></li>
+              <li><a href="#seccion-1-2">1.2. DarkComet, un remote access trojan</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-2">2. Logic bombs</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Qué es una logic bomb</a></li>
+              <li><a href="#seccion-2-2">2.2. El caso de Corea del Sur (2013)</a></li>
+              <li><a href="#seccion-2-3">2.3. Cómo prevenirlas</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Rootkits</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Qué es un rootkit</a></li>
+              <li><a href="#seccion-3-2">3.2. Cómo detectarlos y frenarlos</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Comparación</a></li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Keyloggers</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Dentro de los malware attacks, este contenido cubre keyloggers, logic bombs y rootkits.</p>
+
+      <h3 id="seccion-1-1">1.1. Qué capturan</h3>
+      <p>Mucha información sensible entra a la computadora por el teclado, así que es un lugar ideal para capturar cada tecla que se presiona: las URLs de los sitios que visitás, usuarios y contraseñas, datos de tarjetas de crédito y otros datos financieros. El malware de keylogging queda residente en el sistema, guarda todas las teclas en un archivo y, normalmente una o más veces por día, se lo envía a los atacantes.</p>
+      <p>Protegemos los datos que viajan por la red con cifrado o VPNs, y los archivos con full disk encryption o cifrado de archivos individuales. Pero los atacantes saben que <strong class="highlight">lo que se escribe en el teclado no está cifrado</strong>: es el lugar perfecto para capturar un usuario, una contraseña o un número de tarjeta.</p>
+      <p>Además del teclado, un keylogger puede capturar:</p>
+      <ul>
+        <li>Lo que se guarda en el portapapeles (clipboard).</li>
+        <li>Capturas de pantalla.</li>
+        <li>Mensajes instantáneos o chats.</li>
+        <li>Todo lo que se busca en un buscador.</li>
+      </ul>
+      <p>Un keylogger puede ser una forma específica de espionaje (ver 02.23), pero el examen lo lista aparte del spyware: la pista es la captura de lo que se escribe.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes distinguen los keyloggers de software, que se instalan en la computadora y pueden venir dentro de un virus o un trojan, de los keyloggers de hardware: pequeños dispositivos físicos que se conectan, por lo general, entre el teclado y la computadora.</p>
+      </aside>
+      <p>Para protegerse: antimalware, sistema y aplicaciones actualizados, 2FA (two-factor authentication) y revisar que no haya un keylogger de hardware conectado.</p>
+
+      <h3 id="seccion-1-2">1.2. DarkComet, un remote access trojan</h3>
+      <p>DarkComet es un RAT (remote access trojan): malware que un atacante puede usar para capturar las teclas, capturas de pantalla y otra información de la computadora. Incluye un keylogger que registra qué se escribió y cuándo, e incluso reconoce cuándo se presionó la barra espaciadora o la tecla de borrar. Todo queda en un archivo que se le envía al atacante cada tanto.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Logic bombs</h2>
+
+      <h3 id="seccion-2-1">2.1. Qué es una logic bomb</h3>
+      <p>Una logic bomb <strong class="highlight">espera a que ocurra un evento determinado</strong>, y cuando ocurre, «explota» en el sistema:</p>
+      <ul>
+        <li>Puede esperar una fecha y una hora: cuando llegan, el sistema se reinicia, se borran datos o se hacen cambios.</li>
+        <li>Puede depender de lo que hace un usuario: por ejemplo, espera a que inicie sesión un usuario determinado y, en cuanto lo hace, se ejecuta.</li>
+        <li>También puede activarse al ejecutar un programa, al borrarse una cuenta de usuario o con un comando determinado.</li>
+      </ul>
+      <p>Las logic bombs suelen ser creadas por alguien con un objetivo puntual, así que no es malware que se haya visto antes en otro sistema. Por eso normalmente no hay una firma de antivirus o antimalware para detectarlas, y son muy difíciles de identificar. Lo que sí existe son herramientas de monitoreo que revisan los archivos clave para asegurarse de que nadie haya modificado los archivos críticos del sistema operativo.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes agregan que, a diferencia de los virus, las logic bombs no se replican, y que muchas veces las dejan empleados disgustados con acceso legítimo al sistema, lo que las relaciona con la insider threat (ver 02.1).</p>
+      </aside>
+
+      <h3 id="seccion-2-2">2.2. El caso de Corea del Sur (2013)</h3>
+      <ul>
+        <li>El 19 de marzo de 2013, en Corea del Sur, bancos y empresas de radio y televisión recibieron un email malicioso con un adjunto. Si se ejecutaba, instalaba un trojan en la computadora.</li>
+        <li>Al día siguiente, el 20 de marzo de 2013 a las 14:00, hora local, la logic bomb se activó según la hora del día.</li>
+        <li>Borró todo lo que había en el almacenamiento y el master boot record de los sistemas con el trojan. Después reinició el sistema, pero el sistema operativo ya no estaba.</li>
+        <li>En los bancos, también se infectaron los cajeros automáticos (ATMs): a esa hora se borraron y se reiniciaron sin sistema operativo. Quien intentaba usarlos veía el mensaje «Boot device not found. Please install an operating system on your hard disk».</li>
+      </ul>
+
+      <h3 id="seccion-2-3">2.3. Cómo prevenirlas</h3>
+      <p>Como no hay firmas conocidas, la prevención está en los procesos y procedimientos de la organización:</p>
+      <ul>
+        <li>Procesos que limiten los cambios en los archivos centrales del sistema operativo.</li>
+        <li>Monitoreo que detecte cuándo cambió alguno de esos archivos, como aviso de que algo se modificó y podría ser una logic bomb.</li>
+        <li>Monitoreo constante para que cada usuario tenga solo los permisos que necesita para su trabajo. Se terminó la época de que todos tengan permisos de administrador, entre otras cosas porque alguien con permisos de más podría instalar fácilmente una logic bomb.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Rootkits</h2>
+
+      <h3 id="seccion-3-1">3.1. Qué es un rootkit</h3>
+      <p>El «root» de rootkit viene de root, el superusuario de Unix, equivalente al administrador de Windows. Un rootkit suele esconderse en el kernel del sistema operativo, así que <strong class="highlight">pasa a ser parte del propio sistema operativo</strong>:</p>
+      <ul>
+        <li>Es muy difícil de identificar con un antivirus o antimalware tradicional.</li>
+        <li>Como corre como parte del sistema operativo, probablemente no aparezca en la lista de tareas o procesos de la computadora.</li>
+        <li>Todo lo que hace el sistema operativo incluye el código malicioso del rootkit.</li>
+        <li>Como corre en el kernel, tiene control total de la computadora y mantiene ese acceso privilegiado sin que se note.</li>
+      </ul>
+      <p>Por eso <span class="error-mark">«si un programa no aparece en la lista de procesos, no está corriendo»</span> es falso.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes lo definen como un programa clandestino que da acceso privilegiado continuo a una computadora mientras esconde su presencia. Lo puede instalar un intruso que ya entró al sistema, o puede llegar escondido en la instalación de otro software.</p>
+      </aside>
+
+      <h3 id="seccion-3-2">3.2. Cómo detectarlos y frenarlos</h3>
+      <ul>
+        <li><strong>No todos están en el kernel:</strong> si el rootkit corre como un proceso tradicional, el antimalware todavía podría identificarlo.</li>
+        <li><strong>Herramientas de eliminación específicas:</strong> si creés que el sistema tiene un tipo específico de rootkit, hay herramientas independientes para quitar distintas variantes. Se usan después de la infección, así que no la evitan, pero pueden eliminar el rootkit para poder mitigar el daño en los archivos personales.</li>
+        <li><strong>Secure boot:</strong> es un proceso del UEFI BIOS que, antes de arrancar el sistema, verifica la firma del sistema operativo y confirma que el kernel no cambió. Así, aunque el rootkit se haya instalado, el sistema no lo deja ejecutarse al arrancar.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Comparación</h2>
+      <p>Cada uno se reconoce por <strong class="highlight">un comportamiento distinto</strong>: capturar lo que se escribe, esperar una condición o esconderse.</p>
+      <table class="matrix-table">
+        <caption>Keylogger, logic bomb y rootkit</caption>
+        <thead>
+          <tr>
+            <th scope="col">Malware</th>
+            <th scope="col">Qué hace</th>
+            <th scope="col">Por qué cuesta detectarlo</th>
+            <th scope="col">Cómo se combate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Keylogger</th>
+            <td data-label="Qué hace">Captura lo que se escribe y más (portapapeles, pantalla, chats) y se lo envía al atacante</td>
+            <td data-label="Por qué cuesta detectarlo">Queda residente y trabaja en silencio</td>
+            <td data-label="Cómo se combate">Antimalware, actualizaciones, 2FA y revisar que no haya un keylogger de hardware; el cifrado de red o de disco no lo frena</td>
+          </tr>
+          <tr>
+            <th scope="row">Logic bomb</th>
+            <td data-label="Qué hace">Espera una fecha, una hora o una acción de un usuario y ejecuta su carga</td>
+            <td data-label="Por qué cuesta detectarlo">Hecha a medida: normalmente no hay firma</td>
+            <td data-label="Cómo se combate">Limitar y monitorear los cambios en archivos críticos, y permisos mínimos</td>
+          </tr>
+          <tr>
+            <th scope="row">Rootkit</th>
+            <td data-label="Qué hace">Se esconde en el kernel, pasa a ser parte del sistema operativo y mantiene acceso privilegiado</td>
+            <td data-label="Por qué cuesta detectarlo">No aparece en la lista de procesos y el antivirus no lo ve</td>
+            <td data-label="Cómo se combate">Secure boot y herramientas de eliminación específicas</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company uses a VPN for all remote connections and full disk encryption on every laptop. An attacker still obtains a user's banking password. Which of the following types of malware is MOST likely responsible?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Logic bomb</li>
+            <li>Keylogger</li>
+            <li>Bloatware</li>
+            <li>Worm</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Keylogger.</strong> Lo que se escribe en el teclado no está cifrado, así que el keylogger lo captura antes de que la VPN o el cifrado de disco lo protejan. La logic bomb se activa por una condición, el bloatware es software de más y el worm se destaca por propagarse solo.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A former administrator left code on a server that deleted the payroll database on the first day of the following month. Which of the following BEST describes this malware?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Rootkit</li>
+            <li>Spyware</li>
+            <li>Virus</li>
+            <li>Logic bomb</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Logic bomb.</strong> Esperó una fecha y, al llegar, se ejecutó y borró datos. Un rootkit se esconde en el sistema, el spyware vigila y roba información, y un virus necesita intervención del usuario para propagarse.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Why are logic bombs particularly difficult to detect with antivirus software?</p>
+          <ol class="quiz__options" lang="en">
+            <li>They always run inside a virtual machine.</li>
+            <li>They only exist on mobile devices.</li>
+            <li>They are usually custom-written for a specific target, so there is generally no signature for them.</li>
+            <li>They encrypt the antivirus software before running.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. They are usually custom-written for a specific target, so there is generally no signature for them.</strong> Las crea alguien con un objetivo puntual, así que no es malware que se haya visto antes en otro sistema y normalmente no hay una firma para detectarlo. No necesitan una máquina virtual, no son exclusivas de los móviles y no cifran el antivirus: solo esperan la condición.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following would BEST help an organization detect a logic bomb before it activates?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Monitoring changes to critical operating system files</li>
+            <li>Disabling all logging</li>
+            <li>Granting administrator rights to all users</li>
+            <li>Using HTTP instead of HTTPS</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Monitoring changes to critical operating system files.</strong> Como no suele haber firmas, sirve monitorear los archivos clave y limitar quién puede cambiarlos. Dar permisos de administrador a todos hace lo contrario: cualquiera con más permisos podría instalar una logic bomb. Deshabilitar los logs quita visibilidad, y usar HTTP en lugar de HTTPS solo deja el tráfico sin cifrar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Malware has hidden itself in the operating system kernel. It does not appear in the list of running processes, and the antivirus software cannot detect it. Which of the following BEST describes this malware?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Keylogger</li>
+            <li>Logic bomb</li>
+            <li>Rootkit</li>
+            <li>Bloatware</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Rootkit.</strong> Se esconde en el kernel y pasa a ser parte del sistema operativo, así que no aparece como proceso y el antivirus tradicional no lo ve. El keylogger se reconoce por capturar lo que se escribe, la logic bomb por esperar una condición y el bloatware es software innecesario.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following features is specifically designed to prevent a kernel-level rootkit from running when a system starts?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A host-based firewall</li>
+            <li>Full disk encryption</li>
+            <li>A third-party uninstaller</li>
+            <li>Secure boot in the UEFI BIOS</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Secure boot in the UEFI BIOS.</strong> Antes de arrancar, verifica la firma del sistema operativo y que el kernel no haya cambiado, así que un rootkit no puede ejecutarse al iniciar. El firewall controla el tráfico, el cifrado de disco protege los datos en reposo y un desinstalador no detecta rootkits.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A technician suspects that a workstation is infected with a specific, known rootkit variant. Which of the following is the BEST tool to try to remove it?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A packet capture tool</li>
+            <li>A standalone rootkit removal tool for that variant</li>
+            <li>A password manager</li>
+            <li>A web application firewall</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. A standalone rootkit removal tool for that variant.</strong> Hay herramientas específicas para quitar distintas variantes de rootkits. Se usan después de la infección, así que no la evitan, pero pueden eliminar el rootkit. La captura de paquetes analiza el tráfico de red, el password manager guarda contraseñas y el web application firewall protege aplicaciones web.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company moves an internal application to the public cloud. A visitor edits the address in the browser and reaches subdirectories with configuration files that were never meant to be public. Which of the following BEST describes this vulnerability? <span lang="es">(Repaso de la 02.16)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>Cross-site scripting</li>
+            <li>Remote code execution</li>
+            <li>Directory traversal</li>
+            <li>Resource reuse</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Directory traversal.</strong> El servidor deja moverse por su estructura de carpetas, algo que no debería permitir (ver 02.16). El XSS ejecuta scripts en el navegador de la víctima, la remote code execution ejecuta código en el sistema y el resource reuse es un problema de recursos compartidos entre VMs.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Malware</li>
+      <li>Keylogger</li>
+      <li>RAT</li>
+      <li>DarkComet</li>
+      <li>Logic bomb</li>
+      <li>Rootkit</li>
+      <li>Kernel</li>
+      <li>Secure boot</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.23-sp-spyware-bloatware.html">← 02.23 - Spyware y bloatware</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
