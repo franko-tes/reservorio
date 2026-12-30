@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: DNS attacks</title>
+<meta name="description" content="DNS attacks: DNS poisoning en el servidor, en el archivo hosts o en tránsito, domain hijacking con el caso del banco de Brasil y URL hijacking o typosquatting.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: DNS attacks">
+<meta property="og:description" content="DNS poisoning, domain hijacking y URL hijacking: tres formas de llevar al usuario a un destino que no eligió.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: DNS attacks",
+  "description": "DNS attacks: DNS poisoning en el servidor, en el archivo hosts o en tránsito, domain hijacking con el caso del banco de Brasil y URL hijacking o typosquatting.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 27
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>DNS attacks</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un DNS attack</a></li>
+          <li><a href="#seccion-2">2. DNS poisoning</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. En el servidor DNS</a></li>
+              <li><a href="#seccion-2-2">2.2. En el archivo hosts del cliente</a></li>
+              <li><a href="#seccion-2-3">2.3. En medio de la comunicación</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. Ejemplo: envenenar el servidor DNS</a></li>
+          <li><a href="#seccion-4">4. Domain hijacking</a></li>
+          <li><a href="#seccion-5">5. URL hijacking y typosquatting</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un DNS attack</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Dentro de los network attacks, este contenido cubre los Domain Name System (DNS) attacks.</p>
+      <p>Los servidores DNS convierten un fully qualified domain name (FQDN) en una dirección IP. Si un atacante manipula esa conversión, o registra un nombre parecido, <strong class="highlight">el usuario termina en una IP que no eligió</strong>. Hay tres formas de lograrlo:</p>
+      <table class="matrix-table">
+        <caption>Los tres DNS attacks de este contenido</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ataque</th>
+            <th scope="col">Qué manipula</th>
+            <th scope="col">Pista en el enunciado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">DNS poisoning</th>
+            <td data-label="Qué manipula">La resolución del nombre: en el servidor DNS, en el archivo hosts o en tránsito</td>
+            <td data-label="Pista en el enunciado">El nombre está bien escrito pero resuelve a otra IP</td>
+          </tr>
+          <tr>
+            <th scope="row">Domain hijacking</th>
+            <td data-label="Qué manipula">El registro del dominio, desde la cuenta en el registrador</td>
+            <td data-label="Pista en el enunciado">Cambios no autorizados en el registrador; todo el dominio apunta a otro lado</td>
+          </tr>
+          <tr>
+            <th scope="row">URL hijacking</th>
+            <td data-label="Qué manipula">Nada del dominio legítimo: el atacante registra uno parecido</td>
+            <td data-label="Pista en el enunciado">Un error de tipeo o un dominio casi igual al real</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>A diferencia de un DoS, que busca tirar el servicio (ver 02.26), estos ataques buscan desviar el tráfico.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. DNS poisoning</h2>
+      <p>Con el DNS poisoning, también llamado DNS spoofing, el atacante logra que el usuario visite una dirección IP que no pretendía. Se puede envenenar la resolución en tres lugares, y de eso depende <strong class="highlight">a cuántos usuarios afecta</strong>.</p>
+
+      <h3 id="seccion-2-1">2.1. En el servidor DNS</h3>
+      <p>Algunos ataques modifican el propio servidor DNS. Como estos servidores suelen estar muy bien protegidos, no es la forma más común de DNS poisoning.</p>
+      <p>Otra forma es el cache poisoning: el atacante le envía respuestas falsas al servidor DNS para que las guarde en su caché, sin necesidad de entrar en él. Mientras esa entrada dure, todos los que consulten reciben la IP falsa.</p>
+
+      <h3 id="seccion-2-2">2.2. En el archivo hosts del cliente</h3>
+      <p>El archivo hosts del equipo cliente tiene una lista de FQDN y direcciones IP, parecida a la de un servidor DNS. Antes de consultar al servidor DNS, el equipo busca el nombre en ese archivo; si lo encuentra, usa esa resolución y no hace la consulta.</p>
+      <p>Para modificarlo, el atacante necesita acceso a ese equipo y, en la mayoría de los casos, permisos elevados. El cambio afecta solo a ese cliente.</p>
+
+      <h3 id="seccion-2-3">2.3. En medio de la comunicación</h3>
+      <p>El atacante se ubica en medio de la comunicación, intercepta las consultas DNS y responde con la dirección de un sitio malicioso. Como es una redirección en tiempo real de la consulta original, tiene que estar en medio de la comunicación justo cuando se hace la consulta.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Ejemplo: envenenar el servidor DNS</h2>
+      <p>En la red hay un servidor DNS (192.0.2.53), dos usuarios que necesitan resolver techcorp.local y un atacante (203.0.113.66). El servidor legítimo de techcorp.local es 198.51.100.164.</p>
+      <p><strong>1. Consulta normal:</strong> el usuario 1 le pregunta al servidor DNS por techcorp.local. El servidor tiene un registro que lo resuelve a 198.51.100.164 y se lo responde. El usuario guarda esa dirección en su caché y se conecta al sitio legítimo.</p>
+      <p><strong>2. El atacante entra al servidor DNS:</strong> por ejemplo, aprovechando una vulnerabilidad conocida para acceder al sistema operativo, u obteniendo credenciales de administrador del servidor DNS.</p>
+      <p><strong>3. Cambia el registro:</strong> techcorp.local ya no apunta a 198.51.100.164 sino a la IP del atacante, 203.0.113.66.</p>
+      <p><strong>4. Las consultas siguientes reciben la IP falsa:</strong> cuando el usuario 2 pregunta por techcorp.local, el servidor le responde 203.0.113.66, y desde ahí todas sus conexiones van al equipo del atacante, no al sitio legítimo.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 186" role="img" aria-labelledby="dnspois-titulo dnspois-desc">
+          <title id="dnspois-titulo">Registro DNS antes y después del envenenamiento</title>
+          <desc id="dnspois-desc">Antes del ataque, el registro del servidor DNS dice que techcorp.local resuelve a 198.51.100.164, el servidor legítimo. El atacante cambia el registro. Después del ataque, techcorp.local resuelve a 203.0.113.66, la IP del atacante.</desc>
+          <text class="diagram__label" x="8" y="18">Antes del ataque</text>
+          <rect class="diagram__box" x="8" y="28" width="256" height="40" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="53" text-anchor="middle">techcorp.local → 198.51.100.164</text>
+          <line class="diagram__msg" x1="136" y1="68" x2="136" y2="108"/>
+          <path class="diagram__head" d="M130 100 L136 108 L142 100"/>
+          <text class="diagram__label" x="146" y="94">Se modifica</text>
+          <text class="diagram__label" x="8" y="128">Después del ataque</text>
+          <rect class="diagram__box diagram__box--off" x="8" y="138" width="256" height="40" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="163" text-anchor="middle">techcorp.local → 203.0.113.66</text>
+        </svg>
+        <figcaption>Quien ya tenía la dirección en su caché sigue llegando al sitio legítimo hasta que venza; quien consulta después del cambio llega al equipo del atacante.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Domain hijacking</h2>
+      <p>Otra forma de controlar a dónde apunta un dominio es <strong class="highlight">tomar el control del registro del dominio</strong>. Quien accede al registro decide a qué direcciones IP se asocia el FQDN y, con eso, hacia dónde fluye todo el tráfico.</p>
+      <p>Los registradores de dominios suelen tener buena seguridad, así que no es simple, pero se puede acceder a la cuenta por medios tradicionales:</p>
+      <ul>
+        <li>Brute force.</li>
+        <li>Social engineering para obtener la contraseña.</li>
+        <li>Usuarios y contraseñas publicados en internet.</li>
+        <li>Cualquier otro método que entregue las credenciales de la cuenta.</li>
+      </ul>
+      <p><strong>Caso real:</strong> el sábado 22 de octubre de 2016, los atacantes cambiaron el registro de los dominios de un banco de Brasil, que la prensa de ese país identificó como Banrisul. Según Kaspersky, entraron a la cuenta del banco en Registro.br, el registrador de los dominios .br, y desviaron 36 dominios; NIC.br, que administra ese registro, discutió esa cifra. Durante entre cinco y seis horas, quienes entraban al sitio del banco llegaban a servidores de los atacantes, que podían recolectar usuarios, contraseñas y otros datos. El banco no tenía activada la autenticación de dos factores que ofrecía el registrador.</p>
+      <div class="stats-row">
+        <div class="stats-row__item">
+          <span class="stats-row__number">36</span>
+          <span class="stats-row__label">dominios, según Kaspersky</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">5 a 6 h</span>
+          <span class="stats-row__label">bajo control de los atacantes</span>
+        </div>
+      </div>
+      <p>Le puede pasar a cualquier organización que dependa del DNS para llevar a la gente a sus servidores correctos.</p>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes usan el nombre DNS hijacking para el ataque que desvía las consultas hacia un servidor DNS malicioso, ya sea comprometiendo el servidor o cambiando la configuración DNS del equipo de la víctima. Como mitigaciones nombran DNSSEC (DNS Security Extensions), que permite comprobar que las respuestas vienen de la fuente correcta y no fueron alteradas, mantener los servidores DNS actualizados y con parches, y monitorear el tráfico DNS en busca de patrones inusuales.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. URL hijacking y typosquatting</h2>
+      <p>Con el URL hijacking, el atacante registra un dominio muy parecido al legítimo y aprovecha a los usuarios que se equivocan al escribirlo. También se lo llama typosquatting o brandjacking (ver 02.3). Con ese dominio puede:</p>
+      <ul>
+        <li>Mostrar publicidad y generarse ingresos.</li>
+        <li>Venderle el dominio mal escrito al dueño del dominio legítimo.</li>
+        <li>Redirigir todo el tráfico a un competidor del sitio legítimo.</li>
+        <li>Presentar una página idéntica a la legítima que pide usuario y contraseña, y quedarse con las credenciales.</li>
+        <li>Hacer que la víctima descargue malware, por ejemplo un ransomware, o que su equipo pase a formar parte de una botnet.</li>
+      </ul>
+      <p>El dominio puede diferir del original de varias formas, y a veces <strong class="highlight">la diferencia ni siquiera se nota</strong>:</p>
+      <pre class="code-block" tabindex="0"><code>techcorp.local    ← legítimo
+techcrop.local    ← letra cambiada de lugar
+techcor.local     ← falta la última letra
+techcorps.local   ← letra agregada</code></pre>
+      <p>Otra variante es usar el mismo nombre con otro top-level domain (TLD), por ejemplo .org en lugar de .com. Por eso se recomienda no hacer clic en enlaces dentro de los correos y mirar con atención el dominio que se visita.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Several employees type the correct address of the internal benefits portal, but all of them reach a nearly identical site hosted at a different IP address. No suspicious email was received and no links were clicked. Which of the following is the MOST likely cause?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Phishing</li>
+            <li>DNS poisoning</li>
+            <li>A distributed denial of service</li>
+            <li>Typosquatting</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. DNS poisoning.</strong> Los usuarios escribieron bien el nombre, pero la resolución los llevó a otra IP: alguien manipuló la conversión del nombre a la dirección. No hubo mensaje engañoso (phishing), el servicio no se cayó (DDoS) y, como el nombre estaba bien escrito, no es typosquatting.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">While investigating a single workstation that always opens a fake banking site, an analyst finds that the bank's domain name and an unknown IP address were added to a file on the workstation. Other computers on the network resolve the domain correctly. Which of the following was modified?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The DNS server configuration</li>
+            <li>The domain registration</li>
+            <li>A DNS response intercepted on the network</li>
+            <li>The local hosts file</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. The local hosts file.</strong> El equipo revisa su archivo hosts antes de consultar al servidor DNS, y si encuentra el nombre usa esa resolución. Como solo falla ese equipo y la entrada está en un archivo local, no se tocó el servidor, ni el registro del dominio, ni hubo una intercepción en la red.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following does an attacker usually need in order to modify the hosts file on a client computer?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Access to the computer and, in most cases, elevated rights</li>
+            <li>Control of the domain registrar account</li>
+            <li>Access to the authoritative DNS server</li>
+            <li>A botnet of infected systems</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Access to the computer and, in most cases, elevated rights.</strong> El archivo hosts está en el propio cliente, así que hace falta acceso a ese equipo y, en general, permisos elevados para cambiarlo. La cuenta del registrador y el servidor DNS son otros puntos de ataque, y una botnet sirve para un DDoS.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker obtains the username and password for a company's account at its domain registrar from credentials leaked on the internet. The attacker then changes the IP addresses associated with the company's domains. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>URL hijacking</li>
+            <li>Local hosts file manipulation</li>
+            <li>Domain hijacking</li>
+            <li>DNS amplification</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Domain hijacking.</strong> Con el control de la cuenta del registrador, el atacante decide a qué direcciones IP apuntan los dominios de la empresa y desvía todo su tráfico. El URL hijacking registra un dominio parecido, el archivo hosts afecta a un solo equipo y la DNS amplification es una forma de DDoS (ver 02.26).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker registers several domains that differ from a popular retailer's domain by a missing or extra letter, and uses them to show advertising to visitors who mistype the address. Which of the following BEST describes this?</p>
+          <ol class="quiz__options" lang="en">
+            <li>DNS poisoning</li>
+            <li>Domain hijacking</li>
+            <li>An on-path attack</li>
+            <li>URL hijacking</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. URL hijacking.</strong> Registrar dominios con errores de tipeo para aprovechar a quien escribe mal la dirección es URL hijacking, también llamado typosquatting o brandjacking; la publicidad le da ingresos al atacante. No se modificó ninguna resolución DNS ni el registro del dominio legítimo, y nadie se ubicó en medio de la comunicación.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Why is DNS poisoning by modifying the DNS server itself NOT commonly seen?</p>
+          <ol class="quiz__options" lang="en">
+            <li>DNS servers do not store any records.</li>
+            <li>DNS servers are usually very well protected.</li>
+            <li>Modifying a DNS server only affects one client.</li>
+            <li>DNS servers can only be changed by the domain registrar.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. DNS servers are usually very well protected.</strong> Los servidores DNS suelen estar muy protegidos, por eso no es la forma más común. Sí guardan registros, un cambio en el servidor afecta a todos los que lo consultan, y su configuración la cambia quien lo administra, no el registrador.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker intercepts DNS queries as users make them and replies with the address of a malicious site. Which of the following conditions is required for this attack to work?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The attacker must be in the middle of the conversation while the query occurs.</li>
+            <li>The attacker must own a misspelled version of the domain.</li>
+            <li>The attacker must have administrative credentials for the DNS server.</li>
+            <li>The attacker must change the hosts file on every client.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. The attacker must be in the middle of the conversation while the query occurs.</strong> Es una redirección en tiempo real de la consulta original, así que el atacante tiene que estar en medio de la comunicación justo cuando se hace la consulta. No necesita un dominio parecido, ni acceso al servidor DNS, ni tocar los archivos hosts.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A tester enters a single quote followed by SQL keywords in the search box of an online store, and the page returns the records of every customer in the database. Which of the following vulnerabilities does this indicate? <span lang="es">(Repaso de la 02.12)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>Cross-site scripting (XSS)</li>
+            <li>Buffer overflow</li>
+            <li>SQL injection</li>
+            <li>Race condition</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. SQL injection.</strong> El texto ingresado en el formulario se ejecuta como parte de la consulta a la base de datos y devuelve información que no debería (ver 02.12). El XSS ejecuta scripts en el navegador de la víctima, el buffer overflow escribe fuera de la memoria asignada y la race condition depende del orden de los eventos.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Network attacks</li>
+      <li>DNS attacks</li>
+      <li>DNS poisoning</li>
+      <li>Archivo hosts</li>
+      <li>Domain hijacking</li>
+      <li>Registrador de dominios</li>
+      <li>URL hijacking</li>
+      <li>Typosquatting</li>
+      <li>Brandjacking</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.26-sp-ddos.html">← 02.26 - Denial of service y DDoS</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
