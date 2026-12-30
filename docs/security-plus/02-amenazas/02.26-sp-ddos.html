@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Denial of service y DDoS</title>
+<meta name="description" content="Denial of service: por qué se ataca un servicio, los DoS no intencionales, DDoS con botnets (Zeus), y los ataques amplified y reflected, con el ejemplo de la DNS amplification.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Denial of service y DDoS">
+<meta property="og:description" content="DoS, DDoS con botnets y ataques de amplificación y reflexión, con el ejemplo de DNS.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Denial of service y DDoS",
+  "description": "Denial of service: por qué se ataca un servicio, los DoS no intencionales, DDoS con botnets (Zeus), y los ataques amplified y reflected, con el ejemplo de la DNS amplification.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 26
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Denial of service y DDoS</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un denial of service</a></li>
+          <li><a href="#seccion-2">2. DoS no intencionales</a></li>
+          <li><a href="#seccion-3">3. DDoS y botnets</a></li>
+          <li><a href="#seccion-4">4. Amplified y reflected</a>
+            <ol>
+              <li><a href="#seccion-4-1">4.1. Amplificación</a></li>
+              <li><a href="#seccion-4-2">4.2. Ejemplo: DNS amplification</a></li>
+              <li><a href="#seccion-4-3">4.3. Amplified frente a reflected</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-5">5. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un denial of service</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Dentro de los network attacks, este contenido cubre el distributed denial-of-service (DDoS), con sus variantes amplified y reflected.</p>
+      <p>Un denial of service (DoS) ocurre cuando <strong class="highlight">un servicio deja de estar disponible</strong> para sus usuarios. En general lo provoca un atacante, y hay dos formas típicas:</p>
+      <ul>
+        <li>Sobrecargar el servicio para que nadie más pueda acceder.</li>
+        <li>Aprovechar una vulnerabilidad conocida o una falla de diseño del sistema. Es otra razón para mantener siempre los sistemas con los últimos parches.</li>
+      </ul>
+      <p>Los motivos pueden ser distintos:</p>
+      <ul>
+        <li><strong>Ventaja competitiva:</strong> hay casos documentados de organizaciones que le provocaron un DoS a un tercero; si sacás a tu competidor de internet, la ventaja es obvia.</li>
+        <li><strong>Distracción:</strong> el DoS puede ser una cortina de humo para aprovechar otra vulnerabilidad en otra parte de la organización.</li>
+      </ul>
+      <p>Y no siempre hace falta una vulnerabilidad de software: cortar la energía de un sistema es una forma muy simple de provocar un DoS.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. DoS no intencionales</h2>
+      <p>A veces el DoS <strong class="highlight">nos lo provocamos nosotros mismos</strong>, si no prestamos atención:</p>
+      <ul>
+        <li><strong>Un loop en la red:</strong> conectar dos switches entre sí, y después volver a conectarlos con otro cable, crea un loop. Si no se usa spanning tree, probablemente esa parte de la red quede fuera de servicio.</li>
+        <li><strong>Una descarga:</strong> bajar una distribución de Linux grande con una línea DSL muy chica puede consumir todo el ancho de banda que usan las aplicaciones de producción.</li>
+        <li><strong>Un caño de agua:</strong> en una organización, el caño de agua pasaba por encima del techo del data center y se rompió, lo que provocó un DoS.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. DDoS y botnets</h2>
+      <p>Los atacantes no dependen de un solo equipo para tirar un conjunto de servidores. Usan muchos dispositivos de todo el mundo para crear un distributed denial of service (DDoS): por ejemplo, una gran cantidad de computadoras que consumen todo el ancho de banda o los recursos de un servidor web.</p>
+      <ul>
+        <li>El atacante no está sentado frente a cada uno de esos equipos: les instaló malware y armó botnets, redes de robots bajo su control.</li>
+        <li>Con un solo comando, puede ordenarle a la botnet que ataque un servidor web determinado.</li>
+        <li>Para dar una idea de la escala: en 2009, la empresa Damballa estimó que Zeus había infectado 3,6 millones de computadoras solo en Estados Unidos. Se usaba sobre todo para robar credenciales bancarias, pero muestra el tamaño que puede tener una botnet.</li>
+      </ul>
+      <p>Por eso se lo llama una amenaza asimétrica: <strong class="highlight">un atacante con relativamente pocos recursos puede tirar organizaciones</strong> con muchos más sistemas y mucho más ancho de banda que él.</p>
+      <aside class="callout">
+        <p>Relevante: en una pregunta, el DDoS suele aparecer a través de sus síntomas. Por dentro, el sistema muestra un consumo de recursos anormal (CPU, memoria, ancho de banda o conexiones al límite); por fuera, los usuarios no pueden acceder al servicio o funciona extremadamente lento.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Amplified y reflected</h2>
+
+      <h3 id="seccion-4-1">4.1. Amplificación</h3>
+      <p>Los atacantes descubrieron que el ataque es mucho más eficiente si logran que lleguen grandes cantidades de datos a la víctima. Hay formas de enviar pocos datos y que se conviertan en muchísimos: <strong class="highlight">una consulta chica que genera una respuesta grande</strong>. Esa reflexión y amplificación del tráfico es posible porque se aprovechan servicios de internet disponibles para cualquiera.</p>
+      <p>Pasa con ciertos protocolos: un servidor NTP o DNS puede devolver mucha más información que la que se le pidió. Con ICMP el efecto es distinto: un solo pedido a la dirección de broadcast de una red hace que respondan todos sus equipos (smurf attack).</p>
+
+      <h3 id="seccion-4-2">4.2. Ejemplo: DNS amplification</h3>
+      <p>Con el comando dig se le pide a un servidor DNS toda la información disponible (ANY) sobre el dominio isc.org:</p>
+      <pre class="code-block" tabindex="0"><code>dig ANY isc.org</code></pre>
+      <div class="stats-row">
+        <div class="stats-row__item">
+          <span class="stats-row__number">15</span>
+          <span class="stats-row__label">caracteres del comando</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">≈ 1300</span>
+          <span class="stats-row__label">caracteres recibidos</span>
+        </div>
+        <div class="stats-row__item">
+          <span class="stats-row__number">≈ 87 ×</span>
+          <span class="stats-row__label">de amplificación</span>
+        </div>
+      </div>
+      <p>Es una cuenta orientativa, hecha con los caracteres que se ven en pantalla. Medida en tráfico real, CISA calcula para DNS una amplificación de entre 28 y 54 veces.</p>
+      <p>Para el atacante es muy atractivo: usa un servicio muy común como DNS, envía muy poca información y hace que la víctima reciba muchísima. Así funciona el ataque:</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 240" role="img" aria-labelledby="dnsamp-titulo dnsamp-desc">
+          <title id="dnsamp-titulo">DDoS por DNS amplification</title>
+          <desc id="dnsamp-desc">Cuatro pasos en vertical: 1, el command and control de la botnet ordena el ataque; 2, los equipos de la botnet envían consultas chicas con la dirección de origen falsificada (spoofed); 3, los open DNS resolvers responden con respuestas grandes; 4, esas respuestas llegan al servidor web víctima, cuya dirección se había falsificado, y lo saturan.</desc>
+          <rect class="diagram__box" x="18" y="8" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="29" text-anchor="middle">1. Command and control</text>
+          <line class="diagram__msg" x1="80" y1="40" x2="80" y2="71"/>
+          <path class="diagram__head" d="M74 63 L80 71 L86 63"/>
+          <text class="diagram__label" x="92" y="61">Ordena el ataque</text>
+          <rect class="diagram__box" x="18" y="72" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="93" text-anchor="middle">2. Botnet: consultas spoofeadas</text>
+          <line class="diagram__msg" x1="80" y1="104" x2="80" y2="135"/>
+          <path class="diagram__head" d="M74 127 L80 135 L86 127"/>
+          <text class="diagram__label" x="92" y="125">Consulta chica</text>
+          <rect class="diagram__box" x="18" y="136" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="157" text-anchor="middle">3. Open DNS resolvers</text>
+          <line class="diagram__msg" x1="80" y1="168" x2="80" y2="199"/>
+          <path class="diagram__head" d="M74 191 L80 199 L86 191"/>
+          <text class="diagram__label" x="92" y="189">Respuesta grande</text>
+          <rect class="diagram__box" x="18" y="200" width="236" height="32" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="221" text-anchor="middle">4. Servidor web víctima</text>
+        </svg>
+        <figcaption>Los resolvers le responden a la víctima, porque la dirección de origen de las consultas estaba falsificada.</figcaption>
+      </figure>
+      <ul>
+        <li>El atacante maneja la botnet desde un command and control central, con equipos infectados en todo el mundo.</li>
+        <li>Busca servidores DNS mal configurados o sin proteger: los open DNS resolvers.</li>
+        <li>El command and control le ordena a la botnet hacer consultas a esos resolvers, falsificadas (spoofed) para que las respuestas vayan a la dirección IP de un servidor web.</li>
+        <li>Como hay amplificación, cada consulta es chica pero cada respuesta es mucho más grande. Los resolvers envían esas respuestas al servidor web, lo saturan y provocan el DDoS.</li>
+      </ul>
+
+      <h3 id="seccion-4-3">4.3. Amplified frente a reflected</h3>
+      <p>El objetivo lista las dos variantes por separado, y en un mismo ataque suelen ir juntas, como en el ejemplo de DNS:</p>
+      <table class="matrix-table">
+        <caption>Las dos variantes de DDoS del objetivo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Variante</th>
+            <th scope="col">Idea clave</th>
+            <th scope="col">Pista en el enunciado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Amplified</th>
+            <td data-label="Idea clave">El volumen se multiplica: una consulta chica genera una respuesta mucho más grande</td>
+            <td data-label="Pista en el enunciado">DNS, NTP o ICMP; «pocos bytes enviados, muchos recibidos»</td>
+          </tr>
+          <tr>
+            <th scope="row">Reflected</th>
+            <td data-label="Idea clave">El tráfico rebota en servidores de terceros que le responden a la víctima</td>
+            <td data-label="Pista en el enunciado">Dirección de origen falsificada (spoofed); servidores de terceros que no saben que participan</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes definen el reflected DDoS como el que obliga a servidores de terceros a dirigir tráfico a la víctima, muchas veces sin que lo sepan, por ejemplo con IP spoofing. Como mitigaciones nombran aumentar el ancho de banda, contratar servicios de protección contra DDoS, como Cloudflare, y usar equipos de red, como routers y firewalls, con protección contra DDoS incorporada.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company's public website becomes unreachable. The logs show requests from thousands of IP addresses in many countries, and investigators find that the sources are home computers infected with malware and controlled by the attacker. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A denial of service from a single host</li>
+            <li>A physical attack on the data center</li>
+            <li>A distributed denial of service using a botnet</li>
+            <li>A logic bomb</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. A distributed denial of service using a botnet.</strong> Muchos equipos de todo el mundo, infectados y controlados por el atacante (una botnet), saturan el servicio al mismo tiempo. Un DoS desde un solo equipo no explica miles de orígenes, no hay un ataque físico y una logic bomb se activa por una condición en un sistema.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker sends small DNS queries with a spoofed source address to many open DNS resolvers. The resolvers send much larger responses to the spoofed address, overwhelming a web server. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A reflected and amplified DDoS</li>
+            <li>A brute force attack</li>
+            <li>A watering hole attack</li>
+            <li>Typosquatting</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. A reflected and amplified DDoS.</strong> El tráfico rebota en servidores de terceros (reflected) y las respuestas son mucho más grandes que las consultas (amplified). El brute force prueba credenciales, el watering hole compromete un sitio que la víctima visita y el typosquatting usa un dominio parecido.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A technician connects two switches to each other with two separate cables. Spanning tree is not enabled, and that part of the network stops working. Which of the following BEST describes this event?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A distributed denial of service</li>
+            <li>A logic bomb</li>
+            <li>An environmental attack</li>
+            <li>An unintentional denial of service</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. An unintentional denial of service.</strong> El loop entre los switches, sin spanning tree, deja fuera de servicio esa parte de la red: es un DoS que se provoca la propia organización. No hay muchos atacantes (DDoS), no hay código que espere una condición y no se atacó el entorno físico.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Why is a DDoS attack often described as an asymmetric threat?</p>
+          <ol class="quiz__options" lang="en">
+            <li>It only affects one direction of network traffic.</li>
+            <li>An attacker with relatively few resources can take down organizations with far more systems and bandwidth.</li>
+            <li>It requires the attacker to have more bandwidth than the victim.</li>
+            <li>It can only be performed with physical access.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. An attacker with relatively few resources can take down organizations with far more systems and bandwidth.</strong> Con una botnet, el atacante usa equipos ajenos y puede tirar a organizaciones mucho más grandes que él con un solo comando. Justamente no necesita más ancho de banda que la víctima ni acceso físico.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following groups of protocols are commonly abused in amplification attacks because a small request can generate much more traffic in response?</p>
+          <ol class="quiz__options" lang="en">
+            <li>SSH, SFTP and HTTPS</li>
+            <li>Telnet, FTP and IMAP</li>
+            <li>SMTP, POP3 and HTTP</li>
+            <li>DNS, NTP and ICMP</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. DNS, NTP and ICMP.</strong> Un servidor NTP o DNS puede devolver mucha más información que la pedida, y con ICMP un solo pedido a la dirección de broadcast de una red hace que respondan todos sus equipos. Las otras opciones son protocolos que se vieron por estar cifrados o en texto claro, no por amplificar.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">During a large denial-of-service attack against a public website, the SOC also detects data being copied from an internal file server. Which of the following is the MOST likely explanation?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The two events are a coincidence and unrelated.</li>
+            <li>The denial of service automatically caused the data to be copied.</li>
+            <li>The denial of service is being used as a distraction while another vulnerability is exploited.</li>
+            <li>A spanning tree failure caused the data transfer.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. The denial of service is being used as a distraction while another vulnerability is exploited.</strong> Un DoS puede ser una cortina de humo: mientras el equipo atiende la caída, el atacante aprovecha otra vulnerabilidad en otra parte de la organización. El DoS no copia datos por sí solo, y una falla de spanning tree provoca un loop, no una transferencia.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following makes an open DNS resolver attractive to an attacker planning a DDoS attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>It answers queries from anyone, so it can be used to reflect and amplify traffic toward a victim.</li>
+            <li>It encrypts all DNS responses.</li>
+            <li>It only responds to queries from its own organization.</li>
+            <li>It blocks spoofed source addresses.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. It answers queries from anyone, so it can be used to reflect and amplify traffic toward a victim.</strong> Un resolver abierto, mal configurado o sin proteger, responde a cualquiera, y el atacante lo usa para mandar respuestas grandes a la dirección falsificada de la víctima. Las demás opciones describen justamente un resolver que no serviría para el ataque.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A vendor publishes an advisory confirming that attackers are actively exploiting a flaw in its VPN appliance, and says that a fix will be released next week. Until then, which of the following BEST describes this vulnerability? <span lang="es">(Repaso de la 02.20)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>A known vulnerability that an administrator forgot to patch</li>
+            <li>A zero-day vulnerability</li>
+            <li>A misconfiguration</li>
+            <li>An end-of-service-life (EOSL) device</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. A zero-day vulnerability.</strong> Se está explotando y todavía no hay parche (ver 02.20). No es un parche existente que alguien no instaló, no es un problema de configuración y el fabricante sigue dando soporte al equipo, así que no está en EOSL.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Network attacks</li>
+      <li>Denial of service</li>
+      <li>DDoS</li>
+      <li>Botnet</li>
+      <li>Amplified</li>
+      <li>Reflected</li>
+      <li>DNS amplification</li>
+      <li>Open DNS resolver</li>
+      <li>Spoofing</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.25-sp-ataques-fisicos.html">← 02.25 - Ataques físicos</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
