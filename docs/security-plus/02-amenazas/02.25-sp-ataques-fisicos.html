@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Ataques físicos</title>
+<meta name="description" content="Physical attacks: por qué el acceso físico da control total, brute force físico contra puertas y ventanas, RFID cloning de badges y key fobs, y environmental attacks contra la energía, la climatización y el sistema contra incendios.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Ataques físicos">
+<meta property="og:description" content="Brute force, RFID cloning y environmental attacks: atacar el mundo físico que sostiene la tecnología.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Ataques físicos",
+  "description": "Physical attacks: por qué el acceso físico da control total, brute force físico contra puertas y ventanas, RFID cloning de badges y key fobs, y environmental attacks contra la energía, la climatización y el sistema contra incendios.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 25
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Ataques físicos</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un ataque físico</a></li>
+          <li><a href="#seccion-2">2. Brute force físico</a></li>
+          <li><a href="#seccion-3">3. RFID cloning</a></li>
+          <li><a href="#seccion-4">4. Environmental attacks</a></li>
+          <li><a href="#seccion-5">5. Comparación</a></li>
+          <li><a href="#seccion-6">6. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un ataque físico</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Este contenido cubre los physical attacks, con sus tres ítems: brute force, radio frequency identification (RFID) cloning y environmental.</p>
+      <p>Hay un tipo de problema de seguridad que no depende del software que usamos: el ataque físico. No importa la versión del sistema operativo ni una vulnerabilidad en particular, porque el ataque se hace en el plano físico. Y así como hay muchas formas de atacar la seguridad digital de un sistema, también hay muchas de atacar su seguridad física.</p>
+      <p>Al proteger un sistema, siempre hay que considerar el aspecto físico, porque <strong class="highlight">quien tiene acceso físico a una computadora puede obtener control total</strong>: si puede tocarla, puede saltear el sistema operativo que corre en ella. Por eso <span class="error-mark">«si el sistema operativo está actualizado y bien configurado, alguien con acceso físico no puede tomar el control»</span> es falso.</p>
+      <p>Se suele decir que las cerraduras solo dejan afuera a la gente honesta, así que a veces hacen falta otras herramientas para mantener la seguridad física de los equipos.</p>
+      <aside class="callout">
+        <p>Relevante: los controles que se oponen a estos ataques, como bollards, access control vestibules, guardias, badges y sensores, se vieron en physical security (ver 01.7).</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Brute force físico</h2>
+      <p>Solemos asociar el brute force con descubrir contraseñas, pero también es un ataque físico muy útil: si hay una puerta o una ventana cerrada, se puede <strong class="highlight">forzar para abrirla</strong>.</p>
+      <p>Vale la pena evaluarlo en el propio data center: ¿qué tan difícil sería forzar puertas o ventanas para llegar a toda la infraestructura? Los atacantes prueban cualquier cosa para llegar a los datos, y no sería raro que intentaran pasar por una puerta o una ventana cerrada para llegar a esos recursos.</p>
+      <aside class="callout">
+        <p>Relevante: en una pregunta, fijate en el contexto. Si se habla de puertas, ventanas o barreras, es brute force físico; si se habla de contraseñas, es el brute force de credenciales.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. RFID cloning</h2>
+      <p>RFID se usa mucho para el acceso por puertas: los access badges y los key fobs suelen usar esa tecnología. Si se logra clonar o duplicar el badge de alguien, <strong class="highlight">se obtiene exactamente el mismo acceso que tiene esa persona</strong>.</p>
+      <ul>
+        <li>Las tarjetas sin cifrado, como las de 125 kHz, son fáciles de clonar: en Amazon se consiguen clonadores de RFID por menos de 50 dólares.</li>
+        <li>La duplicación es muy rápida: se lee una tarjeta y se copia en otra en cuestión de segundos.</li>
+        <li>Alcanza con acercarse: alguien con un lector de RFID podría copiar la tarjeta de una persona en un tren lleno, sin que se dé cuenta.</li>
+      </ul>
+      <p>Por eso es tan útil la multifactor authentication: aunque alguien duplique la tarjeta, no conoce el PIN (personal identification number) ni tiene la biometría de la víctima, así que no puede acceder a esos recursos. También ayuda usar tarjetas con cifrado, que son mucho más difíciles de clonar.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Environmental attacks</h2>
+      <p>Si no se puede atacar a los sistemas directamente, quizás se pueda atacar <strong class="highlight">el entorno que los rodea</strong>. Hay muchas formas de hacerlo:</p>
+      <dl class="term-list">
+        <div>
+          <dt>Energía</dt>
+          <dd>Un atacante puede cortar la energía de un data center desde afuera del edificio, sin tener que pasar por ninguna puerta.</dd>
+        </div>
+        <div>
+          <dt>HVAC</dt>
+          <dd>Los sistemas de climatización suelen tener menos prioridad de seguridad que el resto de la infraestructura. Si un atacante accede al sistema de control de HVAC, puede apagar la refrigeración: los equipos se calientan y se apagan solos al llegar a cierta temperatura.</dd>
+        </div>
+        <div>
+          <dt>Sistema contra incendios</dt>
+          <dd>En algunos data centers, el sistema de supresión de incendios desencadena otra serie de eventos. Quien logre acceder a él también puede provocar un denial of service.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="seccion-5">5. Comparación</h2>
+      <p>Los tres atacan el mundo físico, pero <strong class="highlight">cada uno apunta a algo distinto</strong>: la entrada, la credencial o lo que sostiene a la tecnología.</p>
+      <table class="matrix-table">
+        <caption>Los tres physical attacks del objetivo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ataque</th>
+            <th scope="col">A qué apunta</th>
+            <th scope="col">Ejemplo</th>
+            <th scope="col">Cómo se reduce</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Brute force</th>
+            <td data-label="A qué apunta">Puertas, ventanas y barreras</td>
+            <td data-label="Ejemplo">Forzar una ventana del data center</td>
+            <td data-label="Cómo se reduce">Reforzar puertas y ventanas, y sumar guardias, cámaras y sensores (ver 01.7)</td>
+          </tr>
+          <tr>
+            <th scope="row">RFID cloning</th>
+            <td data-label="A qué apunta">Credenciales físicas: badges y key fobs</td>
+            <td data-label="Ejemplo">Copiar un badge al pasar cerca de la víctima</td>
+            <td data-label="Cómo se reduce">MFA (sumar un PIN o biometría) y tarjetas con cifrado</td>
+          </tr>
+          <tr>
+            <th scope="row">Environmental</th>
+            <td data-label="A qué apunta">Energía, HVAC y sistema contra incendios</td>
+            <td data-label="Ejemplo">Cortar la energía desde afuera o apagar la refrigeración</td>
+            <td data-label="Cómo se reduce">Proteger también los sistemas de soporte, no solo los de IT</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-6">6. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker pries open a locked window at the back of a data center to reach the server room. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A password spraying attack</li>
+            <li>RFID cloning</li>
+            <li>A physical brute force attack</li>
+            <li>An environmental attack</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. A physical brute force attack.</strong> Forzar una puerta o una ventana cerrada es el brute force en su versión física. No hay contraseñas de por medio, no se copió ninguna credencial y no se atacó el entorno (energía, climatización).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An employee's access badge was duplicated by someone who stood next to them on a train. The attacker later used the copy to enter the office. Which of the following attacks occurred?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Tailgating</li>
+            <li>RFID cloning</li>
+            <li>Physical brute force</li>
+            <li>Watering hole</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. RFID cloning.</strong> Muchos badges y key fobs usan RFID, y los que no tienen cifrado se pueden leer y copiar en segundos con un clonador barato, con solo acercarse a la víctima. El atacante no siguió a nadie por la puerta, no forzó nada y no comprometió un sitio web.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following would BEST prevent an attacker with a cloned RFID access badge from entering a secure area?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Printing the employee's photo on the badge</li>
+            <li>Using badges with a longer range</li>
+            <li>Disabling the door logs</li>
+            <li>Requiring a PIN or a biometric factor in addition to the badge</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Requiring a PIN or a biometric factor in addition to the badge.</strong> Con MFA, la tarjeta copiada sola no alcanza: el atacante no conoce el PIN ni tiene la biometría de la víctima. La foto no la verifica el lector, más alcance facilita la clonación y deshabilitar los logs elimina un control.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker gains access to the control system of a data center's cooling equipment and turns it off. Shortly afterward, servers shut down automatically. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>An environmental attack</li>
+            <li>A physical brute force attack</li>
+            <li>A logic bomb</li>
+            <li>RFID cloning</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. An environmental attack.</strong> Atacó el entorno que sostiene los sistemas: sin refrigeración, los equipos se calientan y se apagan solos al llegar a cierta temperatura. No se forzó una entrada, no hay código que espere una condición y no se copió ninguna credencial.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Why is physical access to a computer considered such a significant risk?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Physical access only allows the attacker to see the screen.</li>
+            <li>Physical attacks only work on unpatched systems.</li>
+            <li>Someone with physical access can circumvent the operating system and gain full control.</li>
+            <li>Physical access is always blocked by antivirus software.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Someone with physical access can circumvent the operating system and gain full control.</strong> Si alguien puede tocar la computadora, puede saltear el sistema operativo, sin importar su versión ni sus parches. Las demás opciones son falsas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker cuts the power feed outside a data center building and causes an outage without ever entering the facility. Which of the following BEST describes this?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A VM escape</li>
+            <li>Bloatware</li>
+            <li>A supply chain attack</li>
+            <li>An environmental attack</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. An environmental attack.</strong> Apagar la energía es un ataque al entorno, y se puede hacer desde afuera del edificio, sin acceso a las puertas. Las demás opciones son otros tipos de ataque o de software.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A security team reviews the data center's fire suppression system and finds it is less protected than the servers. Why is this a concern?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Fire suppression systems store user passwords.</li>
+            <li>An attacker who gains access to it could trigger events that cause a denial of service.</li>
+            <li>Fire suppression systems run the operating system of the servers.</li>
+            <li>It is not a concern, because only IT systems can be attacked.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. An attacker who gains access to it could trigger events that cause a denial of service.</strong> El sistema contra incendios puede desencadenar una serie de eventos en el data center; quien lo controle puede provocar un denial of service. Los sistemas de soporte, como HVAC o el contra incendios, también son un blanco.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker saves a malicious script in the review section of an online store. For weeks, the session ID of every customer who opens that page is sent to the attacker. Which of the following attacks is this? <span lang="es">(Repaso de la 02.13)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>Persistent (stored) XSS</li>
+            <li>Non-persistent (reflected) XSS</li>
+            <li>SQL injection</li>
+            <li>Directory traversal</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Persistent (stored) XSS.</strong> El script queda guardado en el sitio y se ejecuta en el navegador de cada persona que visita la página (ver 02.13). En el reflected XSS el script viaja en un enlace que el atacante envía; SQL injection y directory traversal son otras vulnerabilidades.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Physical attacks</li>
+      <li>Brute force</li>
+      <li>RFID cloning</li>
+      <li>Access badge</li>
+      <li>Key fob</li>
+      <li>MFA</li>
+      <li>Environmental</li>
+      <li>HVAC</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.24-sp-keyloggers-rootkits.html">← 02.24 - Keyloggers, logic bombs y rootkits</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
