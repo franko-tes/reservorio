@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Wireless attacks</title>
+<meta name="description" content="Wireless attacks: el deauthentication attack y las management frames de 802.11, cómo se previene, y el RF jamming, incluido el reactivo, con la fox hunt para ubicar al emisor.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Wireless attacks">
+<meta property="og:description" content="Deauthentication y RF jamming: dos denial of service sobre redes inalámbricas.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Wireless attacks",
+  "description": "Wireless attacks: el deauthentication attack y las management frames de 802.11, cómo se previene, y el RF jamming, incluido el reactivo, con la fox hunt para ubicar al emisor.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 28
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Wireless attacks</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Dos DoS sobre redes inalámbricas</a></li>
+          <li><a href="#seccion-2">2. Deauthentication attack</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Las management frames</a></li>
+              <li><a href="#seccion-2-2">2.2. Cómo se hace el ataque</a></li>
+              <li><a href="#seccion-2-3">2.3. Cómo se previene</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. RF jamming</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Formas de jamming</a></li>
+              <li><a href="#seccion-3-2">3.2. Ubicar al emisor: fox hunt</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Dos DoS sobre redes inalámbricas</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Dentro de los network attacks, este contenido cubre los wireless attacks.</p>
+      <p>Los dos ataques de este contenido son denial of service sobre una red inalámbrica: no roban la contraseña, <strong class="highlight">dejan a los usuarios sin conectividad</strong>. En los dos casos el atacante tiene que estar cerca del access point.</p>
+      <table class="matrix-table">
+        <caption>Deauthentication frente a RF jamming</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ataque</th>
+            <th scope="col">Qué aprovecha</th>
+            <th scope="col">A quién afecta</th>
+            <th scope="col">Cómo se enfrenta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Deauthentication</th>
+            <td data-label="Qué aprovecha">Una vulnerabilidad del protocolo 802.11: management frames sin protección</td>
+            <td data-label="A quién afecta">A un dispositivo elegido o a todos los de un access point</td>
+            <td data-label="Cómo se enfrenta">Protected Management Frames (802.11w), obligatorias en WPA3</td>
+          </tr>
+          <tr>
+            <th scope="row">RF jamming</th>
+            <td data-label="Qué aprovecha">La radiofrecuencia: interferencia que tapa la señal</td>
+            <td data-label="A quién afecta">A todos los que usan esas frecuencias</td>
+            <td data-label="Cómo se enfrenta">Ubicar al emisor (fox hunt) y apagar la señal</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Deauthentication attack</h2>
+      <p>Estás navegando por una red inalámbrica y de golpe quedás desconectado, sin aviso ni mensajes. Esperás, te volvés a conectar, seguís navegando y la red se vuelve a caer. Puede pasar una y otra vez, y quizás no puedas evitarlo.</p>
+      <p>Es un wireless deauthentication attack: un DoS que <strong class="highlight">desconecta por completo a quien estaba trabajando normalmente</strong> en la red inalámbrica. Cualquiera que esté en esa red puede ser víctima.</p>
+
+      <h3 id="seccion-2-1">2.1. Las management frames</h3>
+      <p>La vulnerabilidad principal está en las management frames que el access point envía y recibe. Normalmente no se ven: van y vienen entre el dispositivo y el access point por detrás. Sirven para:</p>
+      <ul>
+        <li>Mostrar la lista de access points a los que te podés conectar.</li>
+        <li>Conectar el dispositivo a la red y gestionar la conexión.</li>
+        <li>Autenticarlo y desautenticarlo, es decir, desconectarlo cuando terminás de usar la red.</li>
+      </ul>
+      <p>Las versiones anteriores de la especificación 802.11 no les daban ninguna seguridad: viajaban en texto claro, sin cifrado, y un atacante podía falsificarlas, haciéndose pasar por el access point.</p>
+      <p>En una captura de tráfico de una red 802.11, una de estas tramas se lee entera, sin nada cifrado. Cualquiera cerca del access point ve la dirección del receptor, la de destino y la del transmisor, el SSID (el nombre de la red), las velocidades soportadas y otros detalles del access point.</p>
+
+      <h3 id="seccion-2-2">2.2. Cómo se hace el ataque</h3>
+      <p>Para sacar a un dispositivo de la red, el atacante necesita su dirección MAC, la dirección de hardware de su Wi-Fi. Por ejemplo, un teléfono.</p>
+      <p><strong>1. Reconocimiento.</strong> Desde un equipo Linux, el atacante ejecuta airodump-ng con su placa inalámbrica en modo monitor (la interfaz <code>wlan0mon</code>), que permite capturar las tramas de todas las redes cercanas:</p>
+      <pre class="code-block" tabindex="0"><code>airodump-ng wlan0mon</code></pre>
+      <p>La herramienta lista los access points de la zona, con su BSSID (la dirección de hardware del access point) y su ESSID (el nombre de la red), y los dispositivos que se comunican con cada uno. Entre ellos aparece la MAC del teléfono.</p>
+      <p><strong>2. Envío de tramas de desautenticación.</strong> Con las dos direcciones de hardware, la del access point y la del dispositivo, el atacante usa aireplay-ng con la opción -0, que envía tramas de desautenticación. En el teléfono, la red desaparece.</p>
+      <p><strong>3. Desconexión sostenida.</strong> Mientras el atacante siga enviando esas tramas, el dispositivo no puede volver a conectarse a la red.</p>
+
+      <h3 id="seccion-2-3">2.3. Cómo se previene</h3>
+      <p>El comité IEEE 802.11 actualizó la especificación con la enmienda 802.11w (2009), que define las Protected Management Frames (PMF). Protege varias management frames, entre ellas las de desasociación y desautenticación, y así el dispositivo descarta las falsificadas. En WPA2 es opcional; WPA3 la exige.</p>
+      <p>En una captura de una red con PMF todavía se ven management frames sin cifrar, porque algunas tienen que viajar en claro antes de que empiece el cifrado: los beacons, los probes y las tramas de autenticación y asociación.</p>
+      <aside class="callout">
+        <p>Relevante: en el examen puede aparecer como «802.11ac y posteriores cifran las management frames». Lo que cuenta es que PMF esté activa: cifra las tramas dirigidas a un dispositivo y, en las que van a todos, solo impide la falsificación.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. RF jamming</h2>
+      <p>El deauthentication attack aprovecha una vulnerabilidad de los protocolos 802.11. El radio frequency (RF) jamming impide conectarse de otra forma, y <strong class="highlight">afecta a todos los que usan esas frecuencias</strong>, sea cual sea su red.</p>
+      <p>El atacante envía señales inalámbricas que interfieren con todos los que estén cerca. El objetivo es bajar la relación señal/ruido (signal-to-noise ratio), para que el dispositivo escuche más ruido que datos reales del access point. Si no puede escuchar lo que envía el access point, no puede enviar ni recibir tráfico por esa red.</p>
+      <p>También puede pasar sin querer: los hornos de microondas suelen causar problemas en las redes de 2,4 GHz, y a veces las luces fluorescentes también interfieren en esas frecuencias. Si no es el horno ni las luces, puede ser alguien que está enviando señales para afectar la red.</p>
+
+      <h3 id="seccion-3-1">3.1. Formas de jamming</h3>
+      <p>Todas generan ruido y problemas para quienes intentan comunicarse con el access point:</p>
+      <ul>
+        <li>Enviar información de forma constante.</li>
+        <li>Enviar datos aleatorios.</li>
+        <li>Enviar una gran cantidad de tramas legítimas.</li>
+        <li>Enviar datos en momentos aleatorios, para que cueste más diagnosticar el problema.</li>
+        <li><strong>Reactive jamming:</strong> cuando la red está tranquila no hay señal de interferencia, pero en cuanto alguien intenta comunicarse con el access point, el atacante «sube el volumen» y nadie puede comunicarse.</li>
+      </ul>
+
+      <h3 id="seccion-3-2">3.2. Ubicar al emisor: fox hunt</h3>
+      <p>Igual que en el deauthentication attack, quien hace jamming tiene que estar cerca del access point. Hay que encontrarlo y apagar la señal. Los radioaficionados llaman a esto fox hunt:</p>
+      <ul>
+        <li><strong>Antena direccional:</strong> se mueve por el lugar para ver de dónde viene la señal.</li>
+        <li><strong>Atenuador:</strong> al acercarse, la señal se vuelve tan fuerte que cuesta saber de qué dirección viene; el atenuador baja su intensidad y vuelve a hacer evidente la dirección.</li>
+      </ul>
+      <p>Con estas técnicas se puede ir acotando y triangular desde dónde sale la señal.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Users in a meeting room report that their laptops keep dropping off the wireless network without any warning, reconnect, and drop off again a few minutes later. The SSID and the password have not changed, and the rest of the office has no problems. Which of the following is the MOST likely cause?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A DNS poisoning attack</li>
+            <li>Expired wireless credentials</li>
+            <li>A distributed denial of service against the web server</li>
+            <li>A wireless deauthentication attack</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. A wireless deauthentication attack.</strong> Las desconexiones repetidas, sin aviso y con la misma red y contraseña, son la pista del deauthentication attack: alguien cercano manda tramas de desautenticación falsas. Un DNS poisoning desvía el tráfico pero no desconecta del Wi-Fi, credenciales vencidas impedirían reconectar y un DDoS al servidor web no saca a nadie de la red inalámbrica.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following weaknesses does a wireless deauthentication attack take advantage of?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Management frames in earlier 802.11 versions were sent in the clear with no protection.</li>
+            <li>Wireless passwords are stored in plain text on the access point.</li>
+            <li>DNS queries over wireless networks are not encrypted.</li>
+            <li>Access points accept connections from any MAC address.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Management frames in earlier 802.11 versions were sent in the clear with no protection.</strong> Las management frames conectan, gestionan y desconectan a los dispositivos, y en las versiones anteriores de 802.11 viajaban sin ninguna protección, así que un atacante podía falsificarlas. El ataque no depende de cómo se guarda la contraseña, de las consultas DNS ni de un filtro de MAC.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker wants to disconnect one specific smartphone from a wireless network using a deauthentication attack. Which of the following does the attacker need to know?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The password of the wireless network</li>
+            <li>The IP address of the default gateway</li>
+            <li>The MAC addresses of the access point and the target device</li>
+            <li>The SSID of every nearby network</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. The MAC addresses of the access point and the target device.</strong> Las tramas de desautenticación se arman con la dirección de hardware del access point y la del dispositivo que se quiere sacar, y las dos se pueden ver con una herramienta como airodump-ng. No hace falta la contraseña de la red, ni la IP del gateway, ni conocer todas las redes cercanas.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A network administrator wants to reduce the risk of deauthentication attacks on the company's wireless network. Which of the following is the BEST approach?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Hide the SSID of the network</li>
+            <li>Use WPA3, which requires Protected Management Frames</li>
+            <li>Lower the transmit power of the access points</li>
+            <li>Change the wireless password every week</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Use WPA3, which requires Protected Management Frames.</strong> Con PMF, las tramas de desasociación y desautenticación van protegidas y el dispositivo descarta las falsificadas. En WPA2 es opcional; WPA3 la exige. Ocultar el SSID, bajar la potencia o cambiar la contraseña no impiden falsificar las tramas de gestión.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Every time someone tries to use the wireless network in a warehouse, the connection becomes unusable for all devices in the area. When the network is idle, analysts see no unusual signal. Which of the following BEST describes this?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Reactive RF jamming</li>
+            <li>A deauthentication attack against one device</li>
+            <li>An unintentional denial of service caused by a misconfigured switch</li>
+            <li>DNS amplification</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Reactive RF jamming.</strong> El atacante solo transmite interferencia cuando alguien intenta comunicarse con el access point, y así el problema es más difícil de diagnosticar; afecta a todos los que usan esa frecuencia. Un deauthentication dirigido a un solo dispositivo no deja sin conexión a los demás, un switch mal configurado no explica la interferencia inalámbrica y la DNS amplification es un DDoS por internet (ver 02.26).</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A security team suspects that someone nearby is jamming the office wireless network. Which of the following would BEST help them locate the source of the signal?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A packet capture of the management frames</li>
+            <li>A DNS query to the access point</li>
+            <li>Moving the wireless network to the 2.4 GHz band</li>
+            <li>A directional antenna and an attenuator</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. A directional antenna and an attenuator.</strong> Con una antena direccional se recorre el lugar para ver de dónde viene la señal, y el atenuador baja su intensidad cuando ya está muy cerca, para seguir distinguiendo la dirección: es la técnica que se conoce como fox hunt. Una captura de tramas o una consulta DNS no ubican al emisor, y cambiar de banda no lo encuentra.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Wireless performance in the break room drops sharply every day at lunch time, but only on the 2.4 GHz network. No malicious activity is found. Which of the following is the MOST likely cause?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A deauthentication attack</li>
+            <li>Domain hijacking</li>
+            <li>Interference from a microwave oven</li>
+            <li>A botnet</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Interference from a microwave oven.</strong> Los hornos de microondas suelen interferir con las redes de 2,4 GHz y bajan la relación señal/ruido, como un jamming no intencional; coincide con el horario y la banda. No hay desconexiones forzadas (deauth), no se tocó el registro de ningún dominio y una botnet no explica el patrón.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Attackers compromise a software vendor's build server and insert a backdoor into a legitimate update. The update is digitally signed and delivered to thousands of customers through the application's automatic update process. Which of the following BEST describes this? <span lang="es">(Repaso de la 02.10)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>A zero-day vulnerability</li>
+            <li>A malicious update</li>
+            <li>Side loading</li>
+            <li>A misconfiguration</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. A malicious update.</strong> El código malicioso llega dentro de una actualización legítima, firmada y distribuida por el proceso de actualización de la propia aplicación (ver 02.10). No es una falla sin parche (zero-day), el usuario no instaló nada por fuera de la tienda oficial (side loading) y no se trata de un error de configuración.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Network attacks</li>
+      <li>Wireless attacks</li>
+      <li>Deauthentication</li>
+      <li>Management frames</li>
+      <li>802.11</li>
+      <li>RF jamming</li>
+      <li>Reactive jamming</li>
+      <li>Signal-to-noise ratio</li>
+      <li>Fox hunt</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.27-sp-dns.html">← 02.27 - DNS attacks</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
