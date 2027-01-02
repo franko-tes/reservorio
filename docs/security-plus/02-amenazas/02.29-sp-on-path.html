@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: On-path attacks</title>
+<meta name="description" content="On-path attacks: qué es ponerse en medio de una comunicación, ARP poisoning paso a paso en una subred local y on-path browser attack con malware en el propio equipo de la víctima.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: On-path attacks">
+<meta property="og:description" content="On-path attacks: ARP poisoning en la red local y on-path browser attack en el equipo de la víctima.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: On-path attacks",
+  "description": "On-path attacks: qué es ponerse en medio de una comunicación, ARP poisoning paso a paso en una subred local y on-path browser attack con malware en el propio equipo de la víctima.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 29
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>On-path attacks</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un on-path attack</a></li>
+          <li><a href="#seccion-2">2. ARP poisoning</a>
+            <ol>
+              <li><a href="#seccion-2-1">2.1. Cómo funciona ARP</a></li>
+              <li><a href="#seccion-2-2">2.2. Cómo se envenena la caché</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-3">3. On-path browser attack</a></li>
+          <li><a href="#seccion-4">4. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un on-path attack</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Dentro de los network attacks, este contenido cubre los on-path attacks.</p>
+      <p>En un on-path attack, el atacante se ubica entre dos dispositivos y ve todo el tráfico que va y viene entre ellos. También se lo conoce como man-in-the-middle attack. El atacante es quien pasa la información de un dispositivo al otro, y mientras pasa puede:</p>
+      <ul>
+        <li>Mirar la información que se envían.</li>
+        <li>En algunos casos, modificarla en tiempo real mientras atraviesa la red.</li>
+      </ul>
+      <p>Lo más preocupante para las víctimas es que <strong class="highlight">no saben que el ataque está ocurriendo</strong>: la comunicación sigue funcionando y el ataque es, en la práctica, invisible.</p>
+      <table class="matrix-table">
+        <caption>Los dos on-path attacks de este contenido</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ataque</th>
+            <th scope="col">Dónde está el atacante</th>
+            <th scope="col">Qué necesita</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">ARP poisoning</th>
+            <td data-label="Dónde está el atacante">En otro equipo de la misma red</td>
+            <td data-label="Qué necesita">Estar en la misma subred IP que las víctimas</td>
+          </tr>
+          <tr>
+            <th scope="row">On-path browser attack</th>
+            <td data-label="Dónde está el atacante">En el propio equipo de la víctima</td>
+            <td data-label="Qué necesita">Malware, por ejemplo un trojan, que funcione como proxy</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. ARP poisoning</h2>
+      <p>El ARP poisoning, también llamado ARP spoofing, ocurre en una subred IP local, así que el atacante tiene que estar en la misma subred que las víctimas. Como ARP no tiene seguridad ni cifrado, <strong class="highlight">es un ataque relativamente fácil de hacer</strong>.</p>
+
+      <h3 id="seccion-2-1">2.1. Cómo funciona ARP</h3>
+      <p>El atacante quiere monitorear el tráfico entre una notebook y su router:</p>
+      <ul>
+        <li><strong>Notebook:</strong> IP 192.0.2.9, MAC terminada en 38:d5.</li>
+        <li><strong>Router:</strong> IP 192.0.2.1, MAC terminada en bb:fe.</li>
+      </ul>
+      <p>Cuando la notebook se conecta a la red, solo conoce la IP del router, no su dirección de hardware. Pero los dispositivos se comunican por dirección MAC, y el address resolution protocol (ARP) es el que obtiene la MAC a partir de una IP:</p>
+      <p><strong>1. Pregunta.</strong> La notebook envía un broadcast a toda la red: ¿hay algún dispositivo que sea 192.0.2.1? Si sos vos, mandame tu MAC.</p>
+      <p><strong>2. Respuesta.</strong> El router ve el broadcast y responde: soy 192.0.2.1 y esta es mi MAC.</p>
+      <p><strong>3. Caché.</strong> La notebook guarda la respuesta en su caché ARP, para no tener que preguntar cada vez que se comunica con el router. La caché suele vencer a los pocos minutos; entonces se repite el proceso y se vuelve a guardar por otro intervalo.</p>
+
+      <h3 id="seccion-2-2">2.2. Cómo se envenena la caché</h3>
+      <p>Aparece el atacante, con la IP 192.0.2.14 y una MAC terminada en ee:ff. La notebook ya tiene guardada la MAC del router y no hizo ninguna pregunta nueva, pero el atacante le envía igual una respuesta ARP: soy 192.0.2.1 y mi MAC termina en ee:ff, que es la suya.</p>
+      <p>ARP no tiene ninguna función de autenticación, así que la notebook acepta el mensaje y sobrescribe su caché:</p>
+      <table class="matrix-table">
+        <caption>Caché ARP de la notebook para 192.0.2.1</caption>
+        <thead>
+          <tr>
+            <th scope="col">Momento</th>
+            <th scope="col">MAC guardada</th>
+            <th scope="col">A quién le llega el tráfico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Antes del ataque</th>
+            <td data-label="MAC guardada">…:bb:fe</td>
+            <td data-label="A quién le llega el tráfico">Al router</td>
+          </tr>
+          <tr>
+            <th scope="row">Después del ataque</th>
+            <td data-label="MAC guardada">…:ee:ff</td>
+            <td data-label="A quién le llega el tráfico">Al atacante</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Como la caché vence, el atacante repite las respuestas falsas mientras dure el ataque.</p>
+      <p>El atacante hace lo mismo con el router, para que asocie la IP de la notebook a su MAC. Desde ese momento, todo lo que la notebook le envía al router, y todo lo que el router le envía a la notebook, pasa por el equipo del atacante, que puede:</p>
+      <ul>
+        <li>Monitorear el tráfico.</li>
+        <li>Modificar la información que se envían.</li>
+        <li>Cortar la conexión entre la notebook y el router.</li>
+      </ul>
+      <p>Si el tráfico va cifrado, por ejemplo con HTTPS, el atacante sigue en medio y puede cortar la conexión, pero no puede leer ni modificar el contenido sin que se detecte.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 246" role="img" aria-labelledby="arp-titulo arp-desc">
+          <title id="arp-titulo">Tráfico entre la notebook y el router antes y después del ARP poisoning</title>
+          <desc id="arp-desc">Arriba, la notebook (192.0.2.9) y el router (192.0.2.1) unidos por una línea punteada, con el rótulo «Antes: directo» encima. Abajo, el atacante (192.0.2.14). Dos flechas continuas muestran que, después del ataque, el tráfico va de la notebook al atacante y del atacante al router.</desc>
+          <text class="diagram__label" x="136" y="16" text-anchor="middle">Antes: directo</text>
+          <g transform="translate(0 24)">
+          <rect class="diagram__box" x="4" y="8" width="112" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="60" y="28" text-anchor="middle">Notebook</text>
+          <text class="diagram__boxlabel" x="60" y="47" text-anchor="middle">192.0.2.9</text>
+          <rect class="diagram__box" x="156" y="8" width="112" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="212" y="28" text-anchor="middle">Router</text>
+          <text class="diagram__boxlabel" x="212" y="47" text-anchor="middle">192.0.2.1</text>
+          <line class="diagram__lifeline" x1="116" y1="32" x2="156" y2="32"/>
+          <line class="diagram__msg" x1="60" y1="56" x2="100" y2="136"/>
+          <path class="diagram__head" d="M100.9 126.6 L100 136 L91.9 131"/>
+          <line class="diagram__msg" x1="172" y1="136" x2="212" y2="56"/>
+          <path class="diagram__head" d="M212.9 65.4 L212 56 L203.9 61"/>
+          <rect class="diagram__box" x="80" y="136" width="112" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="156" text-anchor="middle">Atacante</text>
+          <text class="diagram__boxlabel" x="136" y="175" text-anchor="middle">192.0.2.14</text>
+          <text class="diagram__label" x="136" y="210" text-anchor="middle">Después: por el atacante</text>
+          </g>
+        </svg>
+        <figcaption>El tráfico de vuelta, del router a la notebook, también pasa por el atacante.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. On-path browser attack</h2>
+      <p>En el ARP poisoning hay varios dispositivos que se comunican por la misma red. En el on-path browser attack, también llamado man-in-the-browser attack, el atacante está <strong class="highlight">en el mismo dispositivo que la víctima</strong>.</p>
+      <p>Un malware en el equipo, por ejemplo un trojan, se configura como proxy, capaz de redirigir el tráfico antes de que se cifre al salir y después de que se descifra al llegar. Por eso, aunque el tráfico de red vaya cifrado, el ataque ve toda la información en claro. Y, como en cualquier on-path attack, para la víctima todo parece normal.</p>
+      <p>Así se aprovecha:</p>
+      <ul>
+        <li>El malware espera a que la víctima entre a algo importante, como su cuenta bancaria, y captura todo lo que le envía al banco: usuario, contraseña y otras credenciales.</li>
+        <li>Con esos datos, el atacante abre otras sesiones desde el equipo de la víctima, por detrás, sin que ella las vea.</li>
+        <li>En esas sesiones puede transferir dinero de una cuenta a otra, gastar en un sitio de compras online o usar cualquier otro servicio que pida usuario y contraseña capturados por el ataque.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: el cifrado (HTTPS, que usa TLS, SSH o una VPN) no evita que el atacante quede en medio, pero protege el contenido. Contra el ARP poisoning, los switches administrables pueden ofrecer Dynamic ARP Inspection (DAI), que descarta las respuestas ARP falsas. Frente a un on-path browser attack nada de esto alcanza, porque el malware lee los datos dentro del equipo: hay que evitar y detectar ese malware.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An analyst reviews the ARP cache of a workstation and finds that the IP address of the default gateway is now associated with the MAC address of another workstation on the same subnet. Users on that workstation report no problems. Which of the following attacks is MOST likely taking place?</p>
+          <ol class="quiz__options" lang="en">
+            <li>DNS poisoning</li>
+            <li>A wireless deauthentication attack</li>
+            <li>ARP poisoning</li>
+            <li>A distributed denial of service</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. ARP poisoning.</strong> La IP del gateway quedó asociada a la MAC de otro equipo de la subred: alguien envió respuestas ARP falsas para quedar en medio de la comunicación, y para la víctima todo parece normal. El DNS poisoning cambia la resolución de nombres, no la tabla ARP, y un deauth desconectaría a los usuarios (ver 02.28). Y un DDoS saturaría el servicio en lugar de pasar inadvertido.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Why is ARP poisoning relatively easy to perform?</p>
+          <ol class="quiz__options" lang="en">
+            <li>ARP has no authentication or encryption, so devices may accept ARP replies they never requested.</li>
+            <li>ARP traffic can be sent to any device on the internet.</li>
+            <li>ARP caches never expire, so one reply poisons a device forever.</li>
+            <li>ARP requires administrator credentials that are often reused.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. ARP has no authentication or encryption, so devices may accept ARP replies they never requested.</strong> ARP no tiene seguridad: muchos equipos actualizan su caché con una respuesta ARP aunque no hayan preguntado. No funciona a través de internet (es local a la subred), la caché sí vence a los pocos minutos y no se necesitan credenciales.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is a requirement for an attacker to perform ARP poisoning against two devices?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Physical access to the router</li>
+            <li>Control of the victim's DNS server</li>
+            <li>A botnet of infected systems</li>
+            <li>Being on the same local IP subnet as the victims</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Being on the same local IP subnet as the victims.</strong> ARP funciona dentro de la subred local, así que el atacante tiene que estar en la misma subred que las víctimas. No necesita tocar el router físicamente, ni controlar el DNS, ni una botnet.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A user's bank account shows transfers the user never made. The connection to the bank always used HTTPS, and no one else had access to the network. Investigators find a Trojan on the user's computer that acts as a proxy for the browser. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>ARP poisoning</li>
+            <li>An on-path browser attack</li>
+            <li>DNS poisoning</li>
+            <li>A distributed denial of service</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. An on-path browser attack.</strong> El trojan funciona como proxy en el mismo equipo y ve la información antes de que se cifre, por eso HTTPS no alcanza; con las credenciales capturadas abre sesiones ocultas y hace las transferencias. El ARP poisoning necesita a otro equipo en la red, el DNS poisoning desvía a otra IP y un DDoS busca tirar el servicio.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Why can an on-path browser attack read information even when the network traffic is encrypted?</p>
+          <ol class="quiz__options" lang="en">
+            <li>It breaks the encryption algorithm in real time.</li>
+            <li>It runs on the victim's own device and sees the data before and after it is sent to the network.</li>
+            <li>It changes the victim's ARP cache so traffic is not encrypted.</li>
+            <li>It forces the bank's server to disable HTTPS.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. It runs on the victim's own device and sees the data before and after it is sent to the network.</strong> El malware está en el mismo equipo que la víctima, configurado como proxy, y captura los datos antes de que salgan cifrados a la red y después de que llegan descifrados. No rompe el cifrado, no usa ARP y no necesita tocar el servidor del banco.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following BEST describes what an attacker can do once ARP poisoning has placed them between a laptop and its router, if the traffic is unencrypted?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Only disconnect the laptop from the wireless network</li>
+            <li>Only read the traffic, without changing it</li>
+            <li>Change the laptop's IP address</li>
+            <li>Monitor the traffic, modify it, or cut the connection between the two devices</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Monitor the traffic, modify it, or cut the connection between the two devices.</strong> Todo el tráfico entre la notebook y el router pasa por el equipo del atacante, que puede mirarlo, modificarlo en tiempo real o cortar la conexión. No se limita a una sola de esas acciones y el ataque no cambia la IP de la notebook.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following is the MOST concerning characteristic of an on-path attack for the victims?</p>
+          <ol class="quiz__options" lang="en">
+            <li>It is effectively invisible to the victim devices.</li>
+            <li>It always causes the connection to fail.</li>
+            <li>It can only target wireless networks.</li>
+            <li>It requires the victim to install software.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. It is effectively invisible to the victim devices.</strong> El atacante reenvía la información entre los dos equipos, así que la comunicación sigue funcionando y las víctimas no saben que alguien está en el medio. No corta necesariamente la conexión, no es exclusivo de redes inalámbricas y, en el caso del ARP poisoning, la víctima no instala nada.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A patch was successfully tested in a lab, so a manager suggests skipping the backup before deploying it to production servers. Which of the following is the BEST response? <span lang="es">(Repaso de la 02.11)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>Skip the backup, because testing guarantees the patch is safe</li>
+            <li>Delay the patch until the next Patch Tuesday</li>
+            <li>Take a known good backup, because problems can still appear in production</li>
+            <li>Install the patch without restarting the servers</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Take a known good backup, because problems can still appear in production.</strong> Las pruebas reducen el riesgo, pero no lo eliminan, y el backup permite volver a la configuración anterior (ver 02.11). Postergar el parche deja la vulnerabilidad abierta, y no reiniciar puede dejarlo sin aplicar.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Network attacks</li>
+      <li>On-path attack</li>
+      <li>Man-in-the-middle</li>
+      <li>ARP poisoning</li>
+      <li>ARP spoofing</li>
+      <li>Caché ARP</li>
+      <li>On-path browser attack</li>
+      <li>Man-in-the-browser</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.28-sp-wireless.html">← 02.28 - Wireless attacks</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
