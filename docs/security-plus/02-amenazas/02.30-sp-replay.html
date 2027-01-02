@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompTIA Security+: Replay attacks</title>
+<meta name="description" content="Replay attacks: cómo se captura y se reutiliza información válida, pass the hash, cookies y session ID, session hijacking y cómo se previenen.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompTIA Security+: Replay attacks">
+<meta property="og:description" content="Pass the hash y session hijacking: reutilizar información capturada para hacerse pasar por la víctima.">
+<meta property="og:locale" content="es_AR">
+<!-- Completar og:url y og:image cuando se publique en GitHub Pages -->
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CompTIA Security+: Replay attacks",
+  "description": "Replay attacks: cómo se captura y se reutiliza información válida, pass the hash, cookies y session ID, session hijacking y cómo se previenen.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CompTIA Security+ — Amenazas, vulnerabilidades y mitigaciones"
+  },
+  "position": 30
+}
+</script>
+<!-- Completar "author" y "datePublished" en el JSON-LD cuando se publique -->
+</head>
+<body>
+
+<main id="inicio">
+  <article class="ficha">
+    <header class="ficha__header">
+      <p class="ficha__kicker">CompTIA Security+</p>
+      <h1>Replay attacks</h1>
+      <p class="ficha__subtitle">Amenazas, vulnerabilidades y mitigaciones · Objetivo 2.4</p>
+    </header>
+
+    <details class="temario">
+      <summary class="temario__summary">Temario</summary>
+      <nav aria-label="Temario">
+        <ol class="temario__list">
+          <li><a href="#seccion-1">1. Qué es un replay attack</a></li>
+          <li><a href="#seccion-2">2. Pass the hash</a></li>
+          <li><a href="#seccion-3">3. Session hijacking</a>
+            <ol>
+              <li><a href="#seccion-3-1">3.1. Cookies y session ID</a></li>
+              <li><a href="#seccion-3-2">3.2. Cómo funciona</a></li>
+              <li><a href="#seccion-3-3">3.3. Cómo se obtiene y se usa el session ID</a></li>
+              <li><a href="#seccion-3-4">3.4. Cómo se previene</a></li>
+            </ol>
+          </li>
+          <li><a href="#seccion-4">4. Preguntas de repaso</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section>
+      <h2 id="seccion-1">1. Qué es un replay attack</h2>
+      <p>El objetivo 2.4 pide, <em>dado un escenario, analizar indicadores de actividad maliciosa</em> («Given a scenario, analyze indicators of malicious activity»). Este contenido cubre el credential replay, que el objetivo lista entre los network attacks, y el replay, que lista entre los application attacks.</p>
+      <p>Entre un cliente y un servidor viaja información que a un atacante le encantaría ver y recolectar. Con un replay attack, el atacante <strong class="highlight">reutiliza la información capturada para hacerse pasar por la víctima</strong>.</p>
+      <p>Primero necesita tener algo que reproducir, y obtenerlo puede ser difícil. Algunas técnicas:</p>
+      <ul>
+        <li>Un network tap físico para ver el tráfico.</li>
+        <li>ARP poisoning para redirigir el tráfico hacia el atacante (ver 02.29).</li>
+        <li>Malware en el equipo de la víctima que recolecte la información que sale a la red.</li>
+      </ul>
+      <p>Con esos datos, el atacante los vuelve a enviar al servidor y se hace pasar por el equipo de la víctima.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 272 216" role="img" aria-labelledby="replay-titulo replay-desc">
+          <title id="replay-titulo">Las tres etapas de un replay attack</title>
+          <desc id="replay-desc">Tres pasos en vertical: 1, captura, con un network tap, ARP poisoning o malware; 2, reproduce, reenviando la información al servidor; 3, acceso, porque el servidor cree que es la víctima.</desc>
+          <rect class="diagram__box" x="8" y="8" width="256" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="28" text-anchor="middle">1. Captura</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="47" text-anchor="middle">Tap, ARP poisoning o malware</text>
+          <line class="diagram__msg" x1="136" y1="56" x2="136" y2="83"/>
+          <path class="diagram__head" d="M130 75 L136 83 L142 75"/>
+          <rect class="diagram__box" x="8" y="84" width="256" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="104" text-anchor="middle">2. Reproduce</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="123" text-anchor="middle">Reenvía la información al servidor</text>
+          <line class="diagram__msg" x1="136" y1="132" x2="136" y2="159"/>
+          <path class="diagram__head" d="M130 151 L136 159 L142 151"/>
+          <rect class="diagram__box" x="8" y="160" width="256" height="48" rx="4"/>
+          <text class="diagram__boxlabel" x="136" y="180" text-anchor="middle">3. Acceso</text>
+          <text class="diagram__boxlabel diagram__boxlabel--off" x="136" y="199" text-anchor="middle">El servidor cree que es la víctima</text>
+        </svg>
+        <figcaption>La captura puede hacerse con un on-path attack; la reproducción, no.</figcaption>
+      </figure>
+      <p>El replay en sí no es un on-path attack, aunque es muy común hacer un on-path attack para juntar los datos que después se van a reproducir.</p>
+    </section>
+
+    <section>
+      <h2 id="seccion-2">2. Pass the hash</h2>
+      <p>Una forma de replay attack es pass the hash. El hash, en este caso, es el hash de la contraseña que normalmente se usa en el proceso de autenticación:</p>
+      <p><strong>1. Autenticación normal.</strong> El equipo de la víctima envía una solicitud de autenticación común al servidor.</p>
+      <p><strong>2. Captura.</strong> El atacante consigue el usuario y el hash, capturando el tráfico si el protocolo lo envía tal cual o robándolo de un equipo comprometido.</p>
+      <p><strong>3. Reproducción.</strong> El atacante le reenvía al servidor el usuario y el hash, haciéndose pasar por el cliente original.</p>
+      <p><strong>4. Acceso.</strong> El servidor recibe un usuario y un hash que autentican correctamente, y el atacante entra como si fuera el equipo de la víctima.</p>
+      <p>Para evitarlo:</p>
+      <ul>
+        <li><strong>Cifrado:</strong> que no se pueda ver nada del tráfico que viaja por la red.</li>
+        <li><strong>Un valor distinto en cada autenticación</strong> (un nonce; en el examen puede aparecer como salt): el resultado cambia cada vez y el servidor no acepta dos veces el mismo, así que lo capturado <strong class="highlight">no sirve para reproducirlo</strong>.</li>
+      </ul>
+      <aside class="callout">
+        <p>Relevante: en Windows, con NTLM, el hash no viaja por la red: viaja una respuesta calculada a partir de él, y esa respuesta no sirve para pass the hash. Por eso el atacante suele robar el hash de la memoria de un equipo comprometido, y ahí el cifrado del tráfico y el salt no alcanzan: hay que proteger las credenciales guardadas y no repetir la contraseña de administrador local.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-3">3. Session hijacking</h2>
+
+      <h3 id="seccion-3-1">3.1. Cookies y session ID</h3>
+      <p>Otra información valiosa para el atacante son las cookies del navegador: archivos que guardan información sobre los sitios que visitás y que el navegador usa para el seguimiento y la gestión de las sesiones.</p>
+      <ul>
+        <li>Una cookie no es un ejecutable ni contiene código malicioso.</li>
+        <li>Pero guarda información que le puede servir al atacante para entrar a un servidor.</li>
+        <li>También es un riesgo para la privacidad: tiene datos del usuario, de la conexión y otros detalles que un tercero podría usar para saber más de vos.</li>
+      </ul>
+      <p>Lo que el atacante más quiere sacar de las cookies es el session ID, porque con él puede <strong class="highlight">entrar al servidor sin las credenciales de la víctima</strong>.</p>
+
+      <h3 id="seccion-3-2">3.2. Cómo funciona</h3>
+      <p>El session hijacking (se lo llama side jacking cuando el session ID se captura de la red) parte de una autenticación normal:</p>
+      <p><strong>1. Inicio de sesión.</strong> La víctima se autentica en un servidor web con usuario y contraseña, y el servidor le devuelve un session ID.</p>
+      <p><strong>2. Robo del session ID.</strong> Si el atacante lo obtiene, puede usarlo en sus propias sesiones con el servidor web.</p>
+      <p><strong>3. Acceso como la víctima.</strong> Cada vez que el atacante usa ese session ID, el servidor cree que las peticiones vienen del equipo de la víctima, que ya inició sesión. El atacante tiene acceso a todo lo que la víctima tiene en ese servidor.</p>
+
+      <h3 id="seccion-3-3">3.3. Cómo se obtiene y se usa el session ID</h3>
+      <p>El session ID, junto con muchos otros datos, viaja en los headers que se intercambian los sistemas. El atacante puede:</p>
+      <ul>
+        <li><strong>Capturar los headers</strong> con alguna herramienta de captura de paquetes, como Wireshark o Kismet. Firesheep, una extensión de Firefox, capturaba las cookies en redes Wi-Fi abiertas y tomaba la sesión.</li>
+        <li><strong>Usar un exploit como cross-site scripting</strong>, que junta esos datos en el equipo del cliente y se los envía al atacante (ver 02.13).</li>
+        <li><strong>Modificar los headers</strong> que envía al servidor para incluir el session ID robado, con herramientas como Tamper o Scapy.</li>
+        <li><strong>Usar complementos y extensiones del navegador</strong> que permiten ver las cookies y modificar la información que contienen.</li>
+      </ul>
+
+      <h3 id="seccion-3-4">3.4. Cómo se previene</h3>
+      <table class="matrix-table">
+        <caption>Protecciones contra el session hijacking</caption>
+        <thead>
+          <tr>
+            <th scope="col">Protección</th>
+            <th scope="col">Qué hace</th>
+            <th scope="col">Qué queda en claro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Cifrado de extremo a extremo (HTTPS)</th>
+            <td data-label="Qué hace">Cifra todo desde el equipo de origen hasta el de destino; el servidor tiene que estar configurado para aceptar HTTPS, y hoy muchos ya lo están</td>
+            <td data-label="Qué queda en claro">En la red, ni los session ID ni el contenido; HTTPS no evita que los robe un malware o un XSS</td>
+          </tr>
+          <tr>
+            <th scope="row">Extensiones que exigen HTTPS</th>
+            <td data-label="Qué hace">Obligan a que la conexión con el servidor web use HTTPS y bloquean cualquier acceso en claro</td>
+            <td data-label="Qué queda en claro">En la red, lo mismo que con HTTPS, si el servidor lo acepta</td>
+          </tr>
+          <tr>
+            <th scope="row">VPN hasta un concentrador</th>
+            <td data-label="Qué hace">Si no se puede cifrar de punta a punta, cifra el tráfico desde el equipo hasta el VPN concentrator</td>
+            <td data-label="Qué queda en claro">El tramo posterior al concentrador</td>
+          </tr>
+          <tr>
+            <th scope="row">Cookies con Secure y HttpOnly</th>
+            <td data-label="Qué hace">Secure: solo se envían por HTTPS. HttpOnly: los scripts de la página no pueden leerlas</td>
+            <td data-label="Qué queda en claro">No cifran la cookie en el equipo: un malware todavía puede robarla</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="callout">
+        <p>Relevante: distintas fuentes definen el credential replay como capturar y reutilizar credenciales, y suman como formas de captura los keyloggers, el phishing y las bases de datos filtradas. Como mitigaciones nombran el cifrado del proceso de login, el doble factor de autenticación (el atacante no conoce el segundo factor), las contraseñas fuertes y únicas, y el monitoreo de inicios de sesión inusuales, como los que vienen de ubicaciones o dispositivos nuevos. El doble factor no frena el session hijacking, porque la sesión robada ya pasó por él.</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 id="seccion-4">4. Preguntas de repaso</h2>
+      <ol class="quiz">
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An attacker captures a user's username and hashed password as they are sent to an authentication server. Without cracking the hash, the attacker sends the same username and hash to the server and gains access as the user. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Brute force</li>
+            <li>Pass the hash</li>
+            <li>ARP poisoning</li>
+            <li>Cross-site scripting</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Pass the hash.</strong> El atacante reenvía el hash tal como lo capturó, sin descifrarlo, y el servidor lo acepta como una autenticación válida: es un replay. Un brute force prueba contraseñas, el ARP poisoning es una forma de capturar el tráfico (ver 02.29), no de reutilizarlo, y el XSS ejecuta scripts en el navegador.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A security engineer wants to prevent captured authentication hashes from being replayed against a server. Which of the following would BEST accomplish this?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Increasing the minimum password length</li>
+            <li>Blocking ICMP traffic at the firewall</li>
+            <li>Disabling browser cookies</li>
+            <li>Encrypting the traffic and using a unique salt or nonce in each authentication so the server never accepts the same hash twice</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. Encrypting the traffic and using a unique salt or nonce in each authentication so the server never accepts the same hash twice.</strong> Con cifrado nadie ve el hash en la red, y con un valor distinto en cada autenticación el resultado cambia siempre; como el servidor no acepta dos veces el mismo, un hash capturado no sirve. Una contraseña más larga no impide reenviar su hash, y bloquear ICMP o las cookies no tiene relación.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following statements about the relationship between replay attacks and on-path attacks is correct?</p>
+          <ol class="quiz__options" lang="en">
+            <li>A replay is not an on-path attack, but an on-path attack is commonly used to collect the information that is later replayed.</li>
+            <li>Every replay attack is a type of on-path attack.</li>
+            <li>On-path attacks can only be performed after a replay attack.</li>
+            <li>Replay attacks and on-path attacks cannot be combined.</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. A replay is not an on-path attack, but an on-path attack is commonly used to collect the information that is later replayed.</strong> El replay consiste en reutilizar información capturada antes, y muchas veces se captura con un on-path attack, como un ARP poisoning. No son lo mismo, pero se combinan seguido, y el orden habitual es el inverso al de la tercera opción.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A user logs in to a web application. Later, an attacker uses the user's session ID to access the application as that user without knowing the user's password. Which of the following BEST describes this attack?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Pass the hash</li>
+            <li>DNS poisoning</li>
+            <li>Session hijacking</li>
+            <li>A deauthentication attack</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Session hijacking.</strong> Con el session ID robado, el servidor cree que las peticiones vienen del equipo de la víctima, que ya inició sesión. No se reenvía un hash de contraseña, no se desvía la resolución de nombres y no se desconecta a nadie del Wi-Fi.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">Which of the following would an attacker MOST want to obtain from a victim's browser cookies to access a web server as that user?</p>
+          <ol class="quiz__options" lang="en">
+            <li>The browser version</li>
+            <li>The list of visited sites</li>
+            <li>Executable code stored in the cookie</li>
+            <li>The session ID</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>D. The session ID.</strong> El session ID permite entrar al servidor sin las credenciales de la víctima. La versión del navegador o los sitios visitados son un riesgo para la privacidad, pero no dan acceso, y las cookies no son ejecutables ni contienen código.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A company wants to stop attackers on public Wi-Fi networks from capturing session IDs of users who connect to its web applications. Which of the following is the BEST solution?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Configure the servers to use HTTPS so traffic is encrypted end to end</li>
+            <li>Require users to clear their cookies every week</li>
+            <li>Change the SSID of the office wireless network</li>
+            <li>Install a packet capture tool on every laptop</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>A. Configure the servers to use HTTPS so traffic is encrypted end to end.</strong> Si todo va cifrado desde el equipo de origen hasta el destino, quien monitoree el tráfico no ve los session ID. Borrar cookies cada semana no protege la sesión activa, el SSID de la oficina no afecta a las redes públicas y una herramienta de captura es justamente lo que usa el atacante.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">A remote employee cannot use end-to-end encryption with a legacy internal application. Which of the following would BEST reduce the risk of session hijacking on the employee's home network?</p>
+          <ol class="quiz__options" lang="en">
+            <li>Turning off the browser's cookies</li>
+            <li>Using a different browser</li>
+            <li>Connecting through a VPN concentrator so traffic is encrypted for the first part of the path</li>
+            <li>Changing the password every day</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>C. Connecting through a VPN concentrator so traffic is encrypted for the first part of the path.</strong> Si no se puede cifrar de punta a punta, la VPN cifra al menos el tramo hasta el concentrador, y solo queda en claro lo que viene después. Sin cookies la aplicación no podría mantener la sesión, cambiar de navegador no cifra nada y cambiar la contraseña no protege el session ID.</p>
+          </details>
+        </li>
+        <li class="quiz__item">
+          <p class="quiz__question" lang="en">An employee opens a spreadsheet received from a supplier and enables its content. Malicious code runs inside the office application and starts infecting other documents. Which of the following types of virus is this MOST likely? <span lang="es">(Repaso de la 02.22)</span></p>
+          <ol class="quiz__options" lang="en">
+            <li>Boot sector virus</li>
+            <li>Macro virus</li>
+            <li>Worm</li>
+            <li>Fileless virus</li>
+          </ol>
+          <details class="quiz__answer">
+            <summary class="quiz__summary">Ver respuesta</summary>
+            <p><strong>B. Macro virus.</strong> El código malicioso corre dentro de una aplicación de oficina al abrir el documento (ver 02.22). El de boot sector se ejecuta al arrancar el equipo, el worm se propaga solo por la red sin que nadie abra nada y el fileless corre en memoria sin archivos.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <ul class="tags" aria-label="Palabras clave">
+      <li>Network attacks</li>
+      <li>Application attacks</li>
+      <li>Replay attack</li>
+      <li>Credential replay</li>
+      <li>Pass the hash</li>
+      <li>Salting</li>
+      <li>Cookies</li>
+      <li>Session ID</li>
+      <li>Session hijacking</li>
+      <li>Side jacking</li>
+    </ul>
+
+    <nav class="ficha__pagination" aria-label="Paginación del contenido">
+      <a href="02.29-sp-on-path.html">← 02.29 - On-path attacks</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <p><a href="../index.html">← CompTIA Security+</a> · <a href="#inicio">↑ Volver arriba</a></p>
+</footer>
+</body>
+</html>
